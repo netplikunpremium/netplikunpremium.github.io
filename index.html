@@ -8,6 +8,7 @@
     <!-- Deskripsi & Ikon Tab Browser (Favicon) -->
     <meta name="description" content="Layanan Digital Aplikasi Premium">
     <link rel="icon" type="image/jpeg" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
+    <link rel="preload" as="image" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
 
     <!-- Open Graph (Preview WhatsApp, Facebook, Telegram) -->
     <meta property="og:type" content="website">
@@ -315,7 +316,7 @@
         }
 
         /* ========================
-           LOADING QRIS ALA IPHONE (BLUR + iOS ACTIVITY INDICATOR 4 DETIK)
+           LOADING QRIS ALA IPHONE (BLUR + iOS ACTIVITY INDICATOR 3 DETIK)
            ======================== */
         .qris-blurred {
             filter: blur(7.5px);
@@ -369,7 +370,7 @@
             100% { width: 100%; }
         }
         .qr-progress-bar {
-            animation: qrProgressFill 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: qrProgressFill 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         /* ========================
@@ -494,14 +495,9 @@
     <header class="site-header sticky top-0 z-40 border-b border-neutral-800">
         <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-                <!-- Logo Toko 1:1 -->
+                <!-- Logo Toko 1:1 (Langsung tampil sesuai logo utama tanpa berkedip) -->
                 <div class="w-10 h-10 sm:w-11 sm:h-11 aspect-square rounded-xl bg-[#222222] border border-neutral-700 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
-                    <img id="navLogoImg" src="" alt="Logo Toko" class="hidden w-full h-full object-cover">
-                    <svg id="navLogoDefault" viewBox="0 0 100 100" class="w-full h-full p-1.5">
-                        <path d="M18 85 V15 H32 L78 85 H62 L32 38 V85 Z" fill="#E50914"/>
-                        <path d="M38 56 L50 74 V85 H38 Z" fill="#E50914"/>
-                        <path d="M52 44 L76 15 H92 L62 52 Z" fill="#E50914"/>
-                    </svg>
+                    <img id="navLogoImg" src="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg" alt="Logo Toko" class="w-full h-full object-cover">
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-xl font-bold tracking-tight text-white leading-tight break-words">
@@ -869,8 +865,7 @@
                             <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Logo Toko 1:1 (Pojok Kiri Atas)</label>
                             <div class="flex items-center gap-3">
                                 <div class="w-16 h-16 aspect-square rounded-xl bg-[#222222] border border-neutral-700 flex items-center justify-center shrink-0 overflow-hidden">
-                                    <img id="storeLogoPreviewAdmin" src="" alt="Preview Logo Toko" class="hidden w-full h-full object-cover">
-                                    <span id="storeLogoEmptyAdmin" class="text-[10px] text-neutral-500 text-center px-1">Default</span>
+                                    <img id="storeLogoPreviewAdmin" src="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg" alt="Preview Logo Toko" class="w-full h-full object-cover">
                                 </div>
                                 <div class="flex-1 min-w-0 space-y-1.5">
                                     <input type="file" id="storeLogoFileInput" accept="image/*" onchange="handleStoreLogoUpload(event)" 
@@ -1077,7 +1072,7 @@
                     </div>
                 </div>
 
-                <!-- Gambar QRIS + Animasi Loading Putar ala iPhone (4 Detik) -->
+                <!-- Gambar QRIS + Animasi Loading Putar ala iPhone (3 Detik) -->
                 <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3.5 flex flex-col items-center justify-center min-h-[245px]">
                     <!-- Frame QRIS: Blur + iOS Spinner di Tengah saat Loading -->
                     <div id="orderQrisFrame" class="hidden relative inline-flex items-center justify-center rounded-xl bg-white p-1.5 shadow-md overflow-hidden">
@@ -1095,7 +1090,7 @@
                         </div>
                     </div>
 
-                    <!-- Kata-kata Status Loading & Progress Bar (4 Detik) -->
+                    <!-- Kata-kata Status Loading & Progress Bar (3 Detik) -->
                     <div id="orderQrisStatusBox" class="hidden mt-3.5 w-52">
                         <p id="orderQrisLoadingText" class="text-xs font-semibold text-neutral-200 text-center mb-2">Generating QRIS...</p>
                         <div class="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
@@ -1158,6 +1153,8 @@
             messagingSenderId: "356220388397",
             appId: "1:356220388397:web:601fa6c5b28374a34e64a4"
         };
+
+        const DEFAULT_STORE_LOGO = "https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg";
 
         const DEFAULT_MENU_CATEGORIES = [
             { id: "cat_ai", name: "AI" },
@@ -1728,14 +1725,18 @@
             document.getElementById('footerBrandName').textContent = fullBrandName;
 
             const navLogoImg = document.getElementById('navLogoImg');
-            const navLogoDefault = document.getElementById('navLogoDefault');
-            if (storeSettings.storeLogo) {
-                navLogoImg.src = storeSettings.storeLogo;
-                navLogoImg.classList.remove('hidden');
-                navLogoDefault.classList.add('hidden');
-            } else {
-                navLogoImg.classList.add('hidden');
-                navLogoDefault.classList.remove('hidden');
+            if (navLogoImg) {
+                const resolvedLogo = (storeSettings.storeLogo && storeSettings.storeLogo.trim() !== '')
+                    ? storeSettings.storeLogo
+                    : DEFAULT_STORE_LOGO;
+                if (navLogoImg.getAttribute('src') !== resolvedLogo) {
+                    navLogoImg.src = resolvedLogo;
+                }
+                navLogoImg.onerror = function() {
+                    if (this.getAttribute('src') !== DEFAULT_STORE_LOGO) {
+                        this.src = DEFAULT_STORE_LOGO;
+                    }
+                };
             }
 
             renderCategoryFilterBar();
@@ -2487,7 +2488,7 @@
         cropCanvas.addEventListener('pointercancel', endDrag);
 
         // ========================
-        // FITUR ORDER QRIS & WA + LOADING PUTAR ALA IPHONE (4 DETIK) + AUTO KURANGI STOK
+        // FITUR ORDER QRIS & WA + LOADING PUTAR ALA IPHONE (3 DETIK) + AUTO KURANGI STOK
         // ========================
         function setSendPaymentButtonState(isGenerating) {
             const btnSend = document.getElementById('btnSendPaymentProof');
@@ -2613,7 +2614,7 @@
             const btnDownload = document.getElementById('btnDownloadQris');
 
             if (storeSettings.qris) {
-                // Tampilkan QRIS dalam kondisi blur + loading putar ala iPhone di tengah selama 4 detik
+                // Tampilkan QRIS dalam kondisi blur + loading putar ala iPhone di tengah selama 3 detik
                 qrisImg.src = storeSettings.qris;
                 qrisImg.classList.remove('qris-sharp');
                 qrisImg.classList.add('qris-blurred');
@@ -2634,7 +2635,7 @@
 
                 qrisStepTimer = setTimeout(() => {
                     qrisLoadingText.textContent = 'Menyiapkan kode pembayaran...';
-                }, 2000);
+                }, 1500);
 
                 qrisAnimTimer = setTimeout(() => {
                     qrisImg.classList.remove('qris-blurred');
@@ -2644,7 +2645,7 @@
                     btnDownload.href = storeSettings.qris;
                     btnDownload.classList.remove('hidden');
                     setSendPaymentButtonState(false);
-                }, 4000);
+                }, 3000);
             } else {
                 qrisFrame.classList.add('hidden');
                 qrisSpinnerOverlay.classList.add('hidden');
@@ -2701,20 +2702,15 @@
         // ========================
         function updateStoreLogoPreview(base64) {
             const preview = document.getElementById('storeLogoPreviewAdmin');
-            const emptyText = document.getElementById('storeLogoEmptyAdmin');
             const clearBtn = document.getElementById('btnClearStoreLogo');
             const adjustBtn = document.getElementById('btnEditStoreLogoPos');
 
             if (base64) {
                 preview.src = base64;
-                preview.classList.remove('hidden');
-                emptyText.classList.add('hidden');
                 clearBtn.classList.remove('hidden');
                 adjustBtn.classList.remove('hidden');
             } else {
-                preview.src = '';
-                preview.classList.add('hidden');
-                emptyText.classList.remove('hidden');
+                preview.src = DEFAULT_STORE_LOGO;
                 clearBtn.classList.add('hidden');
                 adjustBtn.classList.add('hidden');
             }
