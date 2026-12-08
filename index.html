@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="light-mode">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NETPLIKUN PREMIUM - Cek Stok & Daftar Harga</title>
+    <title>NETPLIKUN PREMIUM - Layanan Digital Aplikasi Premium</title>
 
     <!-- Deskripsi & Ikon Tab Browser (Favicon) -->
-    <meta name="description" content="Cek stok & daftar harga layanan digital premium">
+    <meta name="description" content="Layanan Digital Aplikasi Premium">
     <link rel="icon" type="image/jpeg" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
 
     <!-- Open Graph (Preview WhatsApp, Facebook, Telegram) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="NETPLIKUN PREMIUM">
     <meta property="og:url" content="https://netplikunpremium.github.io/">
-    <meta property="og:title" content="NETPLIKUN PREMIUM - Cek Stok & Daftar Harga">
-    <meta property="og:description" content="Cek stok terbaru & daftar harga layanan digital premium">
+    <meta property="og:title" content="NETPLIKUN PREMIUM - Layanan Digital Aplikasi Premium">
+    <meta property="og:description" content="Layanan Digital Aplikasi Premium">
     <meta property="og:image" content="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
     <meta property="og:image:secure_url" content="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -23,18 +23,22 @@
 
     <!-- Preview Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="NETPLIKUN PREMIUM - Cek Stok & Daftar Harga">
-    <meta name="twitter:description" content="Cek stok terbaru & daftar harga layanan digital premium">
+    <meta name="twitter:title" content="NETPLIKUN PREMIUM - Layanan Digital Aplikasi Premium">
+    <meta name="twitter:description" content="Layanan Digital Aplikasi Premium">
     <meta name="twitter:image" content="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
 
-    <!-- Terapkan tema tersimpan lebih awal agar tidak berkedip saat halaman dibuka -->
+    <!-- Default Mode Light (hanya pindah ke Dark jika pengguna sebelumnya memilih Dark) -->
     <script>
         (function() {
             try {
-                if (localStorage.getItem('netplikun_theme_v1') === 'light') {
+                if (localStorage.getItem('netplikun_theme_v2') === 'dark') {
+                    document.documentElement.classList.remove('light-mode');
+                } else {
                     document.documentElement.classList.add('light-mode');
                 }
-            } catch (_) {}
+            } catch (_) {
+                document.documentElement.classList.add('light-mode');
+            }
         })();
     </script>
 
@@ -47,7 +51,7 @@
             --bg-header: rgba(24, 24, 24, 0.86);
             --bg-card: #1E1E1E;
             --bg-card-hover: #252525;
-            --bg-toolbar: rgba(28, 28, 30, 0.94);
+            --bg-toolbar: rgba(28, 28, 30, 0.92);
             --border-card: #2e2e2e;
             --text-main: #ffffff;
             --toolbar-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.72), 0 4px 12px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -61,13 +65,13 @@
             --bg-header: rgba(255, 255, 255, 0.82);
             --bg-card: #FFFFFF;
             --bg-card-hover: #FAFAFC;
-            --bg-toolbar: rgba(255, 255, 255, 0.94);
+            --bg-toolbar: rgba(255, 255, 255, 0.92);
             --border-card: #E5E5EA;
             --text-main: #1D1D1F;
             --toolbar-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             --card-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.04);
             --card-shadow-hover: 0 14px 28px -8px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(229, 9, 20, 0.10);
-            --modal-shadow: 0 28px 64px -16px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.06);
+            --modal-shadow: 0 28px 64px -16px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.06);
         }
 
         html {
@@ -78,11 +82,31 @@
         }
 
         body {
+            position: relative;
             font-family: var(--sf-font);
             background-color: var(--bg-page);
             color: var(--text-main);
             letter-spacing: -0.011em;
             transition: background-color 0.3s cubic-bezier(0.32, 0.72, 0, 1), color 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        /* Efek Kontur Topografi Tipis di Latar Belakang (Tidak Mengganggu Tulisan) */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-repeat: repeat;
+            background-size: 420px 420px;
+            opacity: 0.065;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400' fill='none'%3E%3Cg stroke='%23ffffff' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 55 C95 10, 185 105, 270 68 C330 42, 365 72, 400 55'/%3E%3Cpath d='M0 92 C92 48, 182 142, 272 106 C332 82, 365 110, 400 92'/%3E%3Cpath d='M0 132 C95 92, 185 178, 280 144 C338 122, 368 148, 400 132'/%3E%3Cpath d='M36 276 C32 220, 98 190, 158 210 C212 228, 222 292, 182 332 C142 372, 42 336, 36 276 Z'/%3E%3Cpath d='M66 275 C63 238, 108 218, 146 232 C182 245, 188 288, 162 314 C136 340, 70 316, 66 275 Z'/%3E%3Cpath d='M95 274 C94 254, 118 244, 138 252 C156 260, 158 282, 144 295 C130 308, 97 294, 95 274 Z'/%3E%3Cpath d='M244 252 C244 202, 304 178, 354 202 C392 220, 394 286, 354 316 C312 348, 244 308, 244 252 Z'/%3E%3Cpath d='M276 252 C276 224, 310 210, 338 224 C360 236, 362 272, 338 290 C314 308, 276 284, 276 252 Z'/%3E%3Cpath d='M0 375 C95 344, 190 404, 290 368 C340 350, 370 385, 400 375'/%3E%3C/g%3E%3C/svg%3E");
+            transition: opacity 0.3s ease;
+        }
+
+        html.light-mode body::before {
+            opacity: 0.055;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400' fill='none'%3E%3Cg stroke='%231D1D1F' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 55 C95 10, 185 105, 270 68 C330 42, 365 72, 400 55'/%3E%3Cpath d='M0 92 C92 48, 182 142, 272 106 C332 82, 365 110, 400 92'/%3E%3Cpath d='M0 132 C95 92, 185 178, 280 144 C338 122, 368 148, 400 132'/%3E%3Cpath d='M36 276 C32 220, 98 190, 158 210 C212 228, 222 292, 182 332 C142 372, 42 336, 36 276 Z'/%3E%3Cpath d='M66 275 C63 238, 108 218, 146 232 C182 245, 188 288, 162 314 C136 340, 70 316, 66 275 Z'/%3E%3Cpath d='M95 274 C94 254, 118 244, 138 252 C156 260, 158 282, 144 295 C130 308, 97 294, 95 274 Z'/%3E%3Cpath d='M244 252 C244 202, 304 178, 354 202 C392 220, 394 286, 354 316 C312 348, 244 308, 244 252 Z'/%3E%3Cpath d='M276 252 C276 224, 310 210, 338 224 C360 236, 362 272, 338 290 C314 308, 276 284, 276 252 Z'/%3E%3Cpath d='M0 375 C95 344, 190 404, 290 368 C340 350, 370 385, 400 375'/%3E%3C/g%3E%3C/svg%3E");
         }
 
         h1, h2, h3 {
@@ -138,6 +162,47 @@
         html.light-mode .toolbar-divider-shadow {
             background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.08) 25%, rgba(15, 23, 42, 0.08) 75%, transparent);
             box-shadow: 0 6px 16px 1px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Input Login Minimalis (Gaya Figma + iPhone) */
+        .figma-field {
+            background-color: #262629;
+            border: 1.5px solid transparent;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .figma-field:focus-within {
+            background-color: #2C2C30;
+            border-color: rgba(255, 255, 255, 0.38);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+        }
+        html.light-mode .figma-field {
+            background-color: #F2F2F7;
+            border-color: transparent;
+        }
+        html.light-mode .figma-field:focus-within {
+            background-color: #FFFFFF;
+            border-color: #1D1D1F;
+            box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
+        }
+
+        .login-submit-btn {
+            background-color: #FFFFFF;
+            color: #1D1D1F !important;
+            transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+        }
+        .login-submit-btn:hover {
+            background-color: #E5E5EA;
+        }
+        html.light-mode .login-submit-btn {
+            background-color: #1D1D1F;
+            color: #FFFFFF !important;
+        }
+        html.light-mode .login-submit-btn:hover {
+            background-color: #323236;
+        }
+        .login-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
         }
 
         select option { background-color: #1E1E1E; color: #ffffff; }
@@ -247,6 +312,64 @@
         }
         .ios-soft-swap {
             animation: iosSoftSwap 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        /* ========================
+           LOADING QRIS ALA IPHONE (BLUR + iOS ACTIVITY INDICATOR 4 DETIK)
+           ======================== */
+        .qris-blurred {
+            filter: blur(7.5px);
+            transform: scale(1.03);
+            transition: filter 0.55s cubic-bezier(0.32, 0.72, 0, 1), transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .qris-sharp {
+            filter: blur(0px);
+            transform: scale(1);
+            transition: filter 0.55s cubic-bezier(0.32, 0.72, 0, 1), transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .ios-spinner {
+            position: relative;
+            width: 30px;
+            height: 30px;
+        }
+        .ios-spinner span {
+            position: absolute;
+            left: 13.7px;
+            top: 0;
+            width: 2.6px;
+            height: 8px;
+            border-radius: 999px;
+            background-color: #ffffff !important;
+            transform-origin: 1.3px 15px;
+            animation: iosSpinnerFade 1s linear infinite;
+        }
+        .ios-spinner span:nth-child(1)  { transform: rotate(0deg);   animation-delay: -0.9167s; }
+        .ios-spinner span:nth-child(2)  { transform: rotate(30deg);  animation-delay: -0.8333s; }
+        .ios-spinner span:nth-child(3)  { transform: rotate(60deg);  animation-delay: -0.7500s; }
+        .ios-spinner span:nth-child(4)  { transform: rotate(90deg);  animation-delay: -0.6667s; }
+        .ios-spinner span:nth-child(5)  { transform: rotate(120deg); animation-delay: -0.5833s; }
+        .ios-spinner span:nth-child(6)  { transform: rotate(150deg); animation-delay: -0.5000s; }
+        .ios-spinner span:nth-child(7)  { transform: rotate(180deg); animation-delay: -0.4167s; }
+        .ios-spinner span:nth-child(8)  { transform: rotate(210deg); animation-delay: -0.3333s; }
+        .ios-spinner span:nth-child(9)  { transform: rotate(240deg); animation-delay: -0.2500s; }
+        .ios-spinner span:nth-child(10) { transform: rotate(270deg); animation-delay: -0.1667s; }
+        .ios-spinner span:nth-child(11) { transform: rotate(300deg); animation-delay: -0.0833s; }
+        .ios-spinner span:nth-child(12) { transform: rotate(330deg); animation-delay: 0s; }
+
+        @keyframes iosSpinnerFade {
+            0%   { opacity: 1; }
+            100% { opacity: 0.14; }
+        }
+
+        @keyframes qrProgressFill {
+            0% { width: 0%; }
+            30% { width: 38%; }
+            65% { width: 74%; }
+            100% { width: 100%; }
+        }
+        .qr-progress-bar {
+            animation: qrProgressFill 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         /* ========================
@@ -363,35 +486,6 @@
         html.light-mode .bg-emerald-700 * {
             color: #FFFFFF !important;
         }
-
-        /* Animasi Generate QRIS */
-        @keyframes qrScanLine {
-            0%, 100% { top: 8%; opacity: 0.9; }
-            50% { top: 88%; opacity: 1; }
-        }
-        @keyframes qrProgressFill {
-            0% { width: 0%; }
-            35% { width: 42%; }
-            70% { width: 78%; }
-            100% { width: 100%; }
-        }
-        @keyframes qrReveal {
-            0% { opacity: 0; transform: scale(0.92); filter: blur(4px); }
-            100% { opacity: 1; transform: scale(1); filter: blur(0); }
-        }
-        @keyframes qrCellPulse {
-            0%, 100% { opacity: 0.2; }
-            50% { opacity: 0.9; }
-        }
-        .qr-scan-line {
-            animation: qrScanLine 1.2s ease-in-out infinite;
-        }
-        .qr-progress-bar {
-            animation: qrProgressFill 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .qr-reveal {
-            animation: qrReveal 0.45s cubic-bezier(0.22, 1.08, 0.36, 1) forwards;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
@@ -413,25 +507,25 @@
                     <h1 class="text-base sm:text-xl font-bold tracking-tight text-white leading-tight break-words">
                         <span id="navTitleMain">NETPLIKUN</span><span id="navTitleAccent" class="text-brand-red"> PREMIUM</span>
                     </h1>
-                    <p id="navSubtitle" class="text-[11px] sm:text-xs text-neutral-400 truncate">Cek Stok & Daftar Harga</p>
+                    <p id="navSubtitle" class="text-[11px] sm:text-xs text-neutral-400 truncate">Layanan Digital Aplikasi Premium</p>
                 </div>
             </div>
 
             <!-- Kontrol Kanan: Mode Dark/Light + Ikon Gembok Admin -->
             <div class="flex items-center gap-2 shrink-0">
-                <button id="btnThemeToggle" type="button" onclick="toggleTheme()" title="Ganti Mode Terang / Gelap" aria-label="Ganti Tema"
+                <button id="btnThemeToggle" type="button" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" aria-label="Ganti Tema"
                     class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
                     <!-- Matahari (saat Dark Mode) -->
-                    <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-[18px] sm:w-[18px] text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="hidden h-4 w-4 sm:h-[18px] sm:w-[18px] text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                     <!-- Bulan (saat Light Mode) -->
-                    <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="hidden h-4 w-4 sm:h-[18px] sm:w-[18px] text-neutral-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-[18px] sm:w-[18px] text-neutral-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
                     </svg>
                 </button>
 
-                <button id="btnAdminToggle" type="button" onclick="handleAdminAuth()" title="Login Admin" aria-label="Admin"
+                <button id="btnAdminToggle" type="button" onclick="handleAdminAuth()" title="Masuk ke Administrasi" aria-label="Admin"
                     class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
                     <svg id="iconLockClosed" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-[18px] sm:w-[18px] text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -446,7 +540,7 @@
     </header>
 
     <!-- Konten Utama -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-8">
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 sm:mb-6">
             <div class="min-w-0">
                 <h2 id="catalogTitleEl" class="text-xl sm:text-2xl font-bold break-words">Katalog Layanan Digital</h2>
@@ -530,44 +624,55 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-neutral-800 py-6 px-4 text-center text-xs text-neutral-500">
+    <footer class="relative z-10 border-t border-neutral-800 py-6 px-4 text-center text-xs text-neutral-500">
         &copy; 2026 <span id="footerBrandName">NETPLIKUN PREMIUM</span>. Informasi stok dan harga diperbarui secara real-time.
     </footer>
 
-    <!-- Modal Login Admin (Firebase Authentication) -->
-    <div id="loginModal" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
-        <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-2xl p-5 flex flex-col overflow-hidden">
-            <div class="flex justify-between items-center border-b border-neutral-800 pb-3.5 mb-4 shrink-0">
-                <div>
-                    <h3 class="text-base sm:text-lg font-bold text-white">Login Admin</h3>
-                    <p class="text-[11px] text-neutral-400">Layanan hanya bisa diakses oleh admin</p>
+    <!-- Modal Login Admin (Minimalis Gaya Contoh + Tema iPhone) -->
+    <div id="loginModal" onclick="if(event.target === this) closeLoginModal()" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="ios-modal-card card-dark modal-box relative w-full max-w-[380px] rounded-[24px] px-6 pt-10 pb-7 flex flex-col overflow-hidden">
+            <button type="button" onclick="closeLoginModal()" aria-label="Tutup"
+                class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-lg leading-none transition active:scale-90">
+                &times;
+            </button>
+
+            <h3 class="text-[22px] sm:text-2xl font-bold text-center text-white tracking-tight mb-6">
+                Masuk ke Administrasi
+            </h3>
+
+            <form id="loginForm" onsubmit="submitAdminLogin(event)" class="space-y-3.5">
+                <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-red-950/60 border border-red-800 text-xs text-red-300 leading-relaxed text-center"></div>
+
+                <!-- Kotak Input EMAIL -->
+                <label for="loginEmail" class="figma-field block rounded-xl px-3.5 pt-2.5 pb-2 cursor-text">
+                    <span class="block text-[10px] font-semibold tracking-wider uppercase text-neutral-400 select-none">EMAIL</span>
+                    <input type="email" id="loginEmail" required autocomplete="username"
+                        class="w-full bg-transparent text-sm sm:text-[15px] font-medium text-white focus:outline-none mt-0.5">
+                </label>
+
+                <!-- Kotak Input PASSWORD + Ikon Mata -->
+                <div class="figma-field relative rounded-xl pl-3.5 pr-11 pt-2.5 pb-2">
+                    <label for="loginPassword" class="block text-[10px] font-semibold tracking-wider uppercase text-neutral-400 select-none cursor-text">PASSWORD</label>
+                    <input type="password" id="loginPassword" required autocomplete="current-password"
+                        class="w-full bg-transparent text-sm sm:text-[15px] font-medium text-white focus:outline-none mt-0.5">
+                    <button type="button" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan password"
+                        class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-neutral-400 hover:text-white transition">
+                        <!-- Ikon Mata Terbuka -->
+                        <svg id="eyeIconShow" xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        <!-- Ikon Mata Tertutup (Coret) -->
+                        <svg id="eyeIconHide" xmlns="http://www.w3.org/2000/svg" class="hidden h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                        </svg>
+                    </button>
                 </div>
-                <button type="button" onclick="closeLoginModal()" class="w-8 h-8 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xl leading-none transition active:scale-90">&times;</button>
-            </div>
 
-            <form id="loginForm" onsubmit="submitAdminLogin(event)" class="space-y-4">
-                <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-red-950/60 border border-red-800 text-xs text-red-300 leading-relaxed"></div>
-
-                <div>
-                    <label for="loginEmail" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Email Admin</label>
-                    <input type="email" id="loginEmail" required autocomplete="username" placeholder="admin@email.com"
-                        class="w-full bg-[#121212] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
-                </div>
-
-                <div>
-                    <label for="loginPassword" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Password</label>
-                    <div class="relative">
-                        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan password..."
-                            class="w-full bg-[#121212] border border-neutral-700 rounded-xl pl-3.5 pr-11 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
-                        <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 px-3 text-neutral-400 hover:text-white text-xs font-semibold">
-                            <span id="togglePassText">Lihat</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-medium text-neutral-200 transition active:scale-95">Batal</button>
-                    <button type="submit" id="btnLoginSubmit" class="flex-1 brand-red brand-red-hover text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95 shadow-lg">Masuk Admin</button>
+                <div class="pt-2">
+                    <button type="submit" id="btnLoginSubmit" class="login-submit-btn w-full py-3 rounded-xl text-sm sm:text-[15px] font-semibold active:scale-[0.98] shadow-sm">
+                        Masuk
+                    </button>
                 </div>
             </form>
         </div>
@@ -807,7 +912,7 @@
 
                         <div>
                             <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Subjudul di Bawah Nama Toko</label>
-                            <input type="text" id="settingNavbarSubtitle" placeholder="Contoh: Cek Stok & Daftar Harga" 
+                            <input type="text" id="settingNavbarSubtitle" placeholder="Contoh: Layanan Digital Aplikasi Premium" 
                                 class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#E50914]">
                         </div>
 
@@ -972,53 +1077,32 @@
                     </div>
                 </div>
 
-                <!-- Gambar QRIS + Animasi Generate QR -->
-                <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3.5 flex flex-col items-center justify-center min-h-[240px]">
-                    <!-- Animasi Generating QRIS -->
-                    <div id="orderQrisLoading" class="hidden flex flex-col items-center justify-center py-3 w-full">
-                        <div class="relative w-40 h-40 rounded-xl bg-[#1a1a1a] border border-neutral-700/80 p-3 flex items-center justify-center overflow-hidden shadow-inner">
-                            <div class="grid grid-cols-5 gap-1.5 w-full h-full opacity-80">
-                                <div class="col-span-2 row-span-2 rounded-sm border-2 border-neutral-400 p-1 flex items-center justify-center">
-                                    <div class="w-full h-full bg-neutral-400 rounded-[1px]"></div>
-                                </div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.1s"></div>
-                                <div class="col-span-2 row-span-2 rounded-sm border-2 border-neutral-400 p-1 flex items-center justify-center">
-                                    <div class="w-full h-full bg-neutral-400 rounded-[1px]"></div>
-                                </div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.3s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.5s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.2s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.6s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.4s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.15s"></div>
-                                <div class="col-span-2 row-span-2 rounded-sm border-2 border-neutral-400 p-1 flex items-center justify-center">
-                                    <div class="w-full h-full bg-neutral-400 rounded-[1px]"></div>
-                                </div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.35s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.55s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.25s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.7s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.45s"></div>
-                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.05s"></div>
-                            </div>
-                            <div class="qr-scan-line absolute left-2 right-2 h-0.5 bg-[#E50914] shadow-[0_0_12px_2px_rgba(229,9,20,0.85)] rounded-full"></div>
-                        </div>
+                <!-- Gambar QRIS + Animasi Loading Putar ala iPhone (4 Detik) -->
+                <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3.5 flex flex-col items-center justify-center min-h-[245px]">
+                    <!-- Frame QRIS: Blur + iOS Spinner di Tengah saat Loading -->
+                    <div id="orderQrisFrame" class="hidden relative inline-flex items-center justify-center rounded-xl bg-white p-1.5 shadow-md overflow-hidden">
+                        <img id="orderQrisImg" src="" alt="QRIS Pembayaran" class="max-h-56 sm:max-h-64 w-auto rounded-lg block select-none">
 
-                        <div class="mt-3.5 w-44">
-                            <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-200 mb-2">
-                                <svg class="w-3.5 h-3.5 animate-spin text-brand-red shrink-0" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-                                </svg>
-                                <span id="orderQrisLoadingText">Generating QRIS...</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
-                                <div id="orderQrisProgressBar" class="h-full brand-red rounded-full"></div>
+                        <!-- Loading Putar ala iPhone tepat di tengah QR -->
+                        <div id="orderQrisSpinnerOverlay" class="hidden absolute inset-0 flex items-center justify-center bg-black/15">
+                            <div class="w-14 h-14 rounded-2xl bg-black/65 backdrop-blur-md flex items-center justify-center shadow-xl border border-white/15">
+                                <div class="ios-spinner" aria-label="Memuat QRIS">
+                                    <span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <img id="orderQrisImg" src="" alt="QRIS Pembayaran" class="hidden max-h-56 sm:max-h-64 w-auto rounded-lg bg-white p-1.5 shadow-md">
+                    <!-- Kata-kata Status Loading & Progress Bar (4 Detik) -->
+                    <div id="orderQrisStatusBox" class="hidden mt-3.5 w-52">
+                        <p id="orderQrisLoadingText" class="text-xs font-semibold text-neutral-200 text-center mb-2">Generating QRIS...</p>
+                        <div class="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+                            <div id="orderQrisProgressBar" class="h-full brand-red rounded-full"></div>
+                        </div>
+                    </div>
+
                     <p id="orderQrisMissing" class="hidden text-xs text-amber-400 text-center py-6">
                         Gambar QRIS belum diatur oleh admin. Silakan langsung klik tombol WhatsApp di bawah untuk meminta metode pembayaran.
                     </p>
@@ -1089,7 +1173,7 @@
             logoPosition: "left",
             titleMain: "NETPLIKUN",
             titleAccent: "PREMIUM",
-            navbarSubtitle: "Cek Stok & Daftar Harga",
+            navbarSubtitle: "Layanan Digital Aplikasi Premium",
             catalogTitle: "Katalog Layanan Digital",
             catalogSubtitle: "Pilih produk untuk melihat harga, stok, & keterangan produk",
             whatsapp: "",
@@ -1097,10 +1181,10 @@
             menuCategories: DEFAULT_MENU_CATEGORIES
         };
 
-        const SETTINGS_CACHE_KEY = 'netplikun_ui_cache_v1';
+        const SETTINGS_CACHE_KEY = 'netplikun_ui_cache_v2';
         const LOCAL_STOCK_DEDUCTION_KEY = 'netplikun_local_stock_deductions_v1';
         const VIEW_MODE_KEY = 'netplikun_view_mode_v2';
-        const THEME_STORAGE_KEY = 'netplikun_theme_v1';
+        const THEME_STORAGE_KEY = 'netplikun_theme_v2';
 
         function loadCachedUiSettings() {
             try {
@@ -1160,7 +1244,7 @@
         let gridSwitchTimer = null;
 
         // ========================
-        // MODE DARK & LIGHT
+        // MODE LIGHT (DEFAULT) & DARK
         // ========================
         function syncThemeIcons() {
             const isLight = document.documentElement.classList.contains('light-mode');
@@ -1372,7 +1456,7 @@
             } else {
                 banner.classList.add('hidden');
                 emailDisplay.textContent = '';
-                if (btnAdmin) btnAdmin.title = 'Login Admin';
+                if (btnAdmin) btnAdmin.title = 'Masuk ke Administrasi';
                 if (lockClosed) lockClosed.classList.remove('hidden');
                 if (lockOpen) lockOpen.classList.add('hidden');
                 if (activeDot) activeDot.classList.add('hidden');
@@ -1618,16 +1702,24 @@
             return DEFAULT_MENU_CATEGORIES;
         }
 
+        function resolveNavbarSubtitle(rawSubtitle) {
+            const val = (rawSubtitle || '').trim();
+            if (!val || val.toLowerCase() === 'cek stok & daftar harga') {
+                return DEFAULT_SETTINGS.navbarSubtitle;
+            }
+            return val;
+        }
+
         function applyStoreSettings() {
             const titleMain = (storeSettings.titleMain && storeSettings.titleMain.trim() !== '') ? storeSettings.titleMain : DEFAULT_SETTINGS.titleMain;
             const titleAccent = storeSettings.titleAccent !== undefined ? storeSettings.titleAccent : DEFAULT_SETTINGS.titleAccent;
-            const navbarSubtitle = (storeSettings.navbarSubtitle && storeSettings.navbarSubtitle.trim() !== '') ? storeSettings.navbarSubtitle : DEFAULT_SETTINGS.navbarSubtitle;
+            const navbarSubtitle = resolveNavbarSubtitle(storeSettings.navbarSubtitle);
             const catalogTitle = (storeSettings.catalogTitle && storeSettings.catalogTitle.trim() !== '') ? storeSettings.catalogTitle : DEFAULT_SETTINGS.catalogTitle;
             const catalogSubtitle = (storeSettings.catalogSubtitle && storeSettings.catalogSubtitle.trim() !== '') ? storeSettings.catalogSubtitle : DEFAULT_SETTINGS.catalogSubtitle;
 
             const fullBrandName = titleAccent ? `${titleMain} ${titleAccent}` : titleMain;
 
-            document.title = `${fullBrandName} - Cek Stok & Daftar Harga`;
+            document.title = `${fullBrandName} - ${navbarSubtitle}`;
             document.getElementById('navTitleMain').textContent = titleMain;
             document.getElementById('navTitleAccent').textContent = titleAccent ? ' ' + titleAccent : '';
             document.getElementById('navSubtitle').textContent = navbarSubtitle;
@@ -1930,9 +2022,10 @@
             document.getElementById('loginForm').reset();
             document.getElementById('loginErrorBox').classList.add('hidden');
             document.getElementById('loginPassword').type = 'password';
-            document.getElementById('togglePassText').textContent = 'Lihat';
+            document.getElementById('eyeIconShow').classList.remove('hidden');
+            document.getElementById('eyeIconHide').classList.add('hidden');
             showModal('loginModal');
-            setTimeout(() => document.getElementById('loginEmail').focus(), 140);
+            setTimeout(() => document.getElementById('loginEmail').focus(), 160);
         };
 
         window.closeLoginModal = function() {
@@ -1941,13 +2034,16 @@
 
         window.togglePasswordVisibility = function() {
             const input = document.getElementById('loginPassword');
-            const label = document.getElementById('togglePassText');
+            const eyeShow = document.getElementById('eyeIconShow');
+            const eyeHide = document.getElementById('eyeIconHide');
             if (input.type === 'password') {
                 input.type = 'text';
-                label.textContent = 'Tutup';
+                eyeShow.classList.add('hidden');
+                eyeHide.classList.remove('hidden');
             } else {
                 input.type = 'password';
-                label.textContent = 'Lihat';
+                eyeShow.classList.remove('hidden');
+                eyeHide.classList.add('hidden');
             }
         };
 
@@ -1980,7 +2076,7 @@
                 errBox.classList.remove('hidden');
             } finally {
                 btn.disabled = false;
-                btn.innerText = 'Masuk Admin';
+                btn.innerText = 'Masuk';
             }
         };
 
@@ -2391,7 +2487,7 @@
         cropCanvas.addEventListener('pointercancel', endDrag);
 
         // ========================
-        // FITUR ORDER QRIS & WA + ANIMASI GENERATE QR + AUTO KURANGI STOK
+        // FITUR ORDER QRIS & WA + LOADING PUTAR ALA IPHONE (4 DETIK) + AUTO KURANGI STOK
         // ========================
         function setSendPaymentButtonState(isGenerating) {
             const btnSend = document.getElementById('btnSendPaymentProof');
@@ -2507,21 +2603,28 @@
                 codeRow.classList.add('hidden');
             }
 
-            const qrisLoading = document.getElementById('orderQrisLoading');
+            const qrisFrame = document.getElementById('orderQrisFrame');
+            const qrisImg = document.getElementById('orderQrisImg');
+            const qrisSpinnerOverlay = document.getElementById('orderQrisSpinnerOverlay');
+            const qrisStatusBox = document.getElementById('orderQrisStatusBox');
             const qrisLoadingText = document.getElementById('orderQrisLoadingText');
             const qrisProgressBar = document.getElementById('orderQrisProgressBar');
-            const qrisImg = document.getElementById('orderQrisImg');
             const qrisMissing = document.getElementById('orderQrisMissing');
             const btnDownload = document.getElementById('btnDownloadQris');
 
             if (storeSettings.qris) {
-                qrisImg.classList.add('hidden');
-                qrisImg.classList.remove('qr-reveal');
+                // Tampilkan QRIS dalam kondisi blur + loading putar ala iPhone di tengah selama 4 detik
+                qrisImg.src = storeSettings.qris;
+                qrisImg.classList.remove('qris-sharp');
+                qrisImg.classList.add('qris-blurred');
+
+                qrisFrame.classList.remove('hidden');
+                qrisSpinnerOverlay.classList.remove('hidden');
+                qrisStatusBox.classList.remove('hidden');
                 qrisMissing.classList.add('hidden');
                 btnDownload.classList.add('hidden');
 
                 qrisLoadingText.textContent = 'Generating QRIS...';
-                qrisLoading.classList.remove('hidden');
 
                 qrisProgressBar.classList.remove('qr-progress-bar');
                 void qrisProgressBar.offsetWidth;
@@ -2531,20 +2634,21 @@
 
                 qrisStepTimer = setTimeout(() => {
                     qrisLoadingText.textContent = 'Menyiapkan kode pembayaran...';
-                }, 1050);
+                }, 2000);
 
                 qrisAnimTimer = setTimeout(() => {
-                    qrisLoading.classList.add('hidden');
-                    qrisImg.src = storeSettings.qris;
-                    qrisImg.classList.remove('hidden');
-                    qrisImg.classList.add('qr-reveal');
+                    qrisImg.classList.remove('qris-blurred');
+                    qrisImg.classList.add('qris-sharp');
+                    qrisSpinnerOverlay.classList.add('hidden');
+                    qrisStatusBox.classList.add('hidden');
                     btnDownload.href = storeSettings.qris;
                     btnDownload.classList.remove('hidden');
                     setSendPaymentButtonState(false);
-                }, 2200);
+                }, 4000);
             } else {
-                qrisLoading.classList.add('hidden');
-                qrisImg.classList.add('hidden');
+                qrisFrame.classList.add('hidden');
+                qrisSpinnerOverlay.classList.add('hidden');
+                qrisStatusBox.classList.add('hidden');
                 qrisMissing.classList.remove('hidden');
                 btnDownload.classList.add('hidden');
                 setSendPaymentButtonState(false);
@@ -2625,7 +2729,7 @@
             document.getElementById('settingLogoPosition').value = storeSettings.logoPosition || 'left';
             document.getElementById('settingTitleMain').value = storeSettings.titleMain || DEFAULT_SETTINGS.titleMain;
             document.getElementById('settingTitleAccent').value = storeSettings.titleAccent !== undefined ? storeSettings.titleAccent : DEFAULT_SETTINGS.titleAccent;
-            document.getElementById('settingNavbarSubtitle').value = storeSettings.navbarSubtitle || DEFAULT_SETTINGS.navbarSubtitle;
+            document.getElementById('settingNavbarSubtitle').value = resolveNavbarSubtitle(storeSettings.navbarSubtitle);
             document.getElementById('settingCatalogTitle').value = storeSettings.catalogTitle || DEFAULT_SETTINGS.catalogTitle;
             document.getElementById('settingCatalogSubtitle').value = storeSettings.catalogSubtitle || DEFAULT_SETTINGS.catalogSubtitle;
 
@@ -2805,7 +2909,7 @@
                 <div class="grid grid-cols-12 gap-2 items-center">
                     <input type="text" placeholder="Kategori (cth: 1P1U)" required class="col-span-5 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-cat">
                     <input type="number" placeholder="Harga (40000)" required class="col-span-4 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-price">
-                    <input type="number" placeholder="Stok" required class="col-span-3 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-stock">
+                    <input type="number" placeholder="Stok" required class="col-span-3 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-stock">
                 </div>
                 <input type="text" placeholder="ID Produk (opsional, cth: NF1P1U1B-S atau CC7D-NSA)" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#E50914] var-code">
                 <textarea rows="3" placeholder="Tulis 1 poin per baris (tanpa strip), contoh:&#10;1 Profil 2 User&#10;Plan Premium&#10;Garansi durasi 23 hari" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc"></textarea>
