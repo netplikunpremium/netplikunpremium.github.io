@@ -97,7 +97,7 @@
             </div>
         </div>
 
-        <!-- Bar Filter Kategori Atas (Semua, AI, Streaming, Photo, dst.) -->
+        <!-- Bar Filter Kategori Atas -->
         <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-5 sm:mb-6"></div>
 
         <!-- Panel Kontrol Admin -->
@@ -543,6 +543,11 @@
 
             <!-- Konten Tengah Bisa Di-Scroll -->
             <div class="overflow-y-auto overscroll-contain flex-1 min-h-0 pr-1 space-y-3.5">
+                <!-- Peringatan Real-Time jika Stok Habis Saat QRIS Terbuka -->
+                <div id="orderOutOfStockWarn" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-700 text-xs text-red-200 leading-relaxed">
+                    <strong>Perhatian:</strong> Stok kategori ini baru saja habis! Jika belum transfer, mohon tekan <strong>Kembali</strong>. Jika sudah terlanjur transfer, silakan hubungi admin lewat tombol di bawah.
+                </div>
+
                 <!-- Ringkasan Order -->
                 <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-1.5">
                     <div class="flex justify-between gap-2 text-xs">
@@ -596,7 +601,16 @@
     <!-- Firebase SDK (App + Firestore + Auth) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import {
+            initializeFirestore,
+            collection,
+            doc,
+            setDoc,
+            deleteDoc,
+            onSnapshot,
+            getDocFromServer,
+            getDocsFromServer
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -658,7 +672,10 @@
         }
 
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        // Gunakan Long Polling agar update real-time tidak macet di Wi-Fi/seluler tertentu
+        const db = initializeFirestore(app, {
+            experimentalForceLongPolling: true
+        });
         const auth = getAuth(app);
         const productsCol = collection(db, "products");
         const settingsDocRef = doc(db, "settings", "store");
@@ -670,6 +687,8 @@
         let currentOrder = null;
         let activeDetailProductId = null;
         let activeFilterCategory = 'all';
+        let lastServerRefreshTime = 0;
+        let isRefreshingAll = false;
 
         // ========================
         // PEMANTAUAN SESI LOGIN FIREBASE AUTH
@@ -698,6 +717,96 @@
             }
             return error?.message || "Terjadi kesalahan saat menghubungi server.";
         }
+
+        // ========================
+        // SINKRONISASI LANGSUNG KE SERVER (ANTI DATA LAMA)
+        // ========================
+        function syncOpenModalsWithLatestProducts() {
+            if (activeDetailProductId) {
+                const stillExists = products.some(p => p.id === activeDetailProductId);
+                if (stillExists) {
+                    renderProductDetailContent(activeDetailProductId);
+                } else {
+                    window.closeProductDetail();
+                }
+            }
+
+            if (currentOrder && !document.getElementById('orderModal').classList.contains('hidden')) {
+                const prod = products.find(p => p.id === currentOrder.productId);
+                const warnBox = document.getElementById('orderOutOfStockWarn');
+                if (!prod || !prod.variants) {
+                    if (warnBox) warnBox.classList.remove('hidden');
+                    return;
+                }
+                const variant = prod.variants.find(v => v.category === currentOrder.category);
+                if (!variant || (parseInt(variant.stock) || 0) <= 0) {
+                    if (warnBox) warnBox.classList.remove('hidden');
+                } else {
+                    if (warnBox) warnBox.classList.add('hidden');
+                    currentOrder.price = variant.price;
+                    document.getElementById('orderPrice').textContent = formatRupiahWA(variant.price);
+                }
+            }
+        }
+
+        async function refreshSingleProductFromServer(productId) {
+            const snap = await getDocFromServer(doc(db, "products", productId));
+            if (!snap.exists()) {
+                products = products.filter(p => p.id !== productId);
+                window.renderProducts();
+                syncOpenModalsWithLatestProducts();
+                return null;
+            }
+            const freshData = { id: snap.id, ...snap.data() };
+            const idx = products.findIndex(p => p.id === productId);
+            if (idx !== -1) {
+                products[idx] = freshData;
+            } else {
+                products.push(freshData);
+            }
+            products.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id', { sensitivity: 'base' }));
+            window.renderProducts();
+            syncOpenModalsWithLatestProducts();
+            return freshData;
+        }
+
+        async function refreshAllProductsFromServer(force = false) {
+            const now = Date.now();
+            if (isRefreshingAll) return;
+            if (!force && now - lastServerRefreshTime < 10000) return;
+
+            isRefreshingAll = true;
+            lastServerRefreshTime = now;
+            try {
+                const snapshot = await getDocsFromServer(productsCol);
+                document.getElementById('loadingState').classList.add('hidden');
+                const nextProducts = [];
+                snapshot.forEach((docSnap) => {
+                    nextProducts.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                nextProducts.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id', { sensitivity: 'base' }));
+                products = nextProducts;
+                window.renderProducts();
+                syncOpenModalsWithLatestProducts();
+            } catch (_) {
+                // Abaikan jika sedang offline sementara
+            } finally {
+                isRefreshingAll = false;
+            }
+        }
+
+        // Tarik data terbaru saat pengguna kembali ke tab web / internet menyambung
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                refreshAllProductsFromServer(false);
+            }
+        });
+        window.addEventListener('focus', () => {
+            refreshAllProductsFromServer(false);
+        });
+        window.addEventListener('online', () => {
+            refreshAllProductsFromServer(true);
+        });
 
         // ========================
         // MANAJEMEN TUMPUKAN MODAL + TOMBOL BACK
@@ -794,7 +903,7 @@
 
             const fullBrandName = titleAccent ? `${titleMain} ${titleAccent}` : titleMain;
 
-            document.title = `${fullBrandName} - Katalog Stok & Harga`;
+            document.title = `${fullBrandName} - Cek Stok & Daftar Harga`;
             document.getElementById('navTitleMain').textContent = titleMain;
             document.getElementById('navTitleAccent').textContent = titleAccent ? ' ' + titleAccent : '';
             document.getElementById('navSubtitle').textContent = navbarSubtitle;
@@ -859,21 +968,14 @@
         // Sinkronisasi Produk Real-Time (Urut Abjad A-Z)
         onSnapshot(productsCol, (snapshot) => {
             document.getElementById('loadingState').classList.add('hidden');
+            lastServerRefreshTime = Date.now();
             products = [];
             snapshot.forEach((docSnap) => {
                 products.push({ id: docSnap.id, ...docSnap.data() });
             });
             products.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id', { sensitivity: 'base' }));
             window.renderProducts();
-
-            if (activeDetailProductId) {
-                const stillExists = products.some(p => p.id === activeDetailProductId);
-                if (stillExists) {
-                    renderProductDetailContent(activeDetailProductId);
-                } else {
-                    window.closeProductDetail();
-                }
-            }
+            syncOpenModalsWithLatestProducts();
         }, () => {
             document.getElementById('loadingState').innerHTML = `<p class="text-red-400 text-sm">Gagal terhubung ke database. Pastikan aturan baca (allow read: if true) pada Firestore Rules sudah aktif.</p>`;
         });
@@ -1191,7 +1293,7 @@
         };
 
         // ========================
-        // MODAL DETAIL PRODUK
+        // MODAL DETAIL PRODUK (DENGAN CEK SERVER REAL-TIME)
         // ========================
         function renderProductDetailContent(productId) {
             const product = products.find(p => p.id === productId);
@@ -1251,6 +1353,8 @@
             activeDetailProductId = productId;
             renderProductDetailContent(productId);
             showModal('productDetailModal');
+            // Diam-diam sinkronkan produk ini langsung ke server agar stok/harga selalu terbaru
+            refreshSingleProductFromServer(productId).catch(() => {});
         };
 
         window.closeProductDetail = function() {
@@ -1263,9 +1367,48 @@
             renderProductDetailContent(activeDetailProductId);
         };
 
-        window.orderFromDetail = function() {
+        // Cek stok terbaru langsung ke server sebelum membuka pop-up QRIS
+        window.orderFromDetail = async function() {
             if (!activeDetailProductId) return;
-            window.openOrderModal(activeDetailProductId);
+            const productId = activeDetailProductId;
+            const btnOrder = document.getElementById('btnDetailOrder');
+            const prevProduct = products.find(p => p.id === productId);
+            if (!prevProduct || !prevProduct.variants || prevProduct.variants.length === 0) return;
+
+            const prevIdx = selectedVariantIndex[productId] || 0;
+            const prevVariant = prevProduct.variants[prevIdx] || prevProduct.variants[0];
+            const wantedCategory = prevVariant ? prevVariant.category : '';
+
+            btnOrder.disabled = true;
+            btnOrder.textContent = 'Mengecek stok...';
+
+            try {
+                const freshProduct = await refreshSingleProductFromServer(productId);
+                if (!freshProduct || !freshProduct.variants || freshProduct.variants.length === 0) {
+                    alert("Maaf, produk ini sudah tidak tersedia.");
+                    window.closeProductDetail();
+                    return;
+                }
+
+                let matchedIdx = freshProduct.variants.findIndex(v => v.category === wantedCategory);
+                if (matchedIdx === -1) {
+                    matchedIdx = Math.min(prevIdx, freshProduct.variants.length - 1);
+                }
+                selectedVariantIndex[productId] = matchedIdx;
+                const freshVariant = freshProduct.variants[matchedIdx];
+
+                renderProductDetailContent(productId);
+
+                if (!freshVariant || (parseInt(freshVariant.stock) || 0) <= 0) {
+                    alert("Maaf, stok untuk kategori ini baru saja habis!");
+                    return;
+                }
+
+                window.openOrderModal(productId);
+            } catch (error) {
+                alert("Gagal mengecek stok terbaru ke server. Periksa koneksi internet Anda lalu coba lagi.");
+                renderProductDetailContent(productId);
+            }
         };
 
         // ========================
@@ -1451,12 +1594,20 @@
             const activeIdx = selectedVariantIndex[product.id] || 0;
             const activeVariant = product.variants[activeIdx] || product.variants[0];
 
+            if (!activeVariant || (parseInt(activeVariant.stock) || 0) <= 0) {
+                alert("Maaf, stok untuk kategori ini sedang habis!");
+                renderProductDetailContent(productId);
+                return;
+            }
+
             currentOrder = {
+                productId: product.id,
                 name: product.name,
                 category: activeVariant.category,
                 price: activeVariant.price
             };
 
+            document.getElementById('orderOutOfStockWarn').classList.add('hidden');
             document.getElementById('orderProdName').textContent = product.name;
             document.getElementById('orderCategory').textContent = activeVariant.category;
             document.getElementById('orderPrice').textContent = formatRupiahWA(activeVariant.price);
@@ -1715,7 +1866,7 @@
                     <input type="number" placeholder="Harga (40000)" required class="col-span-4 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-price">
                     <input type="number" placeholder="Stok" required class="col-span-3 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-stock">
                 </div>
-                <textarea rows="3" required placeholder="Tulis 1 poin per baris (tanpa strip), contoh:&#10;1 Profil 2 User&#10;Plan Premium&#10;Garansi durasi 23 hari" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc"></textarea>
+                <textarea rows="3" placeholder="Tulis 1 poin per baris (tanpa strip), contoh:&#10;1 Profil 2 User&#10;Plan Premium&#10;Garansi durasi 23 hari" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc"></textarea>
             `;
             row.querySelector('.var-cat').value = category;
             row.querySelector('.var-price').value = price;
