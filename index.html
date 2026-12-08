@@ -50,6 +50,35 @@
         .modal-box { max-height: 90vh; max-height: 90dvh; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Animasi Generate QRIS */
+        @keyframes qrScanLine {
+            0%, 100% { top: 8%; opacity: 0.9; }
+            50% { top: 88%; opacity: 1; }
+        }
+        @keyframes qrProgressFill {
+            0% { width: 0%; }
+            35% { width: 42%; }
+            70% { width: 78%; }
+            100% { width: 100%; }
+        }
+        @keyframes qrReveal {
+            0% { opacity: 0; transform: scale(0.92); filter: blur(4px); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+        @keyframes qrCellPulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.9; }
+        }
+        .qr-scan-line {
+            animation: qrScanLine 1.2s ease-in-out infinite;
+        }
+        .qr-progress-bar {
+            animation: qrProgressFill 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .qr-reveal {
+            animation: qrReveal 0.45s ease-out forwards;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
@@ -554,6 +583,11 @@
                     <strong>Perhatian:</strong> Stok kategori ini baru saja habis! Jika belum transfer, mohon tekan <strong>Kembali</strong>. Jika sudah terlanjur transfer, silakan hubungi admin lewat tombol di bawah.
                 </div>
 
+                <!-- Notifikasi Stok Sudah Diamankan (-1) -->
+                <div id="orderStockReservedNote" class="hidden p-3 rounded-xl bg-emerald-950/60 border border-emerald-700/70 text-xs text-emerald-200 leading-relaxed">
+                    <strong>Pesanan diproses:</strong> Stok telah dikurangi 1. Silakan lampirkan bukti pembayaran di WhatsApp.
+                </div>
+
                 <!-- Ringkasan Order -->
                 <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-1.5">
                     <div class="flex justify-between gap-2 text-xs">
@@ -574,8 +608,58 @@
                     </div>
                 </div>
 
-                <!-- Gambar QRIS -->
-                <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3.5 flex flex-col items-center">
+                <!-- Gambar QRIS + Animasi Generate QR -->
+                <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3.5 flex flex-col items-center justify-center min-h-[240px]">
+                    <!-- Animasi Generating QRIS -->
+                    <div id="orderQrisLoading" class="hidden flex flex-col items-center justify-center py-3 w-full">
+                        <div class="relative w-40 h-40 rounded-xl bg-[#1a1a1a] border border-neutral-700/80 p-3 flex items-center justify-center overflow-hidden shadow-inner">
+                            <!-- Pola QR Dummy Berdenyut (Grid 5x5) -->
+                            <div class="grid grid-cols-5 gap-1.5 w-full h-full opacity-80">
+                                <!-- Finder Kiri Atas -->
+                                <div class="col-span-2 row-span-2 rounded-sm border-2 border-neutral-400 p-1 flex items-center justify-center">
+                                    <div class="w-full h-full bg-neutral-400 rounded-[1px]"></div>
+                                </div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.1s"></div>
+                                <!-- Finder Kanan Atas -->
+                                <div class="col-span-2 row-span-2 rounded-sm border-2 border-neutral-400 p-1 flex items-center justify-center">
+                                    <div class="w-full h-full bg-neutral-400 rounded-[1px]"></div>
+                                </div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.3s"></div>
+                                <!-- Baris Tengah -->
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.5s"></div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.2s"></div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.6s"></div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.4s"></div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.15s"></div>
+                                <!-- Finder Kiri Bawah -->
+                                <div class="col-span-2 row-span-2 rounded-sm border-2 border-neutral-400 p-1 flex items-center justify-center">
+                                    <div class="w-full h-full bg-neutral-400 rounded-[1px]"></div>
+                                </div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.35s"></div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.55s"></div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.25s"></div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.7s"></div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.45s"></div>
+                                <div class="bg-neutral-500 rounded-[2px]" style="animation: qrCellPulse 0.9s ease-in-out infinite 0.05s"></div>
+                            </div>
+                            <!-- Garis Laser Scan Merah -->
+                            <div class="qr-scan-line absolute left-2 right-2 h-0.5 bg-[#E50914] shadow-[0_0_12px_2px_rgba(229,9,20,0.85)] rounded-full"></div>
+                        </div>
+
+                        <div class="mt-3.5 w-44">
+                            <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-200 mb-2">
+                                <svg class="w-3.5 h-3.5 animate-spin text-brand-red shrink-0" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                                </svg>
+                                <span id="orderQrisLoadingText">Generating QRIS...</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+                                <div id="orderQrisProgressBar" class="h-full brand-red rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
                     <img id="orderQrisImg" src="" alt="QRIS Pembayaran" class="hidden max-h-56 sm:max-h-64 w-auto rounded-lg bg-white p-1.5 shadow-md">
                     <p id="orderQrisMissing" class="hidden text-xs text-amber-400 text-center py-6">
                         Gambar QRIS belum diatur oleh admin. Silakan langsung klik tombol WhatsApp di bawah untuk meminta metode pembayaran.
@@ -598,11 +682,11 @@
                 <button type="button" onclick="closeOrderModal()" class="px-3.5 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 shrink-0 transition">
                     Kembali
                 </button>
-                <button type="button" onclick="goToWhatsApp()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                <button type="button" id="btnSendPaymentProof" onclick="goToWhatsApp()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0" viewBox="0 0 24 24">
                         <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.125-4.484-5.281-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.25.219-.313.422-.266.719-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
                     </svg>
-                    <span>Kirim Bukti Pembayaran</span>
+                    <span id="btnSendPaymentText">Kirim Bukti Pembayaran</span>
                 </button>
             </div>
         </div>
@@ -619,7 +703,8 @@
             deleteDoc,
             onSnapshot,
             getDocFromServer,
-            getDocsFromServer
+            getDocsFromServer,
+            runTransaction
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
@@ -655,6 +740,7 @@
         };
 
         const SETTINGS_CACHE_KEY = 'netplikun_ui_cache_v1';
+        const LOCAL_STOCK_DEDUCTION_KEY = 'netplikun_local_stock_deductions_v1';
 
         function loadCachedUiSettings() {
             try {
@@ -698,9 +784,11 @@
         let activeFilterCategory = 'all';
         let lastServerRefreshTime = 0;
         let isRefreshingAll = false;
+        let qrisAnimTimer = null;
+        let qrisStepTimer = null;
 
         // ========================
-        // HELPER ID PRODUK (AMAN SAAT SYNC SPREADSHEET)
+        // HELPER ID PRODUK & PENGURANGAN STOK LOKAL (FALLBACK)
         // ========================
         function normalizeCatKey(text) {
             return String(text || '').trim().replace(/\s+/g, ' ').toLowerCase();
@@ -718,6 +806,82 @@
             return String(variant.code || '').trim();
         }
 
+        function getLocalStockDeductions() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STOCK_DEDUCTION_KEY);
+                return raw ? (JSON.parse(raw) || {}) : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function saveLocalStockDeductions(map) {
+            try {
+                localStorage.setItem(LOCAL_STOCK_DEDUCTION_KEY, JSON.stringify(map));
+            } catch (_) {}
+        }
+
+        function makeStockKey(productId, category) {
+            return `${productId}::${normalizeCatKey(category)}`;
+        }
+
+        function recordLocalStockDeduction(productId, category, serverStockBefore) {
+            const map = getLocalStockDeductions();
+            const key = makeStockKey(productId, category);
+            const existing = map[key];
+            if (existing && existing.baseServerStock === serverStockBefore) {
+                existing.deducted = (existing.deducted || 0) + 1;
+                existing.updatedAt = Date.now();
+            } else {
+                map[key] = {
+                    baseServerStock: serverStockBefore,
+                    deducted: 1,
+                    updatedAt: Date.now()
+                };
+            }
+            saveLocalStockDeductions(map);
+        }
+
+        function applyLocalStockDeductionsToProduct(product) {
+            if (!product || !Array.isArray(product.variants)) return product;
+            const map = getLocalStockDeductions();
+            let mapChanged = false;
+
+            const adjustedVariants = product.variants.map(v => {
+                const serverStock = Math.max(0, parseInt(v.stock) || 0);
+                const key = makeStockKey(product.id, v.category);
+                const entry = map[key];
+
+                if (!entry) {
+                    return { ...v, _serverStock: serverStock };
+                }
+
+                // Jika stok server berubah, hapus catatan lokal agar selalu sinkron dengan server
+                if (entry.baseServerStock !== serverStock) {
+                    delete map[key];
+                    mapChanged = true;
+                    return { ...v, _serverStock: serverStock };
+                }
+
+                // Jika mode admin aktif, tampilkan stok asli server
+                if (isAdmin) {
+                    return { ...v, _serverStock: serverStock };
+                }
+
+                return {
+                    ...v,
+                    stock: Math.max(0, serverStock - (entry.deducted || 0)),
+                    _serverStock: serverStock
+                };
+            });
+
+            if (mapChanged) {
+                saveLocalStockDeductions(map);
+            }
+
+            return { ...product, variants: adjustedVariants };
+        }
+
         // ========================
         // PEMANTAUAN SESI LOGIN FIREBASE AUTH
         // ========================
@@ -731,12 +895,24 @@
                 banner.classList.remove('hidden');
                 btnText.innerText = "Admin Aktif";
                 emailDisplay.textContent = user.email ? `(${user.email})` : '';
+                // Pastikan admin melihat stok asli server
+                products = products.map(p => ({
+                    ...p,
+                    variants: Array.isArray(p.variants)
+                        ? p.variants.map(v => ({
+                            ...v,
+                            stock: v._serverStock !== undefined ? v._serverStock : v.stock
+                        }))
+                        : []
+                }));
             } else {
                 banner.classList.add('hidden');
                 btnText.innerText = "Admin";
                 emailDisplay.textContent = '';
+                products = products.map(p => applyLocalStockDeductionsToProduct(p));
             }
             window.renderProducts();
+            syncOpenModalsWithLatestProducts();
         });
 
         function formatFirestoreError(error) {
@@ -760,8 +936,14 @@
             }
 
             if (currentOrder && !document.getElementById('orderModal').classList.contains('hidden')) {
-                const prod = products.find(p => p.id === currentOrder.productId);
                 const warnBox = document.getElementById('orderOutOfStockWarn');
+                // Jangan tampilkan peringatan stok habis jika stok berkurang karena tombol kirim bukti pembeli ini sendiri
+                if (currentOrder.stockDeducted) {
+                    if (warnBox) warnBox.classList.add('hidden');
+                    return;
+                }
+
+                const prod = products.find(p => p.id === currentOrder.productId);
                 if (!prod || !prod.variants) {
                     if (warnBox) warnBox.classList.remove('hidden');
                     return;
@@ -794,7 +976,7 @@
                 syncOpenModalsWithLatestProducts();
                 return null;
             }
-            const freshData = { id: snap.id, ...snap.data() };
+            const freshData = applyLocalStockDeductionsToProduct({ id: snap.id, ...snap.data() });
             const idx = products.findIndex(p => p.id === productId);
             if (idx !== -1) {
                 products[idx] = freshData;
@@ -819,7 +1001,7 @@
                 document.getElementById('loadingState').classList.add('hidden');
                 const nextProducts = [];
                 snapshot.forEach((docSnap) => {
-                    nextProducts.push({ id: docSnap.id, ...docSnap.data() });
+                    nextProducts.push(applyLocalStockDeductionsToProduct({ id: docSnap.id, ...docSnap.data() }));
                 });
                 nextProducts.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id', { sensitivity: 'base' }));
                 products = nextProducts;
@@ -850,6 +1032,17 @@
         let modalStack = [];
         let pendingHistoryBacks = 0;
 
+        function clearQrisTimers() {
+            if (qrisAnimTimer) {
+                clearTimeout(qrisAnimTimer);
+                qrisAnimTimer = null;
+            }
+            if (qrisStepTimer) {
+                clearTimeout(qrisStepTimer);
+                qrisStepTimer = null;
+            }
+        }
+
         function showModal(modalId) {
             const el = document.getElementById(modalId);
             if (!el || !el.classList.contains('hidden')) return;
@@ -871,6 +1064,9 @@
 
             if (modalId === 'productDetailModal') {
                 activeDetailProductId = null;
+            }
+            if (modalId === 'orderModal') {
+                clearQrisTimers();
             }
 
             if (modalStack.length === 0) {
@@ -1007,7 +1203,7 @@
             lastServerRefreshTime = Date.now();
             products = [];
             snapshot.forEach((docSnap) => {
-                products.push({ id: docSnap.id, ...docSnap.data() });
+                products.push(applyLocalStockDeductionsToProduct({ id: docSnap.id, ...docSnap.data() }));
             });
             products.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id', { sensitivity: 'base' }));
             window.renderProducts();
@@ -1632,8 +1828,85 @@
         cropCanvas.addEventListener('pointercancel', endDrag);
 
         // ========================
-        // FITUR ORDER QRIS & WA
+        // FITUR ORDER QRIS & WA + ANIMASI GENERATE QR + AUTO KURANGI STOK
         // ========================
+        function setSendPaymentButtonState(isGenerating) {
+            const btnSend = document.getElementById('btnSendPaymentProof');
+            const btnText = document.getElementById('btnSendPaymentText');
+            if (!btnSend || !btnText) return;
+
+            if (isGenerating) {
+                btnSend.disabled = true;
+                btnSend.className = 'flex-1 bg-neutral-800 text-neutral-400 text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-2 cursor-not-allowed';
+                btnText.textContent = 'Menyiapkan QRIS...';
+            } else {
+                btnSend.disabled = false;
+                btnSend.className = 'flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg cursor-pointer';
+                btnText.textContent = 'Kirim Bukti Pembayaran';
+            }
+        }
+
+        async function deductOrderStock(order) {
+            if (!order || order.stockDeducted) return;
+            order.stockDeducted = true;
+
+            const targetKey = normalizeCatKey(order.category);
+            let serverStockBefore = null;
+
+            // 1. Langsung kurangi stok di tampilan agar terasa otomatis berkurang 1
+            const localProd = products.find(p => p.id === order.productId);
+            if (localProd && Array.isArray(localProd.variants)) {
+                const localVar = localProd.variants.find(v => normalizeCatKey(v.category) === targetKey);
+                if (localVar) {
+                    serverStockBefore = localVar._serverStock !== undefined
+                        ? localVar._serverStock
+                        : Math.max(0, parseInt(localVar.stock) || 0);
+                    const currentDisplayStock = Math.max(0, parseInt(localVar.stock) || 0);
+                    if (currentDisplayStock > 0) {
+                        localVar.stock = currentDisplayStock - 1;
+                    }
+                }
+            }
+
+            window.renderProducts();
+            if (activeDetailProductId === order.productId) {
+                renderProductDetailContent(order.productId);
+            }
+
+            const reservedNote = document.getElementById('orderStockReservedNote');
+            if (reservedNote) reservedNote.classList.remove('hidden');
+
+            // 2. Coba kurangi stok 1 di Firestore (sinkron global jika Firestore Rules mengizinkan)
+            try {
+                const prodRef = doc(db, "products", order.productId);
+                await runTransaction(db, async (transaction) => {
+                    const snap = await transaction.get(prodRef);
+                    if (!snap.exists()) return;
+                    const data = snap.data();
+                    if (!Array.isArray(data.variants)) return;
+
+                    let updated = false;
+                    const newVariants = data.variants.map(v => {
+                        if (!updated && normalizeCatKey(v.category) === targetKey) {
+                            const currentStock = Math.max(0, parseInt(v.stock) || 0);
+                            updated = true;
+                            return { ...v, stock: Math.max(0, currentStock - 1) };
+                        }
+                        return v;
+                    });
+
+                    if (updated) {
+                        transaction.update(prodRef, { variants: newVariants });
+                    }
+                });
+            } catch (_) {
+                // Fallback lokal jika Firestore Rules hanya mengizinkan write oleh Admin
+                if (serverStockBefore !== null && serverStockBefore > 0) {
+                    recordLocalStockDeduction(order.productId, order.category, serverStockBefore);
+                }
+            }
+        }
+
         window.openOrderModal = function(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
@@ -1647,6 +1920,8 @@
                 return;
             }
 
+            clearQrisTimers();
+
             const variantCode = getVariantCode(product, activeVariant);
 
             currentOrder = {
@@ -1654,10 +1929,12 @@
                 name: product.name,
                 category: activeVariant.category,
                 code: variantCode,
-                price: activeVariant.price
+                price: activeVariant.price,
+                stockDeducted: false
             };
 
             document.getElementById('orderOutOfStockWarn').classList.add('hidden');
+            document.getElementById('orderStockReservedNote').classList.add('hidden');
             document.getElementById('orderProdName').textContent = product.name;
             document.getElementById('orderCategory').textContent = activeVariant.category;
             document.getElementById('orderPrice').textContent = formatRupiahWA(activeVariant.price);
@@ -1670,26 +1947,56 @@
                 codeRow.classList.add('hidden');
             }
 
+            const qrisLoading = document.getElementById('orderQrisLoading');
+            const qrisLoadingText = document.getElementById('orderQrisLoadingText');
+            const qrisProgressBar = document.getElementById('orderQrisProgressBar');
             const qrisImg = document.getElementById('orderQrisImg');
             const qrisMissing = document.getElementById('orderQrisMissing');
             const btnDownload = document.getElementById('btnDownloadQris');
 
             if (storeSettings.qris) {
-                qrisImg.src = storeSettings.qris;
-                qrisImg.classList.remove('hidden');
+                // Mulai animasi Generate QR selama ~2.2 detik sebelum menampilkan gambar QRIS
+                qrisImg.classList.add('hidden');
+                qrisImg.classList.remove('qr-reveal');
                 qrisMissing.classList.add('hidden');
-                btnDownload.href = storeSettings.qris;
-                btnDownload.classList.remove('hidden');
+                btnDownload.classList.add('hidden');
+
+                qrisLoadingText.textContent = 'Generating QRIS...';
+                qrisLoading.classList.remove('hidden');
+
+                // Reset animasi progress bar agar selalu mulai dari 0%
+                qrisProgressBar.classList.remove('qr-progress-bar');
+                void qrisProgressBar.offsetWidth;
+                qrisProgressBar.classList.add('qr-progress-bar');
+
+                setSendPaymentButtonState(true);
+
+                qrisStepTimer = setTimeout(() => {
+                    qrisLoadingText.textContent = 'Menyiapkan kode pembayaran...';
+                }, 1050);
+
+                qrisAnimTimer = setTimeout(() => {
+                    qrisLoading.classList.add('hidden');
+                    qrisImg.src = storeSettings.qris;
+                    qrisImg.classList.remove('hidden');
+                    qrisImg.classList.add('qr-reveal');
+                    btnDownload.href = storeSettings.qris;
+                    btnDownload.classList.remove('hidden');
+                    setSendPaymentButtonState(false);
+                }, 2200);
             } else {
+                qrisLoading.classList.add('hidden');
                 qrisImg.classList.add('hidden');
                 qrisMissing.classList.remove('hidden');
                 btnDownload.classList.add('hidden');
+                setSendPaymentButtonState(false);
             }
 
             showModal('orderModal');
         };
 
         window.closeOrderModal = function() {
+            clearQrisTimers();
             hideModal('orderModal');
         };
 
@@ -1703,6 +2010,9 @@
             if (waNumber.startsWith('0')) {
                 waNumber = '62' + waNumber.slice(1);
             }
+
+            // Otomatis kurangi stok 1 saat tombol ditekan
+            deductOrderStock(currentOrder);
 
             const codePart = currentOrder.code ? ` (${currentOrder.code})` : '';
             const pesan = `Saya sudah pesan ${currentOrder.name} ${currentOrder.category}${codePart} ${formatRupiahWA(currentOrder.price)}`;
@@ -1967,7 +2277,8 @@
                     product.variants.forEach(v => {
                         const desc = v.description !== undefined ? v.description : (product.description || '');
                         const code = getVariantCode(product, v);
-                        window.addVariantRow(v.category, v.price, v.stock, desc, code);
+                        const trueStock = v._serverStock !== undefined ? v._serverStock : v.stock;
+                        window.addVariantRow(v.category, v.price, trueStock, desc, code);
                     });
                 }
             } else {
