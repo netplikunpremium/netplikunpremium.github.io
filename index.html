@@ -2000,25 +2000,42 @@
             hideModal('orderModal');
         };
 
-        window.goToWhatsApp = function() {
-            if (!currentOrder) return;
-            let waNumber = (storeSettings.whatsapp || '').replace(/\D/g, '');
-            if (!waNumber) {
-                alert("Nomor WhatsApp Admin belum diatur. Silakan hubungi admin.");
-                return;
-            }
-            if (waNumber.startsWith('0')) {
-                waNumber = '62' + waNumber.slice(1);
-            }
+        window.goToWhatsApp = async function() {
+    if (!currentOrder) return;
+    let waNumber = (storeSettings.whatsapp || '').replace(/\D/g, '');
+    if (!waNumber) {
+        alert("Nomor WhatsApp Admin belum diatur. Silakan hubungi admin.");
+        return;
+    }
+    if (waNumber.startsWith('0')) {
+        waNumber = '62' + waNumber.slice(1);
+    }
 
-            // Otomatis kurangi stok 1 saat tombol ditekan
-            deductOrderStock(currentOrder);
+    const btnSend = document.getElementById('btnSendPaymentProof');
+    const btnText = document.getElementById('btnSendPaymentText');
+    if (btnSend && btnText) {
+        btnSend.disabled = true;
+        btnText.textContent = 'Memproses pesanan...';
+    }
 
-            const codePart = currentOrder.code ? ` (${currentOrder.code})` : '';
-            const pesan = `Saya sudah pesan ${currentOrder.name} ${currentOrder.category}${codePart} ${formatRupiahWA(currentOrder.price)}`;
-            const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
-            window.open(url, '_blank');
-        };
+    // Tunggu proses simpan pengurangan stok ke Firebase selesai (maksimal 2 detik agar tidak macet jika sinyal lambat)
+    await Promise.race([
+        deductOrderStock(currentOrder),
+        new Promise(resolve => setTimeout(resolve, 2000))
+    ]);
+
+    if (btnSend && btnText) {
+        btnSend.disabled = false;
+        btnText.textContent = 'Kirim Bukti Pembayaran';
+    }
+
+    const codePart = currentOrder.code ? ` (${currentOrder.code})` : '';
+    const pesan = `Saya sudah pesan ${currentOrder.name} ${currentOrder.category}${codePart} ${formatRupiahWA(currentOrder.price)}`;
+    const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
+
+    // Pakai location.href agar langsung buka aplikasi WA di HP tanpa terblokir pop-up blocker
+    window.location.href = url;
+};
 
         // ========================
         // PENGATURAN TOKO, LOGO, JUDUL, QRIS & WA
