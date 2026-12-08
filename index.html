@@ -92,7 +92,7 @@
                 <p id="catalogSubtitleEl" class="text-xs sm:text-sm text-neutral-400 mt-1 break-words">Pilih produk untuk melihat harga, stok, & keterangan produk</p>
             </div>
             <div class="relative w-full md:w-72 shrink-0">
-                <input type="text" id="searchInput" onkeyup="renderProducts()" placeholder="Cari aplikasi (cth: Netflix)..." 
+                <input type="text" id="searchInput" onkeyup="renderProducts()" placeholder="Cari aplikasi atau ID..." 
                     class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#E50914]">
             </div>
         </div>
@@ -107,7 +107,7 @@
                     <span class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-red-600 text-white rounded">Mode Admin Aktif</span>
                     <span id="adminEmailDisplay" class="text-[11px] text-neutral-400 truncate"></span>
                 </div>
-                <p class="text-xs sm:text-sm text-neutral-300">Perubahan produk, kategori atas, logo 1:1, judul, QRIS, dan WA langsung tersimpan online.</p>
+                <p class="text-xs sm:text-sm text-neutral-300">Perubahan produk, ID produk, kategori atas, logo 1:1, judul, QRIS, dan WA langsung tersimpan online.</p>
             </div>
             <div class="flex flex-wrap gap-2 w-full md:w-auto">
                 <button onclick="openProductModal()" class="flex-1 sm:flex-none brand-red brand-red-hover text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition shadow-lg">
@@ -254,6 +254,12 @@
                     </div>
                 </div>
 
+                <!-- ID Produk (Tepat di bawah Pilih Kategori Akun, tampil untuk semua) -->
+                <div id="detailVariantCodeBox" class="hidden bg-[#141414] border border-neutral-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 shrink-0">ID Produk</span>
+                    <span id="detailVariantCode" class="text-xs sm:text-sm font-mono font-bold text-neutral-100 tracking-wide text-right break-all"></span>
+                </div>
+
                 <!-- Kotak Harga & Stok Kategori Terpilih -->
                 <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3.5 space-y-2.5">
                     <div class="flex items-start justify-between gap-2">
@@ -331,7 +337,7 @@
 
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase">Daftar Varian, Harga, Stok & Keterangan</label>
+                            <label class="block text-xs font-semibold text-neutral-300 uppercase">Daftar Varian, ID Produk, Harga, Stok & Keterangan</label>
                             <button type="button" onclick="addVariantRow()" class="text-xs text-brand-red hover:underline font-semibold">+ Tambah Varian</button>
                         </div>
                         <p class="text-[11px] text-neutral-500 mb-2.5">Klik tombol panah <span class="text-neutral-300 font-semibold">▲ / ▼</span> untuk mengatur urutan. Tulis tiap poin keterangan di baris baru.</p>
@@ -558,6 +564,10 @@
                         <span class="text-neutral-400 shrink-0">Kategori</span>
                         <span id="orderCategory" class="font-semibold text-neutral-200 text-right break-words"></span>
                     </div>
+                    <div id="orderCodeRow" class="hidden flex justify-between gap-2 text-xs">
+                        <span class="text-neutral-400 shrink-0">ID Produk</span>
+                        <span id="orderCode" class="font-mono font-semibold text-neutral-200 text-right break-all"></span>
+                    </div>
                     <div class="flex justify-between items-center gap-2 pt-2 border-t border-neutral-800">
                         <span class="text-xs text-neutral-400">Total Bayar</span>
                         <span id="orderPrice" class="text-base sm:text-lg font-extrabold text-brand-red"></span>
@@ -672,7 +682,6 @@
         }
 
         const app = initializeApp(firebaseConfig);
-        // Gunakan Long Polling agar update real-time tidak macet di Wi-Fi/seluler tertentu
         const db = initializeFirestore(app, {
             experimentalForceLongPolling: true
         });
@@ -689,6 +698,25 @@
         let activeFilterCategory = 'all';
         let lastServerRefreshTime = 0;
         let isRefreshingAll = false;
+
+        // ========================
+        // HELPER ID PRODUK (AMAN SAAT SYNC SPREADSHEET)
+        // ========================
+        function normalizeCatKey(text) {
+            return String(text || '').trim().replace(/\s+/g, ' ').toLowerCase();
+        }
+
+        function getVariantCode(product, variant) {
+            if (!product || !variant) return '';
+            if (Array.isArray(product.variantCodes)) {
+                const targetKey = normalizeCatKey(variant.category);
+                const found = product.variantCodes.find(item =>
+                    item && normalizeCatKey(item.category) === targetKey
+                );
+                if (found && found.code) return String(found.code).trim();
+            }
+            return String(variant.code || '').trim();
+        }
 
         // ========================
         // PEMANTAUAN SESI LOGIN FIREBASE AUTH
@@ -719,7 +747,7 @@
         }
 
         // ========================
-        // SINKRONISASI LANGSUNG KE SERVER (ANTI DATA LAMA)
+        // SINKRONISASI LANGSUNG KE SERVER
         // ========================
         function syncOpenModalsWithLatestProducts() {
             if (activeDetailProductId) {
@@ -744,7 +772,16 @@
                 } else {
                     if (warnBox) warnBox.classList.add('hidden');
                     currentOrder.price = variant.price;
+                    currentOrder.code = getVariantCode(prod, variant);
                     document.getElementById('orderPrice').textContent = formatRupiahWA(variant.price);
+
+                    const codeRow = document.getElementById('orderCodeRow');
+                    if (currentOrder.code) {
+                        document.getElementById('orderCode').textContent = currentOrder.code;
+                        codeRow.classList.remove('hidden');
+                    } else {
+                        codeRow.classList.add('hidden');
+                    }
                 }
             }
         }
@@ -795,7 +832,6 @@
             }
         }
 
-        // Tarik data terbaru saat pengguna kembali ke tab web / internet menyambung
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') {
                 refreshAllProductsFromServer(false);
@@ -1042,12 +1078,15 @@
         window.renderProducts = function() {
             const grid = document.getElementById('productGrid');
             const emptyState = document.getElementById('emptyState');
-            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
 
             grid.innerHTML = '';
             const filtered = products.filter(p => {
-                const matchKeyword = (p.name || '').toLowerCase().includes(keyword);
-                if (!matchKeyword) return false;
+                const matchName = (p.name || '').toLowerCase().includes(keyword);
+                const matchCode = keyword !== '' && Array.isArray(p.variants) && p.variants.some(v =>
+                    getVariantCode(p, v).toLowerCase().includes(keyword)
+                );
+                if (!matchName && !matchCode) return false;
                 if (activeFilterCategory === 'all') return true;
                 const prodCats = Array.isArray(p.menuCategories) ? p.menuCategories : [];
                 return prodCats.includes(activeFilterCategory);
@@ -1293,7 +1332,7 @@
         };
 
         // ========================
-        // MODAL DETAIL PRODUK (DENGAN CEK SERVER REAL-TIME)
+        // MODAL DETAIL PRODUK
         // ========================
         function renderProductDetailContent(productId) {
             const product = products.find(p => p.id === productId);
@@ -1306,6 +1345,7 @@
             const activeVariant = product.variants[activeIdx] || product.variants[0];
             const totalStock = getTotalStock(product);
             const isReady = activeVariant && (parseInt(activeVariant.stock) || 0) > 0;
+            const variantCode = getVariantCode(product, activeVariant);
 
             const logoEl = document.getElementById('detailProdLogo');
             logoEl.src = product.logo;
@@ -1320,6 +1360,15 @@
             selectEl.innerHTML = product.variants.map((v, idx) =>
                 `<option value="${idx}" ${idx === activeIdx ? 'selected' : ''}>${escapeHtml(v.category)} — ${formatRupiahWA(v.price)}</option>`
             ).join('');
+
+            // Tampilkan ID Produk tepat di bawah Pilih Kategori Akun (terlihat oleh semua)
+            const codeBox = document.getElementById('detailVariantCodeBox');
+            if (variantCode) {
+                document.getElementById('detailVariantCode').textContent = variantCode;
+                codeBox.classList.remove('hidden');
+            } else {
+                codeBox.classList.add('hidden');
+            }
 
             document.getElementById('detailSelectedCatName').textContent = activeVariant.category;
 
@@ -1353,7 +1402,6 @@
             activeDetailProductId = productId;
             renderProductDetailContent(productId);
             showModal('productDetailModal');
-            // Diam-diam sinkronkan produk ini langsung ke server agar stok/harga selalu terbaru
             refreshSingleProductFromServer(productId).catch(() => {});
         };
 
@@ -1367,7 +1415,6 @@
             renderProductDetailContent(activeDetailProductId);
         };
 
-        // Cek stok terbaru langsung ke server sebelum membuka pop-up QRIS
         window.orderFromDetail = async function() {
             if (!activeDetailProductId) return;
             const productId = activeDetailProductId;
@@ -1600,10 +1647,13 @@
                 return;
             }
 
+            const variantCode = getVariantCode(product, activeVariant);
+
             currentOrder = {
                 productId: product.id,
                 name: product.name,
                 category: activeVariant.category,
+                code: variantCode,
                 price: activeVariant.price
             };
 
@@ -1611,6 +1661,14 @@
             document.getElementById('orderProdName').textContent = product.name;
             document.getElementById('orderCategory').textContent = activeVariant.category;
             document.getElementById('orderPrice').textContent = formatRupiahWA(activeVariant.price);
+
+            const codeRow = document.getElementById('orderCodeRow');
+            if (variantCode) {
+                document.getElementById('orderCode').textContent = variantCode;
+                codeRow.classList.remove('hidden');
+            } else {
+                codeRow.classList.add('hidden');
+            }
 
             const qrisImg = document.getElementById('orderQrisImg');
             const qrisMissing = document.getElementById('orderQrisMissing');
@@ -1646,7 +1704,8 @@
                 waNumber = '62' + waNumber.slice(1);
             }
 
-            const pesan = `Saya sudah pesan ${currentOrder.name} ${currentOrder.category} ${formatRupiahWA(currentOrder.price)}`;
+            const codePart = currentOrder.code ? ` (${currentOrder.code})` : '';
+            const pesan = `Saya sudah pesan ${currentOrder.name} ${currentOrder.category}${codePart} ${formatRupiahWA(currentOrder.price)}`;
             const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
             window.open(url, '_blank');
         };
@@ -1848,7 +1907,7 @@
             refreshVariantNumbers();
         };
 
-        window.addVariantRow = function(category = '', price = '', stock = '', description = '') {
+        window.addVariantRow = function(category = '', price = '', stock = '', description = '', code = '') {
             const container = document.getElementById('variantsContainer');
             const row = document.createElement('div');
             row.className = "bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-2.5 variant-row";
@@ -1866,11 +1925,13 @@
                     <input type="number" placeholder="Harga (40000)" required class="col-span-4 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-price">
                     <input type="number" placeholder="Stok" required class="col-span-3 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-stock">
                 </div>
+                <input type="text" placeholder="ID Produk (opsional, cth: NF1P1U1B-S atau CC7D-NSA)" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#E50914] var-code">
                 <textarea rows="3" placeholder="Tulis 1 poin per baris (tanpa strip), contoh:&#10;1 Profil 2 User&#10;Plan Premium&#10;Garansi durasi 23 hari" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc"></textarea>
             `;
             row.querySelector('.var-cat').value = category;
             row.querySelector('.var-price').value = price;
             row.querySelector('.var-stock').value = stock;
+            row.querySelector('.var-code').value = code;
             row.querySelector('.var-desc').value = description;
             container.appendChild(row);
             refreshVariantNumbers();
@@ -1905,7 +1966,8 @@
                     renderProductMenuCategoryCheckboxes(Array.isArray(product.menuCategories) ? product.menuCategories : []);
                     product.variants.forEach(v => {
                         const desc = v.description !== undefined ? v.description : (product.description || '');
-                        window.addVariantRow(v.category, v.price, v.stock, desc);
+                        const code = getVariantCode(product, v);
+                        window.addVariantRow(v.category, v.price, v.stock, desc, code);
                     });
                 }
             } else {
@@ -1940,13 +2002,19 @@
             const menuCategories = [...document.querySelectorAll('.prod-menu-cat-cb:checked')].map(cb => cb.value);
 
             const variants = [];
+            const variantCodes = [];
             rows.forEach(row => {
+                const category = row.querySelector('.var-cat').value.trim();
+                const code = row.querySelector('.var-code').value.trim();
                 variants.push({
-                    category: row.querySelector('.var-cat').value.trim(),
+                    category,
                     price: parseInt(row.querySelector('.var-price').value) || 0,
                     stock: parseInt(row.querySelector('.var-stock').value) || 0,
                     description: row.querySelector('.var-desc').value.trim()
                 });
+                if (code) {
+                    variantCodes.push({ category, code });
+                }
             });
 
             const existingProduct = products.find(p => p.id === id);
@@ -1955,6 +2023,7 @@
                 logo,
                 menuCategories,
                 variants,
+                variantCodes,
                 createdAt: existingProduct ? existingProduct.createdAt : Date.now()
             };
 
