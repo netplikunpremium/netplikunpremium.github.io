@@ -1548,7 +1548,7 @@
             </div>
             <div class="space-y-1">
                 <p id="langSwitchTitle" class="text-sm font-bold text-white leading-snug">Switching to English...</p>
-                <p id="langSwitchSub" class="text-[11px] text-neutral-400 leading-snug">Translating catalog &amp; product details</p>
+                <p id="langSwitchSub" class="hidden text-[11px] text-neutral-400 leading-snug"></p>
             </div>
         </div>
     </div>
@@ -2377,9 +2377,9 @@
 
             if (badge) {
                 if (isRealtimeRateMode() && currentCurrency === 'USD') {
-                    badge.innerHTML = currentLang === 'en'
-                        ? `Today's rate : $1 = ${escapeHtml(rateStr)} (<em class="italic">Updated ${escapeHtml(timeStr)}</em>)`
-                        : `Kurs hari ini : $1 = ${escapeHtml(rateStr)} (<em class="italic">Update ${escapeHtml(timeStr)}</em>)`;
+                    badge.textContent = currentLang === 'en'
+                        ? `Today's rate : $1 = ${rateStr}`
+                        : `Kurs hari ini : $1 = ${rateStr}`;
                     badge.classList.remove('hidden');
                 } else {
                     badge.classList.add('hidden');
@@ -2390,9 +2390,7 @@
                 if (isFetchingRealtimeRate) {
                     preview.textContent = currentLang === 'en' ? 'Fetching real-time rate...' : 'Mengambil kurs realtime...';
                 } else if (realtimeUsdState.rate) {
-                    preview.innerHTML = currentLang === 'en'
-                        ? `$1 = ${escapeHtml(formatIdrCompact(realtimeUsdState.rate))} (<em class="italic">Updated ${escapeHtml(timeStr)}</em>)`
-                        : `$1 = ${escapeHtml(formatIdrCompact(realtimeUsdState.rate))} (<em class="italic">Update ${escapeHtml(timeStr)}</em>)`;
+                    preview.textContent = `$1 = ${formatIdrCompact(realtimeUsdState.rate)}`;
                 } else {
                     preview.textContent = currentLang === 'en'
                         ? `$1 = ${rateStr} (fallback)`
@@ -2568,7 +2566,6 @@
 
             isSwitchingCurrency = true;
             const isEn = currentLang === 'en';
-            const rateStr = formatIdrCompact(getUsdRate());
             if (badge) badge.textContent = next === 'USD' ? '$' : 'Rp';
             if (title) {
                 title.textContent = next === 'USD'
@@ -2576,9 +2573,8 @@
                     : (isEn ? 'Converting to Rupiah (Rp)...' : 'Sedang mengkonversi ke mata uang Rupiah (Rp)...');
             }
             if (sub) {
-                sub.textContent = next === 'USD'
-                    ? (isEn ? `Current rate ${rateStr} = $1` : `Kurs saat ini ${rateStr} = $1`)
-                    : (isEn ? `Current rate $1 = ${rateStr}` : `Kurs saat ini $1 = ${rateStr}`);
+                sub.textContent = '';
+                sub.classList.add('hidden');
             }
 
             overlay.classList.remove('hidden', 'is-closing');
@@ -2595,7 +2591,7 @@
                     overlay.classList.remove('is-closing');
                     isSwitchingCurrency = false;
                 }, 220);
-            }, 2000);
+            }, 1500);
         };
 
         window.copyPaymentField = async function(value, btnEl) {
@@ -2793,9 +2789,8 @@
                     : 'Mengalihkan ke Bahasa Indonesia...';
             }
             if (sub) {
-                sub.textContent = nextLang === 'en'
-                    ? 'Translating catalog & product details'
-                    : 'Memuat tampilan Bahasa Indonesia';
+                sub.textContent = '';
+                sub.classList.add('hidden');
             }
 
             overlay.classList.remove('hidden', 'is-closing');
