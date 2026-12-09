@@ -2208,9 +2208,9 @@
             document.getElementById('detailTotalStockText').textContent = `Stok : ${totalStock} • ${product.variants.length} pilihan produk`;
 
             const selectEl = document.getElementById('detailCategorySelect');
-            selectEl.innerHTML = product.variants.map((v, idx) =>
-                `<option value="${idx}" ${idx === activeIdx ? 'selected' : ''}>${escapeHtml(v.category)} — ${formatRupiahWA(v.price)}</option>`
-            ).join('');
+selectEl.innerHTML = product.variants.map((v, idx) =>
+    `<option value="${idx}" ${idx === activeIdx ? 'selected' : ''}>${escapeHtml(v.category)}</option>`
+).join('');
 
             const codeBox = document.getElementById('detailVariantCodeBox');
             if (variantCode) {
