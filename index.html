@@ -42,14 +42,22 @@
     <meta name="twitter:description" content="Layanan Digital Aplikasi Premium">
     <meta name="twitter:image" content="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
 
-    <!-- Default Mode Light (hanya pindah ke Dark jika pengguna sebelumnya memilih Dark) -->
+    <!-- Default Mode Tema & Bahasa Mengikuti Pengaturan Perangkat Masing-Masing -->
     <script>
         (function() {
             try {
-                if (localStorage.getItem('netplikun_theme_v2') === 'dark') {
+                var savedTheme = localStorage.getItem('netplikun_theme_v3');
+                if (savedTheme === 'dark') {
                     document.documentElement.classList.remove('light-mode');
-                } else {
+                } else if (savedTheme === 'light') {
                     document.documentElement.classList.add('light-mode');
+                } else {
+                    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    if (prefersDark) {
+                        document.documentElement.classList.remove('light-mode');
+                    } else {
+                        document.documentElement.classList.add('light-mode');
+                    }
                 }
             } catch (_) {
                 document.documentElement.classList.add('light-mode');
@@ -661,14 +669,19 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-xl font-bold tracking-tight text-white leading-tight break-words">
-                        <span id="navTitleMain">NETPLIKUN</span><span id="navTitleAccent" class="text-brand-red"> PREMIUM</span>
+                        <span id="navTitleMain">NETPLIKUN</span><span id="navTitleAccent" class="text-brand-red"> PREMIUM</span><span id="navEnBetaBadge" class="hidden ml-1.5 text-[10px] sm:text-xs font-light tracking-tight uppercase text-neutral-400 align-middle">BETA</span>
                     </h1>
                     <p id="navSubtitle" class="text-[11px] sm:text-xs text-neutral-400 truncate">Layanan Digital Aplikasi Premium</p>
                 </div>
             </div>
 
-            <!-- Kontrol Kanan: Mode Dark/Light + Ikon Gembok Admin -->
+            <!-- Kontrol Kanan: Bahasa EN/ID + Mode Dark/Light + Ikon Gembok Admin -->
             <div class="flex items-center gap-2 shrink-0">
+                <button id="btnLangToggle" type="button" onclick="toggleLanguage()" title="Switch to English / Bahasa Indonesia" aria-label="Ganti Bahasa"
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-xs font-bold tracking-wide transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm cursor-pointer">
+                    <span id="langToggleLabel">ID</span>
+                </button>
+
                 <button id="btnThemeToggle" type="button" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" aria-label="Ganti Tema"
                     class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
                     <!-- Matahari (saat Dark Mode) -->
@@ -750,22 +763,27 @@
         <div id="adminBanner" class="hidden mb-6 p-3.5 sm:p-4 rounded-2xl bg-red-950/30 border border-red-800/60 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4">
             <div>
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-red-600 text-white rounded">Mode Admin Aktif</span>
+                    <span data-i18n="admin_mode_active" class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-red-600 text-white rounded">Mode Admin Aktif</span>
                     <span id="adminEmailDisplay" class="text-[11px] text-neutral-400 truncate"></span>
                 </div>
-                <p class="text-xs sm:text-sm text-neutral-300">Perubahan produk, ID produk, kategori atas, logo 1:1, judul, QRIS, dan WA langsung tersimpan online.</p>
+                <p data-i18n="admin_banner_desc" class="text-xs sm:text-sm text-neutral-300">Perubahan produk, ID produk, kategori atas, logo 1:1, judul, QRIS, dan WA langsung tersimpan online.</p>
             </div>
-            <div class="flex flex-wrap gap-2 w-full md:w-auto">
-                <button onclick="openProductModal()" class="flex-1 sm:flex-none brand-red brand-red-hover text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition active:scale-95 shadow-lg">
-                    + Tambah Produk
+            <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                <div id="adminEditButtonsGroup" class="flex flex-wrap gap-2 flex-1 sm:flex-none">
+                    <button onclick="openProductModal()" data-i18n="admin_add_product" class="flex-1 sm:flex-none brand-red brand-red-hover text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition active:scale-95 shadow-lg">
+                        + Tambah Produk
+                    </button>
+                    <button onclick="openCategoryModal()" data-i18n="admin_manage_categories" class="flex-1 sm:flex-none bg-sky-700 hover:bg-sky-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition active:scale-95">
+                        Atur Kategori
+                    </button>
+                    <button onclick="openSettingsModal()" data-i18n="admin_store_settings" class="flex-1 sm:flex-none bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition active:scale-95">
+                        Pengaturan Toko, QRIS & WA
+                    </button>
+                </div>
+                <button id="btnSwitchIdForAdmin" type="button" onclick="switchToIdForAdmin()" class="hidden px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition active:scale-95 shadow-sm">
+                    Switch to ID to Edit
                 </button>
-                <button onclick="openCategoryModal()" class="flex-1 sm:flex-none bg-sky-700 hover:bg-sky-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition active:scale-95">
-                    Atur Kategori
-                </button>
-                <button onclick="openSettingsModal()" class="flex-1 sm:flex-none bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition active:scale-95">
-                    Pengaturan Toko, QRIS & WA
-                </button>
-                <button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm text-neutral-300 transition active:scale-95">
+                <button onclick="logoutAdmin()" data-i18n="admin_logout" class="px-3 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm text-neutral-300 transition active:scale-95">
                     Keluar
                 </button>
             </div>
@@ -773,7 +791,7 @@
 
         <!-- Indikator Loading -->
         <div id="loadingState" class="text-center py-16">
-            <p class="text-neutral-400 text-sm animate-pulse">Memuat data stok terbaru...</p>
+            <p data-i18n="loading_stock" class="text-neutral-400 text-sm animate-pulse">Memuat data stok terbaru...</p>
         </div>
 
         <!-- Daftar / Grid Produk (Default List) -->
@@ -804,15 +822,15 @@
 
         <!-- State Kosong -->
         <div id="emptyState" class="hidden text-center py-16">
-            <p class="text-neutral-400 text-base sm:text-lg">Belum ada produk di kategori ini atau produk tidak ditemukan.</p>
+            <p data-i18n="empty_state" class="text-neutral-400 text-base sm:text-lg">Belum ada produk di kategori ini atau produk tidak ditemukan.</p>
         </div>
 
         <!-- Tutorial Menambahkan Aplikasi Netplikun (Klik Android / iPhone untuk Membuka Pop-Up Besar) -->
         <section id="installTutorialSection" class="mt-10 sm:mt-12 pt-7 border-t border-neutral-800/80">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="min-w-0">
-                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Tambahkan Aplikasi Netplikun</h3>
-                    <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">Pasang aplikasi Netplikun untuk mempermudah akses dan dapat dibuka kapan saja</p>
+                    <h3 data-i18n="install_title" class="text-base sm:text-lg font-bold text-white tracking-tight">Tambahkan Aplikasi Netplikun</h3>
+                    <p data-i18n="install_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-0.5">Pasang aplikasi Netplikun untuk mempermudah akses dan dapat dibuka kapan saja</p>
                 </div>
 
                 <!-- Pilihan Ikon Android & iPhone -->
@@ -873,7 +891,7 @@
 
             <!-- Footer Modal -->
             <div class="pt-5 mt-5 border-t border-neutral-800 shrink-0">
-                <button type="button" onclick="closeInstallTutorialModal()"
+                <button type="button" onclick="closeInstallTutorialModal()" data-i18n="btn_close"
                     class="w-full py-3 px-5 rounded-2xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-sm sm:text-[15px] font-semibold transition active:scale-[0.98] cursor-pointer">
                     Tutup
                 </button>
@@ -889,7 +907,7 @@
                 &times;
             </button>
 
-            <h3 class="text-[22px] sm:text-2xl font-bold text-center text-white tracking-tight mb-6">
+            <h3 data-i18n="login_title" class="text-[22px] sm:text-2xl font-bold text-center text-white tracking-tight mb-6">
                 Masuk ke Administrasi
             </h3>
 
@@ -923,7 +941,7 @@
                 </div>
 
                 <div class="pt-2">
-                    <button type="submit" id="btnLoginSubmit" class="login-submit-btn w-full py-3 rounded-xl text-sm sm:text-[15px] font-semibold active:scale-[0.98] shadow-sm">
+                    <button type="submit" id="btnLoginSubmit" data-i18n="login_submit" class="login-submit-btn w-full py-3 rounded-xl text-sm sm:text-[15px] font-semibold active:scale-[0.98] shadow-sm">
                         Masuk
                     </button>
                 </div>
@@ -936,8 +954,8 @@
         <div class="ios-modal-card card-dark modal-box w-full max-w-md rounded-2xl p-4 sm:p-6 flex flex-col overflow-hidden">
             <div class="flex justify-between items-center border-b border-neutral-800 pb-3.5 mb-4 shrink-0">
                 <div>
-                    <h3 class="text-base sm:text-lg font-bold">Atur Kategori Bagian Atas</h3>
-                    <p class="text-[11px] text-neutral-400">Tambah, ubah nama, atau atur urutan tab kategori</p>
+                    <h3 data-i18n="cat_modal_title" class="text-base sm:text-lg font-bold">Atur Kategori Bagian Atas</h3>
+                    <p data-i18n="cat_modal_sub" class="text-[11px] text-neutral-400">Tambah, ubah nama, atau atur urutan tab kategori</p>
                 </div>
                 <button type="button" onclick="closeCategoryModal()" class="w-8 h-8 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xl leading-none transition active:scale-90">&times;</button>
             </div>
@@ -946,23 +964,23 @@
                 <div class="overflow-y-auto overscroll-contain flex-1 min-h-0 pr-1 space-y-3">
                     <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3 flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase brand-red text-white">Tetap #1</span>
-                            <span class="text-sm font-bold text-white">Semua</span>
+                            <span data-i18n="cat_fixed_badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase brand-red text-white">Tetap #1</span>
+                            <span data-i18n="cat_all" class="text-sm font-bold text-white">Semua</span>
                         </div>
-                        <span class="text-[11px] text-neutral-500">Selalu paling depan</span>
+                        <span data-i18n="cat_always_first" class="text-[11px] text-neutral-500">Selalu paling depan</span>
                     </div>
 
                     <div class="flex justify-between items-center pt-1">
-                        <label class="text-xs font-semibold text-neutral-300 uppercase">Daftar Kategori Lainnya</label>
-                        <button type="button" onclick="addMenuCategoryRow()" class="text-xs text-brand-red hover:underline font-semibold">+ Tambah Kategori</button>
+                        <label data-i18n="cat_list_label" class="text-xs font-semibold text-neutral-300 uppercase">Daftar Kategori Lainnya</label>
+                        <button type="button" onclick="addMenuCategoryRow()" data-i18n="cat_add_btn" class="text-xs text-brand-red hover:underline font-semibold">+ Tambah Kategori</button>
                     </div>
 
                     <div id="menuCategoriesContainer" class="space-y-2.5"></div>
                 </div>
 
                 <div class="flex justify-end gap-3 pt-4 mt-4 border-t border-neutral-800 shrink-0">
-                    <button type="button" onclick="closeCategoryModal()" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm font-medium transition active:scale-95">Batal</button>
-                    <button type="submit" id="btnSaveCategories" class="bg-sky-600 hover:bg-sky-500 text-white px-5 py-2 rounded-xl text-sm font-semibold transition active:scale-95">Simpan Kategori</button>
+                    <button type="button" onclick="closeCategoryModal()" data-i18n="btn_cancel" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm font-medium transition active:scale-95">Batal</button>
+                    <button type="submit" id="btnSaveCategories" data-i18n="cat_save_btn" class="bg-sky-600 hover:bg-sky-500 text-white px-5 py-2 rounded-xl text-sm font-semibold transition active:scale-95">Simpan Kategori</button>
                 </div>
             </form>
         </div>
@@ -991,7 +1009,7 @@
             <div class="overflow-y-auto overscroll-contain flex-1 min-h-0 pr-1 space-y-3.5">
                 <!-- Custom Dropdown Pilihan Kategori Akun (Script Sendiri, Bukan Native Device) -->
                 <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Pilih Kategori Akun</label>
+                    <label data-i18n="detail_select_category" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Pilih Kategori Akun</label>
                     <div id="detailCategoryDropdownWrap" class="relative">
                         <button type="button" id="detailCategoryTrigger" onclick="toggleDetailCategoryDropdown(event)" aria-haspopup="listbox" aria-expanded="false"
                             class="w-full flex items-center justify-between gap-2 bg-[#141414] border border-neutral-700 hover:border-neutral-500 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#E50914] cursor-pointer transition text-left">
@@ -1008,7 +1026,7 @@
                 <div id="detailVariantAnimatedWrap" class="space-y-3.5">
                     <!-- ID Produk -->
                     <div id="detailVariantCodeBox" class="hidden bg-[#141414] border border-neutral-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 shrink-0">ID Produk</span>
+                        <span data-i18n="product_id" class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 shrink-0">ID Produk</span>
                         <span id="detailVariantCode" class="text-xs sm:text-sm font-mono font-bold text-neutral-100 tracking-wide text-right break-all"></span>
                     </div>
 
@@ -1019,14 +1037,14 @@
                             <span id="detailVariantStockBadge" class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
                         </div>
                         <div class="flex items-center justify-between pt-2 border-t border-neutral-800/80">
-                            <span class="text-xs text-neutral-400 font-medium">Harga</span>
+                            <span data-i18n="price_label" class="text-xs text-neutral-400 font-medium">Harga</span>
                             <span id="detailVariantPrice" class="text-xl font-bold text-brand-red"></span>
                         </div>
                     </div>
 
                     <!-- Keterangan Kategori -->
                     <div class="bg-[#141414] border border-neutral-800/80 rounded-xl p-3.5">
-                        <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-2">Keterangan Produk</p>
+                        <p data-i18n="product_details" class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-2">Keterangan Produk</p>
                         <div id="detailVariantDesc"></div>
                     </div>
                 </div>
@@ -1034,7 +1052,7 @@
 
             <!-- Footer Tombol Detail -->
             <div class="pt-3.5 mt-3.5 border-t border-neutral-800 shrink-0 flex gap-2">
-                <button type="button" onclick="closeProductDetail()" class="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 shrink-0 transition active:scale-95">
+                <button type="button" onclick="closeProductDetail()" data-i18n="btn_close" class="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 shrink-0 transition active:scale-95">
                     Tutup
                 </button>
                 <button type="button" id="btnDetailOrder" onclick="orderFromDetail()" class="flex-1 brand-red brand-red-hover text-white text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl transition active:scale-95 shadow-lg">
@@ -1048,7 +1066,7 @@
     <div id="productModal" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-xl rounded-2xl p-4 sm:p-6 flex flex-col overflow-hidden">
             <div class="flex justify-between items-center border-b border-neutral-800 pb-3.5 mb-4 shrink-0">
-                <h3 id="modalTitle" class="text-base sm:text-lg font-bold">Tambah Produk Baru</h3>
+                <h3 id="modalTitle" data-i18n="prod_modal_add" class="text-base sm:text-lg font-bold">Tambah Produk Baru</h3>
                 <button type="button" onclick="closeProductModal()" class="w-8 h-8 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xl leading-none transition active:scale-90">&times;</button>
             </div>
 
@@ -1057,19 +1075,19 @@
                     <input type="hidden" id="editProductId">
 
                     <div>
-                        <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Nama Produk / Aplikasi</label>
-                        <input type="text" id="prodName" required placeholder="Contoh: Netflix" 
+                        <label data-i18n="prod_name_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Nama Produk / Aplikasi</label>
+                        <input type="text" id="prodName" required placeholder="Contoh: Netflix" data-i18n-placeholder="prod_name_placeholder" 
                             class="w-full bg-[#121212] border border-neutral-700 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-[#E50914]">
                     </div>
 
                     <!-- Pilih Kategori Filter Atas -->
                     <div>
-                        <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Kategori Menu Atas (Bisa pilih lebih dari 1)</label>
+                        <label data-i18n="prod_cat_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Kategori Menu Atas (Bisa pilih lebih dari 1)</label>
                         <div id="prodMenuCategoriesContainer" class="flex flex-wrap gap-2 bg-[#141414] border border-neutral-800 rounded-xl p-3"></div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Logo / Foto Produk (1:1)</label>
+                        <label data-i18n="prod_logo_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Logo / Foto Produk (1:1)</label>
                         <div class="flex items-center gap-3.5">
                             <div class="w-16 h-16 aspect-square rounded-xl border border-neutral-700 bg-neutral-900 overflow-hidden shrink-0">
                                 <img id="logoPreview" src="https://via.placeholder.com/80/1E1E1E/E50914?text=1:1" alt="Preview" class="w-full h-full object-cover">
@@ -1079,10 +1097,10 @@
                                     class="block w-full text-xs text-neutral-400 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-neutral-800 file:text-white hover:file:bg-neutral-700 cursor-pointer">
                                 <input type="hidden" id="prodLogoBase64">
                                 <div class="flex flex-wrap items-center gap-3">
-                                    <button type="button" id="btnEditProdLogoPos" onclick="reopenLogoEditor('product')" class="hidden text-[11px] font-semibold text-brand-red hover:underline">
+                                    <button type="button" id="btnEditProdLogoPos" onclick="reopenLogoEditor('product')" data-i18n="prod_logo_edit_pos" class="hidden text-[11px] font-semibold text-brand-red hover:underline">
                                         Atur Posisi & Zoom 1:1
                                     </button>
-                                    <span class="text-[11px] text-neutral-500">Otomatis format persegi 1:1.</span>
+                                    <span data-i18n="prod_logo_hint" class="text-[11px] text-neutral-500">Otomatis format persegi 1:1.</span>
                                 </div>
                             </div>
                         </div>
@@ -1090,17 +1108,17 @@
 
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase">Daftar Varian, ID Produk, Harga, Stok & Keterangan</label>
-                            <button type="button" onclick="addVariantRow()" class="text-xs text-brand-red hover:underline font-semibold">+ Tambah Varian</button>
+                            <label data-i18n="prod_variants_label" class="block text-xs font-semibold text-neutral-300 uppercase">Daftar Varian, ID Produk, Harga, Stok & Keterangan</label>
+                            <button type="button" onclick="addVariantRow()" data-i18n="prod_add_variant" class="text-xs text-brand-red hover:underline font-semibold">+ Tambah Varian</button>
                         </div>
-                        <p class="text-[11px] text-neutral-500 mb-2.5">Klik tombol panah <span class="text-neutral-300 font-semibold">▲ / ▼</span> untuk mengatur urutan. Tulis tiap poin keterangan di baris baru.</p>
+                        <p data-i18n-html="prod_variants_hint" class="text-[11px] text-neutral-500 mb-2.5">Klik tombol panah <span class="text-neutral-300 font-semibold">▲ / ▼</span> untuk mengatur urutan. Tulis tiap poin keterangan di baris baru.</p>
                         <div id="variantsContainer" class="space-y-3"></div>
                     </div>
                 </div>
 
                 <div class="flex justify-end gap-3 pt-4 mt-4 border-t border-neutral-800 shrink-0">
-                    <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm font-medium transition active:scale-95">Batal</button>
-                    <button type="submit" id="btnSave" class="brand-red brand-red-hover text-white px-5 py-2 rounded-xl text-sm font-semibold transition active:scale-95">Simpan Online</button>
+                    <button type="button" onclick="closeProductModal()" data-i18n="btn_cancel" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm font-medium transition active:scale-95">Batal</button>
+                    <button type="submit" id="btnSave" data-i18n="prod_save_btn" class="brand-red brand-red-hover text-white px-5 py-2 rounded-xl text-sm font-semibold transition active:scale-95">Simpan Online</button>
                 </div>
             </form>
         </div>
@@ -1110,7 +1128,7 @@
     <div id="settingsModal" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-lg rounded-2xl p-4 sm:p-6 flex flex-col overflow-hidden">
             <div class="flex justify-between items-center border-b border-neutral-800 pb-3.5 mb-4 shrink-0">
-                <h3 class="text-base sm:text-lg font-bold">Pengaturan Toko, QRIS & WA</h3>
+                <h3 data-i18n="settings_modal_title" class="text-base sm:text-lg font-bold">Pengaturan Toko, QRIS & WA</h3>
                 <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xl leading-none transition active:scale-90">&times;</button>
             </div>
 
@@ -1118,10 +1136,10 @@
                 <div class="space-y-5 overflow-y-auto overscroll-contain flex-1 min-h-0 pr-1">
                     <!-- Bagian Logo & Judul -->
                     <div class="space-y-3 bg-[#141414] border border-neutral-800 rounded-xl p-4">
-                        <p class="text-xs font-bold uppercase tracking-wider text-brand-red">Identitas, Logo 1:1 & Judul Toko</p>
+                        <p data-i18n="settings_identity_section" class="text-xs font-bold uppercase tracking-wider text-brand-red">Identitas, Logo 1:1 & Judul Toko</p>
 
                         <div>
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Logo Toko 1:1 (Pojok Kiri Atas)</label>
+                            <label data-i18n="settings_logo_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Logo Toko 1:1 (Pojok Kiri Atas)</label>
                             <div class="flex items-center gap-3">
                                 <div class="w-16 h-16 aspect-square rounded-xl bg-[#222222] border border-neutral-700 flex items-center justify-center shrink-0 overflow-hidden">
                                     <img id="storeLogoPreviewAdmin" src="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg" alt="Preview Logo Toko" class="w-full h-full object-cover">
@@ -1131,10 +1149,10 @@
                                         class="block w-full text-xs text-neutral-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-neutral-800 file:text-white hover:file:bg-neutral-700 cursor-pointer">
                                     <input type="hidden" id="settingStoreLogoBase64">
                                     <div class="flex flex-wrap items-center gap-3">
-                                        <button type="button" id="btnEditStoreLogoPos" onclick="reopenLogoEditor('store')" class="hidden text-[11px] font-semibold text-brand-red hover:underline">
+                                        <button type="button" id="btnEditStoreLogoPos" onclick="reopenLogoEditor('store')" data-i18n="prod_logo_edit_pos" class="hidden text-[11px] font-semibold text-brand-red hover:underline">
                                             Atur Posisi & Zoom 1:1
                                         </button>
-                                        <button type="button" id="btnClearStoreLogo" onclick="clearStoreLogo()" class="hidden text-[11px] text-neutral-400 hover:text-white hover:underline">
+                                        <button type="button" id="btnClearStoreLogo" onclick="clearStoreLogo()" data-i18n="settings_use_default" class="hidden text-[11px] text-neutral-400 hover:text-white hover:underline">
                                             Pakai default
                                         </button>
                                     </div>
@@ -1143,62 +1161,62 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Posisi Logo di Kartu Produk (Mode Kotak)</label>
+                            <label data-i18n="settings_logo_pos_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Posisi Logo di Kartu Produk (Mode Kotak)</label>
                             <select id="settingLogoPosition" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#E50914]">
-                                <option value="left">Kiri (Sejajar Nama Produk)</option>
-                                <option value="center">Tengah Atas (Di Atas Nama Produk)</option>
-                                <option value="right">Kanan (Sejajar Nama Produk)</option>
+                                <option value="left" data-i18n="settings_logo_pos_left">Kiri (Sejajar Nama Produk)</option>
+                                <option value="center" data-i18n="settings_logo_pos_center">Tengah Atas (Di Atas Nama Produk)</option>
+                                <option value="right" data-i18n="settings_logo_pos_right">Kanan (Sejajar Nama Produk)</option>
                             </select>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Judul Toko (Utama)</label>
-                                <input type="text" id="settingTitleMain" required placeholder="Contoh: NETPLIKUN" 
+                                <label data-i18n="settings_title_main_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Judul Toko (Utama)</label>
+                                <input type="text" id="settingTitleMain" required placeholder="Contoh: NETPLIKUN" data-i18n-placeholder="settings_title_main_ph" 
                                     class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#E50914]">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Judul Aksen (Merah)</label>
-                                <input type="text" id="settingTitleAccent" placeholder="Contoh: PREMIUM (opsional)" 
+                                <label data-i18n="settings_title_accent_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Judul Aksen (Merah)</label>
+                                <input type="text" id="settingTitleAccent" placeholder="Contoh: PREMIUM (opsional)" data-i18n-placeholder="settings_title_accent_ph" 
                                     class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#E50914]">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Subjudul di Bawah Nama Toko</label>
-                            <input type="text" id="settingNavbarSubtitle" placeholder="Contoh: Layanan Digital Aplikasi Premium" 
+                            <label data-i18n="settings_nav_sub_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Subjudul di Bawah Nama Toko</label>
+                            <input type="text" id="settingNavbarSubtitle" placeholder="Contoh: Layanan Digital Aplikasi Premium" data-i18n-placeholder="settings_nav_sub_ph" 
                                 class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#E50914]">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Judul Katalog Utama</label>
-                            <input type="text" id="settingCatalogTitle" placeholder="Contoh: Katalog Layanan Digital" 
+                            <label data-i18n="settings_cat_title_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Judul Katalog Utama</label>
+                            <input type="text" id="settingCatalogTitle" placeholder="Contoh: Katalog Layanan Digital" data-i18n-placeholder="settings_cat_title_ph" 
                                 class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#E50914]">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Deskripsi Singkat Katalog</label>
-                            <textarea id="settingCatalogSubtitle" rows="2" placeholder="Contoh: Pilih produk untuk melihat harga, stok, & keterangan produk" 
+                            <label data-i18n="settings_cat_sub_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Deskripsi Singkat Katalog</label>
+                            <textarea id="settingCatalogSubtitle" rows="2" placeholder="Contoh: Pilih produk untuk melihat harga, stok, & keterangan produk" data-i18n-placeholder="settings_cat_sub_ph" 
                                 class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#E50914]"></textarea>
                         </div>
                     </div>
 
                     <!-- Bagian Pembayaran & WA -->
                     <div class="space-y-3 bg-[#141414] border border-neutral-800 rounded-xl p-4">
-                        <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Pembayaran QRIS & WhatsApp</p>
+                        <p data-i18n="settings_pay_section" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Pembayaran QRIS & WhatsApp</p>
 
                         <div>
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Nomor WhatsApp Admin</label>
-                            <input type="text" id="settingWa" required placeholder="Contoh: 6281234567890" 
+                            <label data-i18n="settings_wa_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1">Nomor WhatsApp Admin</label>
+                            <input type="text" id="settingWa" required placeholder="Contoh: 6281234567890" data-i18n-placeholder="settings_wa_ph" 
                                 class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#E50914]">
-                            <p class="text-[11px] text-neutral-500 mt-1">Gunakan awalan 62 (tanpa tanda + atau spasi).</p>
+                            <p data-i18n="settings_wa_hint" class="text-[11px] text-neutral-500 mt-1">Gunakan awalan 62 (tanpa tanda + atau spasi).</p>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Upload Gambar QRIS</label>
+                            <label data-i18n="settings_qris_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Upload Gambar QRIS</label>
                             <div class="bg-[#1E1E1E] border border-neutral-800 rounded-xl p-3 flex flex-col items-center gap-3">
                                 <img id="qrisPreviewAdmin" src="" alt="Preview QRIS" class="hidden max-h-52 rounded-lg object-contain bg-white p-1">
-                                <p id="qrisEmptyAdmin" class="text-xs text-neutral-500 py-5">Belum ada gambar QRIS diunggah</p>
+                                <p id="qrisEmptyAdmin" data-i18n="settings_qris_empty" class="text-xs text-neutral-500 py-5">Belum ada gambar QRIS diunggah</p>
                                 <input type="file" id="qrisFileInput" accept="image/*" onchange="handleQrisUpload(event)" 
                                     class="block w-full text-xs text-neutral-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-neutral-800 file:text-white hover:file:bg-neutral-700 cursor-pointer">
                                 <input type="hidden" id="settingQrisBase64">
@@ -1208,8 +1226,8 @@
                 </div>
 
                 <div class="flex justify-end gap-3 pt-4 mt-4 border-t border-neutral-800 shrink-0">
-                    <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm font-medium transition active:scale-95">Batal</button>
-                    <button type="submit" id="btnSaveSettings" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded-xl text-sm font-semibold transition active:scale-95">Simpan Pengaturan</button>
+                    <button type="button" onclick="closeSettingsModal()" data-i18n="btn_cancel" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm font-medium transition active:scale-95">Batal</button>
+                    <button type="submit" id="btnSaveSettings" data-i18n="settings_save_btn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded-xl text-sm font-semibold transition active:scale-95">Simpan Pengaturan</button>
                 </div>
             </form>
         </div>
@@ -1220,8 +1238,8 @@
         <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-2xl p-4 sm:p-5 flex flex-col overflow-hidden">
             <div class="flex justify-between items-center border-b border-neutral-800 pb-3 mb-3 shrink-0">
                 <div>
-                    <h3 class="text-base font-bold text-white">Atur Posisi Logo (1:1)</h3>
-                    <p class="text-[11px] text-neutral-400">Geser gambar di kotak atau atur slider</p>
+                    <h3 data-i18n="logo_modal_title" class="text-base font-bold text-white">Atur Posisi Logo (1:1)</h3>
+                    <p data-i18n="logo_modal_sub" class="text-[11px] text-neutral-400">Geser gambar di kotak atau atur slider</p>
                 </div>
                 <button type="button" onclick="closeLogoEditor()" class="w-8 h-8 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xl leading-none transition active:scale-90">&times;</button>
             </div>
@@ -1239,7 +1257,7 @@
                 <div class="space-y-3">
                     <div>
                         <div class="flex justify-between text-[11px] text-neutral-300 mb-1">
-                            <span>Zoom (Perbesar / Perkecil)</span>
+                            <span data-i18n="logo_zoom_label">Zoom (Perbesar / Perkecil)</span>
                             <span id="cropZoomLabel" class="font-semibold text-brand-red">100%</span>
                         </div>
                         <input type="range" id="cropZoomSlider" min="0.4" max="3" step="0.05" value="1" oninput="updateCropFromSliders()" 
@@ -1249,7 +1267,7 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <div class="flex justify-between text-[11px] text-neutral-300 mb-1">
-                                <span>Kiri / Kanan</span>
+                                <span data-i18n="logo_lr_label">Kiri / Kanan</span>
                                 <span id="cropXLabel" class="text-neutral-400">0</span>
                             </div>
                             <input type="range" id="cropXSlider" min="-180" max="180" step="1" value="0" oninput="updateCropFromSliders()" 
@@ -1257,7 +1275,7 @@
                         </div>
                         <div>
                             <div class="flex justify-between text-[11px] text-neutral-300 mb-1">
-                                <span>Atas / Bawah</span>
+                                <span data-i18n="logo_tb_label">Atas / Bawah</span>
                                 <span id="cropYLabel" class="text-neutral-400">0</span>
                             </div>
                             <input type="range" id="cropYSlider" min="-180" max="180" step="1" value="0" oninput="updateCropFromSliders()" 
@@ -1266,12 +1284,12 @@
                     </div>
 
                     <div class="flex items-center justify-between pt-1">
-                        <span class="text-[11px] text-neutral-300">Latar Belakang:</span>
+                        <span data-i18n="logo_bg_label" class="text-[11px] text-neutral-300">Latar Belakang:</span>
                         <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="setCropBg('transparent')" title="Transparan" class="w-6 h-6 rounded-md border border-neutral-600 checkerboard"></button>
-                            <button type="button" onclick="setCropBg('#181818')" title="Gelap" class="w-6 h-6 rounded-md border border-neutral-600 bg-[#181818]"></button>
-                            <button type="button" onclick="setCropBg('#000000')" title="Hitam" class="w-6 h-6 rounded-md border border-neutral-600 bg-black"></button>
-                            <button type="button" onclick="setCropBg('#FFFFFF')" title="Putih" class="w-6 h-6 rounded-md border border-neutral-600 bg-white"></button>
+                            <button type="button" onclick="setCropBg('transparent')" title="Transparan" data-i18n-title="logo_bg_transparent" class="w-6 h-6 rounded-md border border-neutral-600 checkerboard"></button>
+                            <button type="button" onclick="setCropBg('#181818')" title="Gelap" data-i18n-title="logo_bg_dark" class="w-6 h-6 rounded-md border border-neutral-600 bg-[#181818]"></button>
+                            <button type="button" onclick="setCropBg('#000000')" title="Hitam" data-i18n-title="logo_bg_black" class="w-6 h-6 rounded-md border border-neutral-600 bg-black"></button>
+                            <button type="button" onclick="setCropBg('#FFFFFF')" title="Putih" data-i18n-title="logo_bg_white" class="w-6 h-6 rounded-md border border-neutral-600 bg-white"></button>
                             <button type="button" onclick="resetCropPosition()" class="ml-1 text-[11px] px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-300">Reset</button>
                         </div>
                     </div>
@@ -1279,8 +1297,8 @@
             </div>
 
             <div class="flex justify-end gap-2 pt-3 mt-3 border-t border-neutral-800 shrink-0">
-                <button type="button" onclick="closeLogoEditor()" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-medium transition active:scale-95">Batal</button>
-                <button type="button" onclick="applyLogoCrop()" class="brand-red brand-red-hover text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition active:scale-95">Terapkan Logo 1:1</button>
+                <button type="button" onclick="closeLogoEditor()" data-i18n="btn_cancel" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-medium transition active:scale-95">Batal</button>
+                <button type="button" onclick="applyLogoCrop()" data-i18n="logo_apply_btn" class="brand-red brand-red-hover text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition active:scale-95">Terapkan Logo 1:1</button>
             </div>
         </div>
     </div>
@@ -1291,8 +1309,8 @@
             <!-- Header Tetap Terlihat -->
             <div class="flex justify-between items-center border-b border-neutral-800 pb-3 mb-3 shrink-0">
                 <div class="min-w-0 pr-2">
-                    <h3 class="text-base sm:text-lg font-bold text-white truncate">Pembayaran QRIS</h3>
-                    <p class="text-[11px] sm:text-xs text-neutral-400 truncate">Scan QRIS lalu konfirmasi ke WhatsApp</p>
+                    <h3 data-i18n="order_title" class="text-base sm:text-lg font-bold text-white truncate">Pembayaran QRIS</h3>
+                    <p data-i18n="order_subtitle" class="text-[11px] sm:text-xs text-neutral-400 truncate">Scan QRIS lalu konfirmasi ke WhatsApp</p>
                 </div>
                 <button type="button" onclick="closeOrderModal()" aria-label="Tutup" class="shrink-0 w-9 h-9 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white flex items-center justify-center text-xl leading-none transition active:scale-90">
                     &times;
@@ -1302,31 +1320,31 @@
             <!-- Konten Tengah Bisa Di-Scroll -->
             <div class="overflow-y-auto overscroll-contain flex-1 min-h-0 pr-1 space-y-3.5">
                 <!-- Peringatan Real-Time jika Stok Habis Saat QRIS Terbuka -->
-                <div id="orderOutOfStockWarn" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-700 text-xs text-red-200 leading-relaxed">
+                <div id="orderOutOfStockWarn" data-i18n-html="order_oos_warn" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-700 text-xs text-red-200 leading-relaxed">
                     <strong>Perhatian:</strong> Stok kategori ini baru saja habis! Jika belum transfer, mohon tekan <strong>Kembali</strong>. Jika sudah terlanjur transfer, silakan hubungi admin lewat tombol di bawah.
                 </div>
 
                 <!-- Notifikasi Stok Sudah Diamankan (-1) -->
-                <div id="orderStockReservedNote" class="hidden p-3 rounded-xl bg-emerald-950/60 border border-emerald-700/70 text-xs text-emerald-200 leading-relaxed">
+                <div id="orderStockReservedNote" data-i18n-html="order_reserved_note" class="hidden p-3 rounded-xl bg-emerald-950/60 border border-emerald-700/70 text-xs text-emerald-200 leading-relaxed">
                     <strong>Pesanan diproses:</strong> Stok telah dikurangi 1. Silakan lampirkan bukti pembayaran di WhatsApp.
                 </div>
 
                 <!-- Ringkasan Order -->
                 <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-1.5">
                     <div class="flex justify-between gap-2 text-xs">
-                        <span class="text-neutral-400 shrink-0">Produk</span>
+                        <span data-i18n="order_label_product" class="text-neutral-400 shrink-0">Produk</span>
                         <span id="orderProdName" class="font-bold text-white text-right break-words"></span>
                     </div>
                     <div class="flex justify-between gap-2 text-xs">
-                        <span class="text-neutral-400 shrink-0">Kategori</span>
+                        <span data-i18n="order_label_category" class="text-neutral-400 shrink-0">Kategori</span>
                         <span id="orderCategory" class="font-semibold text-neutral-200 text-right break-words"></span>
                     </div>
                     <div id="orderCodeRow" class="hidden flex justify-between gap-2 text-xs">
-                        <span class="text-neutral-400 shrink-0">ID Produk</span>
+                        <span data-i18n="product_id" class="text-neutral-400 shrink-0">ID Produk</span>
                         <span id="orderCode" class="font-mono font-semibold text-neutral-200 text-right break-all"></span>
                     </div>
                     <div class="flex justify-between items-center gap-2 pt-2 border-t border-neutral-800">
-                        <span class="text-xs text-neutral-400">Total Bayar</span>
+                        <span data-i18n="order_label_total" class="text-xs text-neutral-400">Total Bayar</span>
                         <span id="orderPrice" class="text-base sm:text-lg font-bold text-brand-red"></span>
                     </div>
                 </div>
@@ -1357,23 +1375,23 @@
                         </div>
                     </div>
 
-                    <p id="orderQrisMissing" class="hidden text-xs text-amber-400 text-center py-6">
+                    <p id="orderQrisMissing" data-i18n="order_qris_missing" class="hidden text-xs text-amber-400 text-center py-6">
                         Gambar QRIS belum diatur oleh admin. Silakan langsung klik tombol WhatsApp di bawah untuk meminta metode pembayaran.
                     </p>
-                    <a id="btnDownloadQris" href="#" download="QRIS-PEMBAYARAN.jpg" class="hidden mt-2.5 text-xs text-neutral-300 hover:text-white underline">
+                    <a id="btnDownloadQris" href="#" download="QRIS-PEMBAYARAN.jpg" data-i18n="order_download_qris" class="hidden mt-2.5 text-xs text-neutral-300 hover:text-white underline">
                         Download Gambar QRIS
                     </a>
                 </div>
 
                 <!-- Pesan Sementara Sebelum QRIS Muncul -->
                 <div id="orderQrisPreLoadingNote" class="hidden text-[11px] sm:text-xs text-neutral-400 bg-neutral-900/70 rounded-xl p-3.5 text-center space-y-1">
-                    <p class="font-semibold text-neutral-200">Sedang menyiapkan kode QRIS pembayaran...</p>
-                    <p class="leading-relaxed">Mohon tunggu sebentar dan jangan tutup halaman ini hingga kode QRIS tampil sepenuhnya.</p>
+                    <p data-i18n="order_preloading_title" class="font-semibold text-neutral-200">Sedang menyiapkan kode QRIS pembayaran...</p>
+                    <p data-i18n="order_preloading_desc" class="leading-relaxed">Mohon tunggu sebentar dan jangan tutup halaman ini hingga kode QRIS tampil sepenuhnya.</p>
                 </div>
 
                 <!-- Petunjuk (Baru Tampil Setelah QRIS Siap) -->
                 <div id="orderQrisInstructions" class="hidden text-[11px] sm:text-xs text-neutral-400 bg-neutral-900/70 rounded-xl p-3">
-                    <ol class="list-decimal pl-4 space-y-1.5 leading-relaxed">
+                    <ol id="orderQrisInstructionsList" class="list-decimal pl-4 space-y-1.5 leading-relaxed">
                         <li class="pl-0.5">Scan atau download QRIS di atas, lalu bayar sesuai nominal.</li>
                         <li class="pl-0.5">Pastikan nama QRIS yang tertera "fahri_dean - Airpay Shopee".</li>
                         <li class="pl-0.5">Simpan / screenshot bukti pembayaran Anda.</li>
@@ -1384,7 +1402,7 @@
 
             <!-- Footer Tombol Tetap Terlihat -->
             <div class="pt-3 mt-3 border-t border-neutral-800 shrink-0 flex gap-2">
-                <button type="button" onclick="closeOrderModal()" class="px-3.5 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 shrink-0 transition active:scale-95">
+                <button type="button" onclick="closeOrderModal()" data-i18n="btn_back" class="px-3.5 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 shrink-0 transition active:scale-95">
                     Kembali
                 </button>
                 <button type="button" id="btnSendPaymentProof" onclick="goToWhatsApp()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl transition active:scale-95 flex items-center justify-center gap-2 shadow-lg">
@@ -1412,20 +1430,35 @@
             </div>
 
             <h3 class="text-lg sm:text-[21px] font-bold text-white leading-snug tracking-tight">
-                Terima kasih telah order di <span id="thankYouBrandName">Netplikun Premium</span>
+                <span data-i18n="thankyou_prefix">Terima kasih telah order di</span> <span id="thankYouBrandName">Netplikun Premium</span>
             </h3>
 
-            <p class="text-xs sm:text-[13px] text-neutral-400 leading-relaxed mt-3 mb-7 max-w-[300px]">
+            <p data-i18n="thankyou_desc" class="text-xs sm:text-[13px] text-neutral-400 leading-relaxed mt-3 mb-7 max-w-[300px]">
                 Akun akan dikirimkan oleh admin melalui Whatsapp paling lambat 1 jam setelah pembayaran.
             </p>
 
-            <button type="button" onclick="returnToHomeFromThankYou()" class="apple-home-btn w-full py-3.5 px-5 rounded-2xl text-sm sm:text-[15px] font-semibold active:scale-[0.97] cursor-pointer">
+            <button type="button" onclick="returnToHomeFromThankYou()" data-i18n="thankyou_home_btn" class="apple-home-btn w-full py-3.5 px-5 rounded-2xl text-sm sm:text-[15px] font-semibold active:scale-[0.97] cursor-pointer">
                 Kembali ke Halaman Utama
             </button>
         </div>
     </div>
 
     <!-- Firebase SDK (App + Firestore + Auth) -->
+
+    <!-- Overlay Animasi Loading Perpindahan Bahasa (1.5 detik) -->
+    <div id="langSwitchOverlay" class="ios-modal fixed inset-0 z-[80] hidden flex items-center justify-center p-4 pointer-events-auto" aria-live="polite" aria-busy="true">
+        <div class="ios-modal-card card-dark modal-box w-full max-w-[300px] rounded-2xl px-6 py-6 flex flex-col items-center text-center gap-3.5 shadow-2xl">
+            <div class="relative w-12 h-12 flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full border-[3px] border-neutral-700/60 border-t-[#E50914] animate-spin"></div>
+                <span id="langSwitchBadge" class="absolute text-[11px] font-bold tracking-tight text-white">EN</span>
+            </div>
+            <div class="space-y-1">
+                <p id="langSwitchTitle" class="text-sm font-bold text-white leading-snug">Switching to English...</p>
+                <p id="langSwitchSub" class="text-[11px] text-neutral-400 leading-snug">Translating catalog &amp; product details</p>
+            </div>
+        </div>
+    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import {
@@ -1487,8 +1520,549 @@
         const LOCAL_STOCK_DEDUCTION_KEY = 'netplikun_local_stock_deductions_v1';
         const VIEW_MODE_KEY = 'netplikun_view_mode_v2';
         const PAGE_SIZE_KEY = 'netplikun_page_size_v2';
-        const THEME_STORAGE_KEY = 'netplikun_theme_v2';
+        const THEME_STORAGE_KEY = 'netplikun_theme_v3';
+        const LANG_STORAGE_KEY = 'netplikun_lang_v1';
         const ORDER_THANKYOU_KEY = 'netplikun_order_thankyou_lock_v1';
+
+        const I18N = {
+            id: {
+                nav_subtitle_default: 'Layanan Digital Aplikasi Premium',
+                catalog_title_default: 'Katalog Layanan Digital',
+                catalog_subtitle_default: 'Pilih produk untuk melihat harga, stok, & keterangan produk',
+                search_placeholder: 'Cari aplikasi',
+                cat_all: 'Semua',
+                cat_map: { 'belajar': 'Belajar', 'lainnya': 'Lainnya' },
+                loading_stock: 'Memuat data stok terbaru...',
+                empty_state: 'Belum ada produk di kategori ini atau produk tidak ditemukan.',
+                stock_label: 'Stok',
+                out_of_stock: 'Stok Habis',
+                starting_from: 'Mulai dari',
+                view_details: 'Lihat Detail',
+                product_count: (n) => `${n} Produk`,
+                detail_stock_summary: (s, c) => `Stok : ${s} • ${c} pilihan produk`,
+                pagination_info: (a, b, t) => `Menampilkan ${a}–${b} dari ${t} aplikasi`,
+                btn_edit: 'Edit',
+                btn_delete: 'Hapus',
+                btn_close: 'Tutup',
+                btn_back: 'Kembali',
+                order_now: 'Order Sekarang',
+                checking_stock: 'Mengecek stok...',
+                no_desc: 'Belum ada keterangan.',
+                select_category_placeholder: 'Pilih kategori...',
+                detail_select_category: 'Pilih Kategori Akun',
+                product_id: 'ID Produk',
+                price_label: 'Harga',
+                product_details: 'Keterangan Produk',
+                install_title: 'Tambahkan Aplikasi Netplikun',
+                install_subtitle: 'Pasang aplikasi Netplikun untuk mempermudah akses dan dapat dibuka kapan saja',
+                install_android_title: 'Cara Pemasangan di Android',
+                install_android_sub: 'Menggunakan Google Chrome',
+                install_iphone_title: 'Cara Pemasangan di iPhone (iOS)',
+                install_iphone_sub: 'Menggunakan Safari',
+                order_title: 'Pembayaran QRIS',
+                order_subtitle: 'Scan QRIS lalu konfirmasi ke WhatsApp',
+                order_oos_warn: '<strong>Perhatian:</strong> Stok kategori ini baru saja habis! Jika belum transfer, mohon tekan <strong>Kembali</strong>. Jika sudah terlanjur transfer, silakan hubungi admin lewat tombol di bawah.',
+                order_reserved_note: '<strong>Pesanan diproses:</strong> Stok telah dikurangi 1. Silakan lampirkan bukti pembayaran di WhatsApp.',
+                order_label_product: 'Produk',
+                order_label_category: 'Kategori',
+                order_label_total: 'Total Bayar',
+                order_qris_missing: 'Gambar QRIS belum diatur oleh admin. Silakan langsung klik tombol WhatsApp di bawah untuk meminta metode pembayaran.',
+                order_download_qris: 'Download Gambar QRIS',
+                order_preloading_title: 'Sedang menyiapkan kode QRIS pembayaran...',
+                order_preloading_desc: 'Mohon tunggu sebentar dan jangan tutup halaman ini hingga kode QRIS tampil sepenuhnya.',
+                order_preparing_btn: 'Menyiapkan QRIS...',
+                order_send_proof_btn: 'Kirim Bukti Pembayaran',
+                order_processing_btn: 'Memproses pesanan...',
+                order_step_preparing: 'Menyiapkan kode pembayaran...',
+                order_instructions: [
+                    'Scan atau download QRIS di atas, lalu bayar sesuai nominal.',
+                    'Pastikan nama QRIS yang tertera "fahri_dean - Airpay Shopee".',
+                    'Simpan / screenshot bukti pembayaran Anda.',
+                    'Klik tombol hijau di bawah untuk langsung menuju WhatsApp dan lampirkan bukti transaksi.'
+                ],
+                wa_order_prefix: 'Saya sudah pesan',
+                thankyou_prefix: 'Terima kasih telah order di',
+                thankyou_desc: 'Akun akan dikirimkan oleh admin melalui Whatsapp paling lambat 1 jam setelah pembayaran.',
+                thankyou_home_btn: 'Kembali ke Halaman Utama',
+                login_title: 'Masuk ke Administrasi',
+                login_submit: 'Masuk',
+                login_checking: 'Memeriksa...',
+                admin_mode_active: 'Mode Admin Aktif',
+                admin_banner_desc: 'Perubahan produk, ID produk, kategori atas, logo 1:1, judul, QRIS, dan WA langsung tersimpan online.',
+                admin_add_product: '+ Tambah Produk',
+                admin_manage_categories: 'Atur Kategori',
+                admin_store_settings: 'Pengaturan Toko, QRIS & WA',
+                admin_logout: 'Keluar',
+                theme_to_dark: 'Ubah ke Mode Gelap (Dark)',
+                theme_to_light: 'Ubah ke Mode Terang (Light)',
+                lang_toggle_title: 'Switch to English',
+                admin_login_tooltip: 'Masuk ke Administrasi',
+                admin_active_tooltip: 'Mode Admin Aktif',
+                view_list_title: 'Tampilan Daftar (List)',
+                view_grid_title: 'Tampilan Kotak (Grid)',
+                page_size_title: 'Jumlah produk per halaman',
+                prev_page_label: 'Halaman Sebelumnya',
+                next_page_label: 'Halaman Berikutnya',
+                btn_cancel: 'Batal',
+                cat_modal_title: 'Atur Kategori Bagian Atas',
+                cat_modal_sub: 'Tambah, ubah nama, atau atur urutan tab kategori',
+                cat_fixed_badge: 'Tetap #1',
+                cat_always_first: 'Selalu paling depan',
+                cat_list_label: 'Daftar Kategori Lainnya',
+                cat_add_btn: '+ Tambah Kategori',
+                cat_save_btn: 'Simpan Kategori',
+                cat_saving_btn: 'Menyimpan...',
+                cat_input_placeholder: 'Nama kategori (cth: AI, Streaming)',
+                cat_move_up: 'Pindah ke atas',
+                cat_move_down: 'Pindah ke bawah',
+                cat_remove: 'Hapus kategori',
+                cat_save_success: 'Kategori bagian atas berhasil disimpan!',
+                cat_save_fail: 'Gagal menyimpan kategori: ',
+                cat_empty_hint: 'Belum ada kategori atas. Tambahkan lewat tombol "Atur Kategori".',
+                prod_modal_add: 'Tambah Produk Baru',
+                prod_modal_edit: 'Edit Produk',
+                prod_name_label: 'Nama Produk / Aplikasi',
+                prod_name_placeholder: 'Contoh: Netflix',
+                prod_cat_label: 'Kategori Menu Atas (Bisa pilih lebih dari 1)',
+                prod_logo_label: 'Logo / Foto Produk (1:1)',
+                prod_logo_edit_pos: 'Atur Posisi & Zoom 1:1',
+                prod_logo_hint: 'Otomatis format persegi 1:1.',
+                prod_variants_label: 'Daftar Varian, ID Produk, Harga, Stok & Keterangan',
+                prod_add_variant: '+ Tambah Varian',
+                prod_variants_hint: 'Klik tombol panah <span class="text-neutral-300 font-semibold">▲ / ▼</span> untuk mengatur urutan. Tulis tiap poin keterangan di baris baru.',
+                prod_save_btn: 'Simpan Online',
+                prod_saving_btn: 'Menyimpan...',
+                var_label: 'Varian',
+                var_remove: 'Hapus varian',
+                var_cat_placeholder: 'Kategori (cth: 1P1U)',
+                var_price_placeholder: 'Harga (40000)',
+                var_stock_placeholder: 'Stok',
+                var_code_placeholder: 'ID Produk (opsional, cth: NF1P1U1B-S atau CC7D-NSA)',
+                var_desc_placeholder: 'Tulis 1 poin per baris (tanpa strip), contoh:\n1 Profil 2 User\nPlan Premium\nGaransi durasi 23 hari',
+                prod_min_variant_alert: 'Tambahkan minimal 1 varian produk.',
+                prod_save_fail: 'Gagal menyimpan produk: ',
+                prod_delete_confirm: 'Yakin ingin menghapus produk ini?',
+                prod_delete_fail: 'Gagal menghapus produk: ',
+                settings_modal_title: 'Pengaturan Toko, QRIS & WA',
+                settings_identity_section: 'Identitas, Logo 1:1 & Judul Toko',
+                settings_logo_label: 'Logo Toko 1:1 (Pojok Kiri Atas)',
+                settings_use_default: 'Pakai default',
+                settings_logo_pos_label: 'Posisi Logo di Kartu Produk (Mode Kotak)',
+                settings_logo_pos_left: 'Kiri (Sejajar Nama Produk)',
+                settings_logo_pos_center: 'Tengah Atas (Di Atas Nama Produk)',
+                settings_logo_pos_right: 'Kanan (Sejajar Nama Produk)',
+                settings_title_main_label: 'Judul Toko (Utama)',
+                settings_title_main_ph: 'Contoh: NETPLIKUN',
+                settings_title_accent_label: 'Judul Aksen (Merah)',
+                settings_title_accent_ph: 'Contoh: PREMIUM (opsional)',
+                settings_nav_sub_label: 'Subjudul di Bawah Nama Toko',
+                settings_nav_sub_ph: 'Contoh: Layanan Digital Aplikasi Premium',
+                settings_cat_title_label: 'Judul Katalog Utama',
+                settings_cat_title_ph: 'Contoh: Katalog Layanan Digital',
+                settings_cat_sub_label: 'Deskripsi Singkat Katalog',
+                settings_cat_sub_ph: 'Contoh: Pilih produk untuk melihat harga, stok, & keterangan produk',
+                settings_pay_section: 'Pembayaran QRIS & WhatsApp',
+                settings_wa_label: 'Nomor WhatsApp Admin',
+                settings_wa_ph: 'Contoh: 6281234567890',
+                settings_wa_hint: 'Gunakan awalan 62 (tanpa tanda + atau spasi).',
+                settings_qris_label: 'Upload Gambar QRIS',
+                settings_qris_empty: 'Belum ada gambar QRIS diunggah',
+                settings_save_btn: 'Simpan Pengaturan',
+                settings_saving_btn: 'Menyimpan...',
+                settings_save_success: 'Pengaturan toko berhasil disimpan!',
+                settings_save_fail: 'Gagal menyimpan pengaturan: ',
+                logo_modal_title: 'Atur Posisi Logo (1:1)',
+                logo_modal_sub: 'Geser gambar di kotak atau atur slider',
+                logo_zoom_label: 'Zoom (Perbesar / Perkecil)',
+                logo_lr_label: 'Kiri / Kanan',
+                logo_tb_label: 'Atas / Bawah',
+                logo_bg_label: 'Latar Belakang:',
+                logo_bg_transparent: 'Transparan',
+                logo_bg_dark: 'Gelap',
+                logo_bg_black: 'Hitam',
+                logo_bg_white: 'Putih',
+                logo_apply_btn: 'Terapkan Logo 1:1',
+                err_login_generic: 'Gagal login. Periksa kembali email dan password Anda.',
+                err_login_wrong: 'Email atau password salah!',
+                err_login_email: 'Format email tidak valid.',
+                err_login_too_many: 'Terlalu banyak percobaan gagal. Akun dikunci sementara demi keamanan, coba lagi beberapa menit lagi.',
+                err_login_disabled: 'Login Email/Password belum diaktifkan di Firebase Console.',
+                err_logout: 'Gagal keluar: ',
+                err_prod_unavailable: 'Maaf, produk ini sudah tidak tersedia.',
+                err_stock_just_oos: 'Maaf, stok untuk kategori ini baru saja habis!',
+                err_stock_oos: 'Maaf, stok untuk kategori ini sedang habis!',
+                err_check_stock_net: 'Gagal mengecek stok terbaru ke server. Periksa koneksi internet Anda lalu coba lagi.',
+                err_img_load: 'Gagal memuat gambar. Pastikan format file berupa JPG/PNG/WebP.',
+                err_logo_upload_first: 'Silakan unggah gambar logo terlebih dahulu.',
+                err_wa_not_set: 'Nomor WhatsApp Admin belum diatur. Silakan hubungi admin.',
+                err_qris_load: 'Gagal memuat gambar QRIS.'
+            },
+            en: {
+                nav_subtitle_default: 'Premium Digital App Services',
+                catalog_title_default: 'Digital Services Catalog',
+                catalog_subtitle_default: 'Select a product to view prices, stock, & product details',
+                search_placeholder: 'Search apps',
+                cat_all: 'All',
+                cat_map: { 'belajar': 'Learning', 'lainnya': 'Others' },
+                loading_stock: 'Loading latest stock data...',
+                empty_state: 'No products in this category yet or product not found.',
+                stock_label: 'Stock',
+                out_of_stock: 'Out of Stock',
+                starting_from: 'Starting from',
+                view_details: 'View Details',
+                product_count: (n) => `${n} ${n === 1 ? 'Product' : 'Products'}`,
+                detail_stock_summary: (s, c) => `Stock : ${s} • ${c} ${c === 1 ? 'option' : 'options'}`,
+                pagination_info: (a, b, t) => `Showing ${a}–${b} of ${t} apps`,
+                btn_edit: 'Edit',
+                btn_delete: 'Delete',
+                btn_close: 'Close',
+                btn_back: 'Back',
+                order_now: 'Order Now',
+                checking_stock: 'Checking stock...',
+                no_desc: 'No description available.',
+                select_category_placeholder: 'Select category...',
+                detail_select_category: 'Select Account Category',
+                product_id: 'Product ID',
+                price_label: 'Price',
+                product_details: 'Product Details',
+                install_title: 'Add Netplikun App',
+                install_subtitle: 'Install the Netplikun app for easier access and open it anytime',
+                install_android_title: 'How to Install on Android',
+                install_android_sub: 'Using Google Chrome',
+                install_iphone_title: 'How to Install on iPhone (iOS)',
+                install_iphone_sub: 'Using Safari',
+                order_title: 'QRIS Payment',
+                order_subtitle: 'Scan QRIS then confirm via WhatsApp',
+                order_oos_warn: '<strong>Notice:</strong> Stock for this category just ran out! If you haven\'t transferred yet, please press <strong>Back</strong>. If you already transferred, please contact admin using the button below.',
+                order_reserved_note: '<strong>Order processed:</strong> Stock has been reduced by 1. Please attach your payment proof on WhatsApp.',
+                order_label_product: 'Product',
+                order_label_category: 'Category',
+                order_label_total: 'Total Payment',
+                order_qris_missing: 'QRIS image has not been set by admin. Please click the WhatsApp button below to request a payment method.',
+                order_download_qris: 'Download QRIS Image',
+                order_preloading_title: 'Preparing payment QRIS code...',
+                order_preloading_desc: 'Please wait a moment and do not close this page until the QRIS code is fully displayed.',
+                order_preparing_btn: 'Preparing QRIS...',
+                order_send_proof_btn: 'Send Payment Proof',
+                order_processing_btn: 'Processing order...',
+                order_step_preparing: 'Preparing payment code...',
+                order_instructions: [
+                    'Scan or download the QRIS above, then pay the exact amount.',
+                    'Make sure the displayed QRIS name is "fahri_dean - Airpay Shopee".',
+                    'Save / screenshot your payment receipt.',
+                    'Click the green button below to go directly to WhatsApp and attach your transaction proof.'
+                ],
+                wa_order_prefix: 'I have ordered',
+                thankyou_prefix: 'Thank you for ordering at',
+                thankyou_desc: 'Your account will be sent by admin via WhatsApp within 1 hour after payment.',
+                thankyou_home_btn: 'Back to Home',
+                login_title: 'Admin Sign In',
+                login_submit: 'Sign In',
+                login_checking: 'Checking...',
+                admin_mode_active: 'Admin Mode Active',
+                admin_banner_desc: 'Editing is disabled in English (EN) mode to protect store data. Switch to ID mode to edit products, categories, or settings.',
+                admin_add_product: '+ Add Product',
+                admin_manage_categories: 'Manage Categories',
+                admin_store_settings: 'Store, QRIS & WA Settings',
+                admin_logout: 'Sign Out',
+                theme_to_dark: 'Switch to Dark Mode',
+                theme_to_light: 'Switch to Light Mode',
+                lang_toggle_title: 'Ubah ke Bahasa Indonesia',
+                admin_login_tooltip: 'Admin Sign In',
+                admin_active_tooltip: 'Admin Mode Active',
+                view_list_title: 'List View',
+                view_grid_title: 'Grid View',
+                page_size_title: 'Products per page',
+                prev_page_label: 'Previous Page',
+                next_page_label: 'Next Page',
+                btn_cancel: 'Cancel',
+                cat_modal_title: 'Manage Top Categories',
+                cat_modal_sub: 'Add, rename, or reorder category tabs',
+                cat_fixed_badge: 'Fixed #1',
+                cat_always_first: 'Always first',
+                cat_list_label: 'Other Categories List',
+                cat_add_btn: '+ Add Category',
+                cat_save_btn: 'Save Categories',
+                cat_saving_btn: 'Saving...',
+                cat_input_placeholder: 'Category name (e.g. AI, Streaming)',
+                cat_move_up: 'Move up',
+                cat_move_down: 'Move down',
+                cat_remove: 'Delete category',
+                cat_save_success: 'Top categories saved successfully!',
+                cat_save_fail: 'Failed to save categories: ',
+                cat_empty_hint: 'No top categories yet. Add them via "Manage Categories".',
+                prod_modal_add: 'Add New Product',
+                prod_modal_edit: 'Edit Product',
+                prod_name_label: 'Product / App Name',
+                prod_name_placeholder: 'Example: Netflix',
+                prod_cat_label: 'Top Menu Categories (Multiple allowed)',
+                prod_logo_label: 'Product Logo / Photo (1:1)',
+                prod_logo_edit_pos: 'Adjust Position & 1:1 Zoom',
+                prod_logo_hint: 'Auto-formatted to 1:1 square.',
+                prod_variants_label: 'Variants, Product ID, Price, Stock & Details',
+                prod_add_variant: '+ Add Variant',
+                prod_variants_hint: 'Click <span class="text-neutral-300 font-semibold">▲ / ▼</span> to reorder. Write each detail point on a new line.',
+                prod_save_btn: 'Save Online',
+                prod_saving_btn: 'Saving...',
+                var_label: 'Variant',
+                var_remove: 'Delete variant',
+                var_cat_placeholder: 'Category (e.g. 1P1U)',
+                var_price_placeholder: 'Price (40000)',
+                var_stock_placeholder: 'Stock',
+                var_code_placeholder: 'Product ID (optional, e.g. NF1P1U1B-S or CC7D-NSA)',
+                var_desc_placeholder: 'Write 1 point per line (no dashes), e.g.:\n1 Profile 2 Users\nPremium Plan\n23-day warranty',
+                prod_min_variant_alert: 'Please add at least 1 product variant.',
+                prod_save_fail: 'Failed to save product: ',
+                prod_delete_confirm: 'Are you sure you want to delete this product?',
+                prod_delete_fail: 'Failed to delete product: ',
+                settings_modal_title: 'Store, QRIS & WA Settings',
+                settings_identity_section: 'Identity, 1:1 Logo & Store Title',
+                settings_logo_label: 'Store 1:1 Logo (Top Left)',
+                settings_use_default: 'Use default',
+                settings_logo_pos_label: 'Logo Position on Product Card (Grid Mode)',
+                settings_logo_pos_left: 'Left (Next to Product Name)',
+                settings_logo_pos_center: 'Top Center (Above Product Name)',
+                settings_logo_pos_right: 'Right (Next to Product Name)',
+                settings_title_main_label: 'Store Title (Main)',
+                settings_title_main_ph: 'Example: NETPLIKUN',
+                settings_title_accent_label: 'Accent Title (Red)',
+                settings_title_accent_ph: 'Example: PREMIUM (optional)',
+                settings_nav_sub_label: 'Subtitle Below Store Name',
+                settings_nav_sub_ph: 'Example: Premium Digital App Services',
+                settings_cat_title_label: 'Main Catalog Title',
+                settings_cat_title_ph: 'Example: Digital Services Catalog',
+                settings_cat_sub_label: 'Short Catalog Description',
+                settings_cat_sub_ph: 'Example: Select a product to view prices, stock, & product details',
+                settings_pay_section: 'QRIS Payment & WhatsApp',
+                settings_wa_label: 'Admin WhatsApp Number',
+                settings_wa_ph: 'Example: 6281234567890',
+                settings_wa_hint: 'Use country code prefix (no + sign or spaces).',
+                settings_qris_label: 'Upload QRIS Image',
+                settings_qris_empty: 'No QRIS image uploaded yet',
+                settings_save_btn: 'Save Settings',
+                settings_saving_btn: 'Saving...',
+                settings_save_success: 'Store settings saved successfully!',
+                settings_save_fail: 'Failed to save settings: ',
+                logo_modal_title: 'Adjust Logo Position (1:1)',
+                logo_modal_sub: 'Drag image in the box or adjust sliders',
+                logo_zoom_label: 'Zoom (In / Out)',
+                logo_lr_label: 'Left / Right',
+                logo_tb_label: 'Up / Down',
+                logo_bg_label: 'Background:',
+                logo_bg_transparent: 'Transparent',
+                logo_bg_dark: 'Dark',
+                logo_bg_black: 'Black',
+                logo_bg_white: 'White',
+                logo_apply_btn: 'Apply 1:1 Logo',
+                err_login_generic: 'Sign in failed. Please check your email and password.',
+                err_login_wrong: 'Incorrect email or password!',
+                err_login_email: 'Invalid email format.',
+                err_login_too_many: 'Too many failed attempts. Account temporarily locked for security, please try again in a few minutes.',
+                err_login_disabled: 'Email/Password sign-in is not enabled in Firebase Console.',
+                err_logout: 'Failed to sign out: ',
+                err_prod_unavailable: 'Sorry, this product is no longer available.',
+                err_stock_just_oos: 'Sorry, stock for this category just ran out!',
+                err_stock_oos: 'Sorry, stock for this category is currently out of stock!',
+                err_check_stock_net: 'Failed to check latest stock from server. Please check your internet connection and try again.',
+                err_img_load: 'Failed to load image. Make sure the file is JPG/PNG/WebP.',
+                err_logo_upload_first: 'Please upload a logo image first.',
+                err_wa_not_set: 'Admin WhatsApp number has not been configured. Please contact admin.',
+                err_qris_load: 'Failed to load QRIS image.'
+            }
+        };
+
+        function detectDeviceLanguage() {
+            try {
+                const saved = localStorage.getItem(LANG_STORAGE_KEY);
+                if (saved === 'id' || saved === 'en') return saved;
+            } catch (_) {}
+            return 'id';
+        }
+
+        let currentLang = detectDeviceLanguage();
+        let activeInstallPlatform = null;
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key] !== undefined)
+                ? I18N[currentLang][key]
+                : (I18N.id[key] !== undefined ? I18N.id[key] : key);
+        }
+
+        function translateCategoryName(name) {
+            if (currentLang === 'en') {
+                const mapped = I18N.en.cat_map[String(name || '').trim().toLowerCase()];
+                if (mapped) return mapped;
+                return translateDynamicTextSync(name);
+            }
+            return name;
+        }
+
+        const EN_TRANS_CACHE_KEY = 'netplikun_en_trans_cache_v1';
+        let enTranslationCache = {};
+        const enTranslationInFlight = new Set();
+        try {
+            const rawTransCache = localStorage.getItem(EN_TRANS_CACHE_KEY);
+            if (rawTransCache) enTranslationCache = JSON.parse(rawTransCache) || {};
+        } catch (_) {
+            enTranslationCache = {};
+        }
+
+        function saveEnTranslationCache() {
+            try {
+                const keys = Object.keys(enTranslationCache);
+                if (keys.length > 600) {
+                    const trimmed = {};
+                    keys.slice(-500).forEach(k => { trimmed[k] = enTranslationCache[k]; });
+                    enTranslationCache = trimmed;
+                }
+                localStorage.setItem(EN_TRANS_CACHE_KEY, JSON.stringify(enTranslationCache));
+            } catch (_) {}
+        }
+
+        const EN_PHRASE_RULES = [
+            [/\binvite email pribadi\b/gi, 'Personal email invite'],
+            [/\bemail pribadi\b/gi, 'Personal email'],
+            [/\bakun pribadi\b/gi, 'Private account'],
+            [/\bakun dari admin\b/gi, 'Account provided by admin'],
+            [/\bakun dari seller\b/gi, 'Account provided by seller'],
+            [/\bakun seller\b/gi, 'Seller account'],
+            [/\bakun pembeli\b/gi, 'Buyer account'],
+            [/\bakun baru\b/gi, 'New account'],
+            [/\bakun lama\b/gi, 'Existing account'],
+            [/\bfull garansi\b/gi, 'Full warranty'],
+            [/\bgaransi penuh\b/gi, 'Full warranty'],
+            [/\btanpa garansi\b/gi, 'No warranty'],
+            [/\bno garansi\b/gi, 'No warranty'],
+            [/\bgaransi durasi\s+(\d+)\s*hari\b/gi, '$1-day warranty'],
+            [/\bgaransi durasi\s+(\d+)\s*bulan\b/gi, '$1-month warranty'],
+            [/\bgaransi\s+(\d+)\s*hari\b/gi, '$1-day warranty'],
+            [/\bgaransi\s+(\d+)\s*bulan\b/gi, '$1-month warranty'],
+            [/\bgaransi\s+(\d+)\s*tahun\b/gi, '$1-year warranty'],
+            [/\bseumur hidup\b/gi, 'Lifetime'],
+            [/\bselamanya\b/gi, 'Lifetime'],
+            [/\bbebas iklan\b/gi, 'Ad-free'],
+            [/\btanpa iklan\b/gi, 'Ad-free'],
+            [/\bbisa di semua perangkat\b/gi, 'Works on all devices'],
+            [/\bsemua perangkat\b/gi, 'All devices'],
+            [/\bsemua device\b/gi, 'All devices'],
+            [/\bdilarang ubah password\b/gi, 'Do not change password'],
+            [/\bjangan ubah password\b/gi, 'Do not change password'],
+            [/\bdilarang ganti password\b/gi, 'Do not change password'],
+            [/\bbisa perpanjang\b/gi, 'Renewable'],
+            [/\bperpanjang akun\b/gi, 'Renew account'],
+            [/\bproses cepat\b/gi, 'Fast processing'],
+            [/\baktif instan\b/gi, 'Instant activation'],
+            [/\b(\d+)\s*tahun\b/gi, (_, n) => `${n} ${Number(n) === 1 ? 'Year' : 'Years'}`],
+            [/\b(\d+)\s*bulan\b/gi, (_, n) => `${n} ${Number(n) === 1 ? 'Month' : 'Months'}`],
+            [/\b(\d+)\s*minggu\b/gi, (_, n) => `${n} ${Number(n) === 1 ? 'Week' : 'Weeks'}`],
+            [/\b(\d+)\s*hari\b/gi, (_, n) => `${n} ${Number(n) === 1 ? 'Day' : 'Days'}`],
+            [/\b(\d+)\s*jam\b/gi, (_, n) => `${n} ${Number(n) === 1 ? 'Hour' : 'Hours'}`],
+            [/\btahun\b/gi, 'Year'],
+            [/\bbulan\b/gi, 'Month'],
+            [/\bminggu\b/gi, 'Week'],
+            [/\bhari\b/gi, 'Day'],
+            [/\bgaransi\b/gi, 'Warranty'],
+            [/\bprofil\b/gi, 'Profile'],
+            [/\bpengguna\b/gi, 'Users'],
+            [/\bperangkat\b/gi, 'Devices'],
+            [/\bkualitas\b/gi, 'Quality'],
+            [/\bpribadi\b/gi, 'Private'],
+            [/\bberbagi\b/gi, 'Sharing'],
+            [/\bresmi\b/gi, 'Official'],
+            [/\bhanya\b/gi, 'Only'],
+            [/\baktif\b/gi, 'Active'],
+            [/\bgratis\b/gi, 'Free'],
+            [/\bmaksimal\b/gi, 'Max'],
+            [/\bminimal\b/gi, 'Min'],
+            [/\bdurasi\b/gi, 'Duration'],
+            [/\bakses\b/gi, 'Access'],
+            [/\bfitur\b/gi, 'Features'],
+            [/\blengkap\b/gi, 'Complete'],
+            [/\btermasuk\b/gi, 'Includes'],
+            [/\bkhusus\b/gi, 'For'],
+            [/\buntuk\b/gi, 'for'],
+            [/\bdengan\b/gi, 'with'],
+            [/\btanpa\b/gi, 'without'],
+            [/\bdan\b/gi, 'and'],
+            [/\batau\b/gi, 'or']
+        ];
+
+        function translateDynamicTextSync(text) {
+            const raw = String(text || '');
+            if (currentLang !== 'en' || !raw.trim()) return raw;
+            const key = raw.trim();
+            if (enTranslationCache[key]) return enTranslationCache[key];
+
+            let out = key;
+            for (const [pattern, replacement] of EN_PHRASE_RULES) {
+                out = out.replace(pattern, replacement);
+            }
+            return out;
+        }
+
+        function requestLiveEnTranslations(texts, onUpdated) {
+            if (currentLang !== 'en' || !Array.isArray(texts) || texts.length === 0) return;
+            const missing = [...new Set(
+                texts
+                    .map(s => String(s || '').trim())
+                    .filter(s => s.length > 0 && !enTranslationCache[s] && !enTranslationInFlight.has(s))
+            )];
+            if (missing.length === 0) return;
+
+            missing.forEach(s => enTranslationInFlight.add(s));
+            Promise.all(missing.map(async (src) => {
+                try {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=id&tl=en&dt=t&q=${encodeURIComponent(src)}`;
+                    const resp = await fetch(url);
+                    if (!resp.ok) return false;
+                    const data = await resp.json();
+                    if (Array.isArray(data) && Array.isArray(data[0])) {
+                        const translated = data[0].map(part => (Array.isArray(part) ? part[0] : '')).join('').trim();
+                        if (translated) {
+                            enTranslationCache[src] = translated;
+                            return true;
+                        }
+                    }
+                } catch (_) {
+                    return false;
+                } finally {
+                    enTranslationInFlight.delete(src);
+                }
+                return false;
+            })).then((results) => {
+                if (results.some(Boolean)) {
+                    saveEnTranslationCache();
+                    if (typeof onUpdated === 'function' && currentLang === 'en') {
+                        onUpdated();
+                    }
+                }
+            });
+        }
+
+        function isAdminEditAllowed() {
+            return isAdmin && currentLang === 'id';
+        }
+
+        function syncAdminEditLockUI() {
+            const editGroup = document.getElementById('adminEditButtonsGroup');
+            const switchBtn = document.getElementById('btnSwitchIdForAdmin');
+            const locked = isAdmin && currentLang === 'en';
+            if (editGroup) editGroup.classList.toggle('hidden', locked);
+            if (switchBtn) switchBtn.classList.toggle('hidden', !locked);
+
+            if (locked) {
+                if (typeof window.closeProductModal === 'function') window.closeProductModal();
+                if (typeof window.closeCategoryModal === 'function') window.closeCategoryModal();
+                if (typeof window.closeSettingsModal === 'function') window.closeSettingsModal();
+                if (typeof window.closeLogoEditor === 'function') window.closeLogoEditor();
+            }
+        }
+
+        window.switchToIdForAdmin = function() {
+            if (currentLang !== 'id') {
+                window.toggleLanguage();
+            }
+        };
 
         function loadCachedUiSettings() {
             try {
@@ -1581,7 +2155,7 @@
         let isThankYouLocked = false;
 
         // ========================
-        // MODE LIGHT (DEFAULT) & DARK
+        // MODE LIGHT / DARK (DEFAULT SESUAI PERANGKAT) & BAHASA EN / ID
         // ========================
         function syncThemeIcons() {
             const isLight = document.documentElement.classList.contains('light-mode');
@@ -1598,7 +2172,7 @@
                 }
             }
             if (btn) {
-                btn.title = isLight ? 'Ubah ke Mode Gelap (Dark)' : 'Ubah ke Mode Terang (Light)';
+                btn.title = isLight ? t('theme_to_dark') : t('theme_to_light');
             }
         }
 
@@ -1610,13 +2184,178 @@
             syncThemeIcons();
         };
 
+        if (window.matchMedia) {
+            const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+            const onSystemThemeChange = (e) => {
+                try {
+                    if (localStorage.getItem(THEME_STORAGE_KEY)) return;
+                } catch (_) {}
+                if (e.matches) {
+                    document.documentElement.classList.remove('light-mode');
+                } else {
+                    document.documentElement.classList.add('light-mode');
+                }
+                syncThemeIcons();
+            };
+            if (darkMedia.addEventListener) {
+                darkMedia.addEventListener('change', onSystemThemeChange);
+            } else if (darkMedia.addListener) {
+                darkMedia.addListener(onSystemThemeChange);
+            }
+        }
+
+        function applyLanguage() {
+            document.documentElement.lang = currentLang;
+
+            const langLabel = document.getElementById('langToggleLabel');
+            const langBtn = document.getElementById('btnLangToggle');
+            const betaBadge = document.getElementById('navEnBetaBadge');
+            if (langLabel) langLabel.textContent = currentLang.toUpperCase();
+            if (betaBadge) betaBadge.classList.toggle('hidden', currentLang !== 'en');
+            if (langBtn) {
+                langBtn.title = t('lang_toggle_title');
+                langBtn.setAttribute('aria-label', t('lang_toggle_title'));
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const val = t(key);
+                if (typeof val === 'string') el.textContent = val;
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                const val = t(key);
+                if (typeof val === 'string') el.innerHTML = val;
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                const val = t(key);
+                if (typeof val === 'string') el.placeholder = val;
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                const val = t(key);
+                if (typeof val === 'string') el.title = val;
+            });
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.placeholder = t('search_placeholder');
+
+            const btnList = document.getElementById('btnViewList');
+            const btnGrid = document.getElementById('btnViewGrid');
+            const psTrigger = document.getElementById('pageSizeTrigger');
+            if (btnList) {
+                btnList.title = t('view_list_title');
+                btnList.setAttribute('aria-label', t('view_list_title'));
+            }
+            if (btnGrid) {
+                btnGrid.title = t('view_grid_title');
+                btnGrid.setAttribute('aria-label', t('view_grid_title'));
+            }
+            if (psTrigger) {
+                psTrigger.title = t('page_size_title');
+                psTrigger.setAttribute('aria-label', t('page_size_title'));
+            }
+
+            const btnAdmin = document.getElementById('btnAdminToggle');
+            if (btnAdmin) {
+                btnAdmin.title = isAdmin ? t('admin_active_tooltip') : t('admin_login_tooltip');
+            }
+
+            const instrList = document.getElementById('orderQrisInstructionsList');
+            if (instrList) {
+                instrList.innerHTML = t('order_instructions').map(item =>
+                    `<li class="pl-0.5">${item}</li>`
+                ).join('');
+            }
+
+            const btnSendText = document.getElementById('btnSendPaymentText');
+            const btnSend = document.getElementById('btnSendPaymentProof');
+            if (btnSendText && btnSend && !btnSend.disabled) {
+                btnSendText.textContent = t('order_send_proof_btn');
+            }
+
+            syncThemeIcons();
+            syncAdminEditLockUI();
+            if (typeof applyStoreSettings === 'function') {
+                applyStoreSettings();
+            }
+            if (typeof window.renderProducts === 'function') {
+                window.renderProducts(false);
+            }
+
+            if (activeDetailProductId && typeof renderProductDetailContent === 'function') {
+                renderProductDetailContent(activeDetailProductId, false);
+            }
+            const orderCatEl = document.getElementById('orderCategory');
+            if (orderCatEl && currentOrder && currentOrder.category) {
+                orderCatEl.textContent = translateDynamicTextSync(currentOrder.category);
+            }
+            const installModal = document.getElementById('installTutorialModal');
+            if (activeInstallPlatform && installModal && !installModal.classList.contains('hidden')) {
+                renderInstallTutorialContent(activeInstallPlatform);
+            }
+        }
+
+        let isSwitchingLanguage = false;
+        let langSwitchTimer = null;
+
+        window.toggleLanguage = function() {
+            if (isSwitchingLanguage) return;
+            const nextLang = currentLang === 'id' ? 'en' : 'id';
+            const overlay = document.getElementById('langSwitchOverlay');
+            const badge = document.getElementById('langSwitchBadge');
+            const title = document.getElementById('langSwitchTitle');
+            const sub = document.getElementById('langSwitchSub');
+
+            if (!overlay) {
+                currentLang = nextLang;
+                try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
+                applyLanguage();
+                return;
+            }
+
+            isSwitchingLanguage = true;
+            if (badge) badge.textContent = nextLang.toUpperCase();
+            if (title) {
+                title.textContent = nextLang === 'en'
+                    ? 'Switching to English...'
+                    : 'Mengalihkan ke Bahasa Indonesia...';
+            }
+            if (sub) {
+                sub.textContent = nextLang === 'en'
+                    ? 'Translating catalog & product details'
+                    : 'Memuat tampilan Bahasa Indonesia';
+            }
+
+            overlay.classList.remove('hidden', 'is-closing');
+            void overlay.offsetWidth;
+            overlay.classList.add('is-open');
+
+            if (langSwitchTimer) clearTimeout(langSwitchTimer);
+            langSwitchTimer = setTimeout(() => {
+                currentLang = nextLang;
+                try {
+                    localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+                } catch (_) {}
+                applyLanguage();
+
+                overlay.classList.remove('is-open');
+                overlay.classList.add('is-closing');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('is-closing');
+                    isSwitchingLanguage = false;
+                }, 220);
+            }, 1500);
+        };
+
         syncThemeIcons();
 
         // ========================
         // MODAL POP-UP TUTORIAL TAMBAHKAN APLIKASI (ANDROID / IPHONE)
         // ========================
-        window.openInstallTutorialModal = function(platform) {
-            if (isThankYouLocked) return;
+        function renderInstallTutorialContent(platform) {
             const iconBox = document.getElementById('installModalIconBox');
             const titleEl = document.getElementById('installModalTitle');
             const subEl = document.getElementById('installModalSubtitle');
@@ -1624,7 +2363,7 @@
             if (!iconBox || !titleEl || !subEl || !stepsEl) return;
 
             const isAndroid = platform === 'android';
-
+            const isEn = currentLang === 'en';
             const chromeDotsIcon = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-neutral-800 border border-neutral-700 align-middle mx-0.5 text-white" aria-hidden="true"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>`;
             const chromeInstallIcon = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-neutral-800 border border-neutral-700 align-middle mx-0.5 text-white" aria-hidden="true"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M17 3v7"/><path d="M14 7l3 3 3-3"/></svg></span>`;
             const safariShareIcon = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-neutral-800 border border-neutral-700 align-middle mx-0.5 text-white" aria-hidden="true"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></span>`;
@@ -1633,14 +2372,20 @@
             if (isAndroid) {
                 iconBox.className = 'w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 shadow-sm';
                 iconBox.innerHTML = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.523 15.3414C17.523 15.9016 17.0689 16.3557 16.5087 16.3557C15.9485 16.3557 15.4944 15.9016 15.4944 15.3414C15.4944 14.7812 15.9485 14.3271 16.5087 14.3271C17.0689 14.3271 17.523 14.7812 17.523 15.3414ZM8.5056 15.3414C8.5056 15.9016 8.0515 16.3557 7.4913 16.3557C6.9311 16.3557 6.477 15.9016 6.477 15.3414C6.477 14.7812 6.9311 14.3271 7.4913 14.3271C8.0515 14.3271 8.5056 14.7812 8.5056 15.3414ZM17.8788 10.6787L19.7294 7.4735C19.8693 7.2312 19.7863 6.9212 19.544 6.7813C19.3017 6.6414 18.9917 6.7244 18.8518 6.9667L16.9765 10.2148C15.5129 9.5471 13.8186 9.1738 12 9.1738C10.1814 9.1738 8.4871 9.5471 7.0235 10.2148L5.1482 6.9667C5.0083 6.7244 4.6983 6.6414 4.456 6.7813C4.2137 6.9212 4.1307 7.2312 4.2706 7.4735L6.1212 10.6787C2.9613 12.3937 0.8037 15.5453 0.5 19.25H23.5C23.1963 15.5453 21.0387 12.3937 17.8788 10.6787Z"/></svg>`;
-                titleEl.textContent = 'Cara Pemasangan di Android';
-                subEl.textContent = 'Menggunakan Google Chrome';
-                stepsEl.innerHTML = [
+                titleEl.textContent = t('install_android_title');
+                subEl.textContent = t('install_android_sub');
+                const steps = isEn ? [
+                    'Open this page using the <strong class="text-white">Chrome</strong> browser on your Android phone.',
+                    `Tap the <strong class="text-white">three dots</strong> ${chromeDotsIcon} icon in the top-right corner.`,
+                    `Select <strong class="text-white">Install and create shortcut</strong> ${chromeInstallIcon}.`,
+                    'Tap <strong class="text-white">Create shortcut</strong>, and the Netplikun icon will appear on your home screen.'
+                ] : [
                     'Buka halaman ini melalui browser <strong class="text-white">Chrome</strong> di HP Android.',
                     `Ketuk ikon <strong class="text-white">titik tiga</strong> ${chromeDotsIcon} di pojok kanan atas layar.`,
                     `Pilih <strong class="text-white">Instal dan buat pintasan</strong> ${chromeInstallIcon}.`,
                     'Ketuk <strong class="text-white">Buat pintasan</strong>, lalu ikon Netplikun akan muncul di beranda Anda.'
-                ].map((text, idx) => `
+                ];
+                stepsEl.innerHTML = steps.map((text, idx) => `
                     <li class="flex items-start gap-3 bg-[#141414] border border-neutral-800/80 rounded-2xl p-3.5">
                         <span class="w-6 h-6 rounded-full brand-red text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
                         <span class="flex-1 min-w-0">${text}</span>
@@ -1649,21 +2394,32 @@
             } else {
                 iconBox.className = 'w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-neutral-800 border border-neutral-700 flex items-center justify-center shrink-0 shadow-sm';
                 iconBox.innerHTML = `<svg class="w-7 h-7 apple-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>`;
-                titleEl.textContent = 'Cara Pemasangan di iPhone (iOS)';
-                subEl.textContent = 'Menggunakan Safari';
-                stepsEl.innerHTML = [
+                titleEl.textContent = t('install_iphone_title');
+                subEl.textContent = t('install_iphone_sub');
+                const steps = isEn ? [
+                    'Open this page using the <strong class="text-white">Safari</strong> browser on your iPhone.',
+                    `Tap the <strong class="text-white">Share</strong> ${safariShareIcon} icon at the bottom of the screen.`,
+                    `Tap <strong class="text-white">View more</strong> then select <strong class="text-white">Add to Home Screen</strong> ${safariAddIcon}.`,
+                    'Tap <strong class="text-white">Add</strong> in the top-right corner, and the Netplikun icon will appear on your home screen.'
+                ] : [
                     'Buka halaman ini melalui browser <strong class="text-white">Safari</strong> di iPhone.',
                     `Ketuk ikon <strong class="text-white">Bagikan</strong> ${safariShareIcon} di bagian bawah layar.`,
                     `Klik <strong class="text-white">Lihat lainnya</strong> lalu pilih <strong class="text-white">Tambah ke Layar Utama</strong> ${safariAddIcon}.`,
                     'Ketuk <strong class="text-white">Tambah</strong> di pojok kanan atas, lalu ikon Netplikun akan muncul di beranda Anda.'
-                ].map((text, idx) => `
+                ];
+                stepsEl.innerHTML = steps.map((text, idx) => `
                     <li class="flex items-start gap-3 bg-[#141414] border border-neutral-800/80 rounded-2xl p-3.5">
                         <span class="w-6 h-6 rounded-full brand-red text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
                         <span class="flex-1 min-w-0">${text}</span>
                     </li>
                 `).join('');
             }
+        }
 
+        window.openInstallTutorialModal = function(platform) {
+            if (isThankYouLocked) return;
+            activeInstallPlatform = platform;
+            renderInstallTutorialContent(platform);
             showModal('installTutorialModal');
         };
 
@@ -1961,7 +2717,8 @@
             if (isAdmin) {
                 banner.classList.remove('hidden');
                 emailDisplay.textContent = user.email ? `(${user.email})` : '';
-                if (btnAdmin) btnAdmin.title = 'Mode Admin Aktif';
+                if (btnAdmin) btnAdmin.title = t('admin_active_tooltip');
+                syncAdminEditLockUI();
                 if (lockClosed) lockClosed.classList.add('hidden');
                 if (lockOpen) lockOpen.classList.remove('hidden');
                 if (activeDot) activeDot.classList.remove('hidden');
@@ -1978,7 +2735,7 @@
             } else {
                 banner.classList.add('hidden');
                 emailDisplay.textContent = '';
-                if (btnAdmin) btnAdmin.title = 'Masuk ke Administrasi';
+                if (btnAdmin) btnAdmin.title = t('admin_login_tooltip');
                 if (lockClosed) lockClosed.classList.remove('hidden');
                 if (lockOpen) lockOpen.classList.add('hidden');
                 if (activeDot) activeDot.classList.add('hidden');
@@ -2349,9 +3106,21 @@
         function applyStoreSettings() {
             const titleMain = (storeSettings.titleMain && storeSettings.titleMain.trim() !== '') ? storeSettings.titleMain : DEFAULT_SETTINGS.titleMain;
             const titleAccent = storeSettings.titleAccent !== undefined ? storeSettings.titleAccent : DEFAULT_SETTINGS.titleAccent;
-            const navbarSubtitle = resolveNavbarSubtitle(storeSettings.navbarSubtitle);
-            const catalogTitle = (storeSettings.catalogTitle && storeSettings.catalogTitle.trim() !== '') ? storeSettings.catalogTitle : DEFAULT_SETTINGS.catalogTitle;
-            const catalogSubtitle = (storeSettings.catalogSubtitle && storeSettings.catalogSubtitle.trim() !== '') ? storeSettings.catalogSubtitle : DEFAULT_SETTINGS.catalogSubtitle;
+            let navbarSubtitle = resolveNavbarSubtitle(storeSettings.navbarSubtitle);
+            let catalogTitle = (storeSettings.catalogTitle && storeSettings.catalogTitle.trim() !== '') ? storeSettings.catalogTitle : DEFAULT_SETTINGS.catalogTitle;
+            let catalogSubtitle = (storeSettings.catalogSubtitle && storeSettings.catalogSubtitle.trim() !== '') ? storeSettings.catalogSubtitle : DEFAULT_SETTINGS.catalogSubtitle;
+
+            if (currentLang === 'en') {
+                if (navbarSubtitle.trim().toLowerCase() === DEFAULT_SETTINGS.navbarSubtitle.toLowerCase()) {
+                    navbarSubtitle = t('nav_subtitle_default');
+                }
+                if (catalogTitle.trim().toLowerCase() === DEFAULT_SETTINGS.catalogTitle.toLowerCase()) {
+                    catalogTitle = t('catalog_title_default');
+                }
+                if (catalogSubtitle.trim().toLowerCase() === DEFAULT_SETTINGS.catalogSubtitle.toLowerCase()) {
+                    catalogSubtitle = t('catalog_subtitle_default');
+                }
+            }
 
             const fullBrandName = titleAccent ? `${titleMain} ${titleAccent}` : titleMain;
             const titleCaseBrandName = toTitleCaseBrand(fullBrandName);
@@ -2405,7 +3174,7 @@
                 activeFilterCategory = 'all';
             }
 
-            const allItems = [{ id: 'all', name: 'Semua' }, ...cats];
+            const allItems = [{ id: 'all', name: t('cat_all') }, ...cats.map(c => ({ id: c.id, name: translateCategoryName(c.name) }))];
             bar.innerHTML = allItems.map(item => {
                 const isActive = activeFilterCategory === item.id;
                 return `
@@ -2427,7 +3196,7 @@
             animateGridTransition(() => window.renderProducts(true));
         };
 
-        applyStoreSettings();
+        applyLanguage();
         updateViewModeButtons();
         restoreThankYouIfLocked();
 
@@ -2480,14 +3249,14 @@
                 .filter(line => line.length > 0);
 
             if (lines.length === 0) {
-                return `<p class="text-neutral-500 text-xs italic">Belum ada keterangan.</p>`;
+                return `<p class="text-neutral-500 text-xs italic">${t('no_desc')}</p>`;
             }
 
             return `<ul class="space-y-1.5">
                 ${lines.map(line => `
                     <li class="flex items-start gap-2 text-xs sm:text-sm text-neutral-300 leading-snug">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#E50914] mt-1.5 shrink-0"></span>
-                        <span class="flex-1 min-w-0 break-words">${escapeHtml(line)}</span>
+                        <span class="flex-1 min-w-0 break-words">${escapeHtml(translateDynamicTextSync(line))}</span>
                     </li>
                 `).join('')}
             </ul>`;
@@ -2520,18 +3289,18 @@
 
             bar.classList.remove('hidden');
             renderPageSizeSelector();
-            info.textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} aplikasi`;
+            info.textContent = t('pagination_info')(startIdx + 1, endIdx, totalItems);
 
             const prevDisabled = currentPage <= 1;
             const nextDisabled = currentPage >= totalPages;
 
             btns.classList.remove('hidden');
             btns.innerHTML = `
-                <button type="button" ${prevDisabled ? 'disabled' : `onclick="goToPage(${currentPage - 1})"`} aria-label="Halaman Sebelumnya"
+                <button type="button" ${prevDisabled ? 'disabled' : `onclick="goToPage(${currentPage - 1})"`} aria-label="${t('prev_page_label')}"
                     class="w-8 h-8 rounded-xl border border-neutral-800 flex items-center justify-center text-xs font-semibold transition ${prevDisabled ? 'bg-[#141414] text-neutral-500 opacity-45 cursor-not-allowed' : 'bg-[#1E1E1E] hover:bg-neutral-800 text-neutral-200 active:scale-95 cursor-pointer'}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
                 </button>
-                <button type="button" ${nextDisabled ? 'disabled' : `onclick="goToPage(${currentPage + 1})"`} aria-label="Halaman Berikutnya"
+                <button type="button" ${nextDisabled ? 'disabled' : `onclick="goToPage(${currentPage + 1})"`} aria-label="${t('next_page_label')}"
                     class="w-8 h-8 rounded-xl border border-neutral-800 flex items-center justify-center text-xs font-semibold transition ${nextDisabled ? 'bg-[#141414] text-neutral-500 opacity-45 cursor-not-allowed' : 'bg-[#1E1E1E] hover:bg-neutral-800 text-neutral-200 active:scale-95 cursor-pointer'}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
                 </button>
@@ -2610,31 +3379,31 @@
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2 min-w-0">
                                     <h3 class="text-xs sm:text-[15px] font-semibold text-white truncate">${escapeHtml(product.name)}</h3>
-                                    <span class="hidden sm:inline-block text-[11px] text-neutral-500 shrink-0">&bull; ${product.variants.length} Produk</span>
+                                    <span class="hidden sm:inline-block text-[11px] text-neutral-500 shrink-0">&bull; ${t('product_count')(product.variants.length)}</span>
                                 </div>
                                 <div class="flex items-center gap-2 mt-0.5">
                                     <span class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold ${isReady ? 'text-emerald-400' : 'text-red-400'}">
                                         <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isReady ? 'bg-emerald-400' : 'bg-red-400'}"></span>
-                                        <span>${isReady ? `Stok : ${totalStock}` : 'Stok Habis'}</span>
+                                        <span>${isReady ? `${t('stock_label')} : ${totalStock}` : t('out_of_stock')}</span>
                                     </span>
-                                    <span class="sm:hidden text-[10px] text-neutral-500">&bull; ${product.variants.length} Produk</span>
+                                    <span class="sm:hidden text-[10px] text-neutral-500">&bull; ${t('product_count')(product.variants.length)}</span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                             <div class="text-right">
-                                <p class="text-[9px] sm:text-[10px] text-neutral-400 leading-none mb-0.5">Mulai dari</p>
+                                <p class="text-[9px] sm:text-[10px] text-neutral-400 leading-none mb-0.5">${t('starting_from')}</p>
                                 <p class="text-xs sm:text-sm font-bold text-brand-red leading-tight">${formatRupiahWA(lowestPrice)}</p>
                             </div>
 
-                            ${isAdmin ? `
+                            ${isAdminEditAllowed() ? `
                             <div class="flex items-center gap-1" onclick="event.stopPropagation()">
                                 <button type="button" onclick="openProductModal('${product.id}')" class="px-2 py-1 sm:px-2.5 sm:py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] sm:text-xs font-semibold rounded-lg transition active:scale-95">
-                                    Edit
+                                    ${t('btn_edit')}
                                 </button>
                                 <button type="button" onclick="deleteProduct('${product.id}')" class="px-2 py-1 sm:px-2.5 sm:py-1.5 bg-red-950/50 hover:bg-red-900/70 text-red-400 border border-red-900/50 text-[10px] sm:text-xs font-semibold rounded-lg transition active:scale-95">
-                                    Hapus
+                                    ${t('btn_delete')}
                                 </button>
                             </div>
                             ` : `
@@ -2665,34 +3434,34 @@
                                     <h3 class="text-xs sm:text-base font-bold text-white leading-snug break-words">${escapeHtml(product.name)}</h3>
                                     <span class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full mt-1.5 ${isReady ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/15 text-red-400 border border-red-500/30'}">
                                         <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isReady ? 'bg-emerald-400' : 'bg-red-400'}"></span>
-                                        <span>${isReady ? `Stok : ${totalStock}` : 'Stok Habis'}</span>
+                                        <span>${isReady ? `${t('stock_label')} : ${totalStock}` : t('out_of_stock')}</span>
                                     </span>
                                 </div>
                             </div>
 
                             <!-- Label Harga Termurah -->
                             <div class="mt-3 bg-[#141414] border border-neutral-800/80 rounded-xl px-2.5 py-1.5 flex flex-wrap items-baseline justify-between gap-x-1.5 gap-y-0.5">
-                                <span class="text-[10px] sm:text-xs text-neutral-400">Mulai dari</span>
+                                <span class="text-[10px] sm:text-xs text-neutral-400">${t('starting_from')}</span>
                                 <span class="text-xs sm:text-sm font-bold text-brand-red">${formatRupiahWA(lowestPrice)}</span>
                             </div>
                         </div>
 
                         <div class="mt-3 pt-2.5 border-t border-neutral-800/90 space-y-2">
                             <div class="flex items-center justify-between text-[11px] sm:text-xs text-neutral-400 group-hover:text-white transition">
-                                <span>${product.variants.length} Produk</span>
+                                <span>${t('product_count')(product.variants.length)}</span>
                                 <span class="font-semibold text-brand-red flex items-center gap-0.5">
-                                    Lihat Detail
+                                    ${t('view_details')}
                                     <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                 </span>
                             </div>
 
-                            ${isAdmin ? `
+                            ${isAdminEditAllowed() ? `
                             <div class="flex gap-1.5 pt-1" onclick="event.stopPropagation()">
                                 <button type="button" onclick="openProductModal('${product.id}')" class="flex-1 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] sm:text-xs font-semibold py-1.5 rounded-lg transition active:scale-95">
-                                    Edit
+                                    ${t('btn_edit')}
                                 </button>
                                 <button type="button" onclick="deleteProduct('${product.id}')" class="px-2.5 bg-red-950/50 hover:bg-red-900/70 text-red-400 border border-red-900/50 text-[11px] sm:text-xs font-semibold py-1.5 rounded-lg transition active:scale-95">
-                                    Hapus
+                                    ${t('btn_delete')}
                                 </button>
                             </div>
                             ` : ''}
@@ -2751,27 +3520,27 @@
 
             errBox.classList.add('hidden');
             btn.disabled = true;
-            btn.innerText = 'Memeriksa...';
+            btn.innerText = t('login_checking');
 
             try {
                 await signInWithEmailAndPassword(auth, email, password);
                 window.closeLoginModal();
             } catch (error) {
-                let msg = "Gagal login. Periksa kembali email dan password Anda.";
+                let msg = t('err_login_generic');
                 if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
-                    msg = "Email atau password salah!";
+                    msg = t('err_login_wrong');
                 } else if (error.code === 'auth/invalid-email') {
-                    msg = "Format email tidak valid.";
+                    msg = t('err_login_email');
                 } else if (error.code === 'auth/too-many-requests') {
-                    msg = "Terlalu banyak percobaan gagal. Akun dikunci sementara demi keamanan, coba lagi beberapa menit lagi.";
+                    msg = t('err_login_too_many');
                 } else if (error.code === 'auth/operation-not-allowed') {
-                    msg = "Login Email/Password belum diaktifkan di Firebase Console.";
+                    msg = t('err_login_disabled');
                 }
                 errBox.textContent = msg;
                 errBox.classList.remove('hidden');
             } finally {
                 btn.disabled = false;
-                btn.innerText = 'Masuk';
+                btn.innerText = t('login_submit');
             }
         };
 
@@ -2779,7 +3548,7 @@
             try {
                 await signOut(auth);
             } catch (error) {
-                alert("Gagal keluar: " + error.message);
+                alert(t('err_logout') + error.message);
             }
         };
 
@@ -2821,11 +3590,11 @@
             row.innerHTML = `
                 <input type="hidden" class="menu-cat-id">
                 <span class="menu-cat-num text-[11px] font-bold text-neutral-400 w-6 text-center shrink-0"></span>
-                <input type="text" required placeholder="Nama kategori (cth: AI, Streaming)" class="menu-cat-name flex-1 min-w-0 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
+                <input type="text" required placeholder="${t('cat_input_placeholder')}" class="menu-cat-name flex-1 min-w-0 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
                 <div class="flex items-center gap-1 shrink-0">
-                    <button type="button" onclick="moveMenuCategoryRow(this, -1)" title="Pindah ke atas" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9650;</button>
-                    <button type="button" onclick="moveMenuCategoryRow(this, 1)" title="Pindah ke bawah" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9660;</button>
-                    <button type="button" onclick="removeMenuCategoryRow(this)" title="Hapus kategori" class="w-7 h-7 rounded-lg bg-red-950/50 hover:bg-red-900/70 text-red-400 flex items-center justify-center font-bold text-base leading-none transition">&times;</button>
+                    <button type="button" onclick="moveMenuCategoryRow(this, -1)" title="${t('cat_move_up')}" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9650;</button>
+                    <button type="button" onclick="moveMenuCategoryRow(this, 1)" title="${t('cat_move_down')}" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9660;</button>
+                    <button type="button" onclick="removeMenuCategoryRow(this)" title="${t('cat_remove')}" class="w-7 h-7 rounded-lg bg-red-950/50 hover:bg-red-900/70 text-red-400 flex items-center justify-center font-bold text-base leading-none transition">&times;</button>
                 </div>
             `;
             row.querySelector('.menu-cat-id').value = rowId;
@@ -2835,6 +3604,7 @@
         };
 
         window.openCategoryModal = function() {
+            if (!isAdminEditAllowed()) return;
             const container = document.getElementById('menuCategoriesContainer');
             container.innerHTML = '';
             const cats = getActiveMenuCategories();
@@ -2848,6 +3618,7 @@
 
         window.saveMenuCategories = async function(event) {
             event.preventDefault();
+            if (!isAdminEditAllowed()) return;
             const btn = document.getElementById('btnSaveCategories');
             btn.disabled = true;
             btn.innerText = 'Menyimpan...';
@@ -2864,12 +3635,12 @@
             try {
                 await setDoc(settingsDocRef, { menuCategories: updated }, { merge: true });
                 window.closeCategoryModal();
-                alert("Kategori bagian atas berhasil disimpan!");
+                alert(t('cat_save_success'));
             } catch (error) {
-                alert("Gagal menyimpan kategori: " + formatFirestoreError(error));
+                alert(t('cat_save_fail') + formatFirestoreError(error));
             } finally {
                 btn.disabled = false;
-                btn.innerText = 'Simpan Kategori';
+                btn.innerText = t('cat_save_btn');
             }
         };
 
@@ -2896,12 +3667,12 @@
             };
 
             document.getElementById('detailProdName').textContent = product.name;
-            document.getElementById('detailTotalStockText').textContent = `Stok : ${totalStock} • ${product.variants.length} pilihan produk`;
+            document.getElementById('detailTotalStockText').textContent = t('detail_stock_summary')(totalStock, product.variants.length);
 
             const triggerLabel = document.getElementById('detailCategoryTriggerLabel');
             const menuEl = document.getElementById('detailCategoryMenu');
             if (triggerLabel) {
-                triggerLabel.textContent = activeVariant ? activeVariant.category : 'Pilih kategori...';
+                triggerLabel.textContent = activeVariant ? translateDynamicTextSync(activeVariant.category) : t('select_category_placeholder');
             }
             if (menuEl) {
                 menuEl.innerHTML = product.variants.map((v, idx) => {
@@ -2909,7 +3680,7 @@
                     return `
                         <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="changeDetailCategory(${idx})"
                             class="custom-dd-item ${isSelected ? 'is-selected' : ''} w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm text-left cursor-pointer">
-                            <span class="truncate">${escapeHtml(v.category)}</span>
+                            <span class="truncate">${escapeHtml(translateDynamicTextSync(v.category))}</span>
                             ${isSelected ? `<svg class="w-4 h-4 shrink-0 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ''}
                         </button>
                     `;
@@ -2924,13 +3695,13 @@
                 codeBox.classList.add('hidden');
             }
 
-            document.getElementById('detailSelectedCatName').textContent = activeVariant.category;
+            document.getElementById('detailSelectedCatName').textContent = translateDynamicTextSync(activeVariant.category);
 
             const stockBadge = document.getElementById('detailVariantStockBadge');
             stockBadge.className = `shrink-0 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isReady ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/15 text-red-400 border border-red-500/30'}`;
             stockBadge.innerHTML = `
                 <span class="w-1.5 h-1.5 rounded-full ${isReady ? 'bg-emerald-400' : 'bg-red-400'}"></span>
-                <span>${isReady ? `Stok : ${activeVariant.stock}` : 'Stok Habis'}</span>
+                <span>${isReady ? `${t('stock_label')} : ${activeVariant.stock}` : t('out_of_stock')}</span>
             `;
 
             document.getElementById('detailVariantPrice').textContent = formatRupiah(activeVariant.price);
@@ -2939,6 +3710,22 @@
                 ? activeVariant.description
                 : (product.description || '');
             document.getElementById('detailVariantDesc').innerHTML = formatDescriptionPoints(rawDesc);
+
+            if (currentLang === 'en') {
+                const descLines = (rawDesc || '')
+                    .split('\n')
+                    .map(line => line.trim().replace(/^[-•*>–—]+\s*/, ''))
+                    .filter(Boolean);
+                const toTranslate = [
+                    ...product.variants.map(v => v.category),
+                    ...descLines
+                ];
+                requestLiveEnTranslations(toTranslate, () => {
+                    if (activeDetailProductId === productId && currentLang === 'en') {
+                        renderProductDetailContent(productId, false);
+                    }
+                });
+            }
 
             if (animateSwap) {
                 const wrap = document.getElementById('detailVariantAnimatedWrap');
@@ -2952,11 +3739,11 @@
             const btnOrder = document.getElementById('btnDetailOrder');
             if (isReady) {
                 btnOrder.disabled = false;
-                btnOrder.textContent = 'Order Sekarang';
+                btnOrder.textContent = t('order_now');
                 btnOrder.className = 'flex-1 brand-red brand-red-hover text-white text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl transition active:scale-95 shadow-lg cursor-pointer';
             } else {
                 btnOrder.disabled = true;
-                btnOrder.textContent = 'Stok Habis';
+                btnOrder.textContent = t('out_of_stock');
                 btnOrder.className = 'flex-1 bg-neutral-800 text-neutral-500 text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl cursor-not-allowed';
             }
         }
@@ -2994,12 +3781,12 @@
             const wantedCategory = prevVariant ? prevVariant.category : '';
 
             btnOrder.disabled = true;
-            btnOrder.textContent = 'Mengecek stok...';
+            btnOrder.textContent = t('checking_stock');
 
             try {
                 const freshProduct = await refreshSingleProductFromServer(productId);
                 if (!freshProduct || !freshProduct.variants || freshProduct.variants.length === 0) {
-                    alert("Maaf, produk ini sudah tidak tersedia.");
+                    alert(t('err_prod_unavailable'));
                     window.closeProductDetail();
                     return;
                 }
@@ -3014,13 +3801,13 @@
                 renderProductDetailContent(productId, false);
 
                 if (!freshVariant || (parseInt(freshVariant.stock) || 0) <= 0) {
-                    alert("Maaf, stok untuk kategori ini baru saja habis!");
+                    alert(t('err_stock_just_oos'));
                     return;
                 }
 
                 window.openOrderModal(productId);
             } catch (error) {
-                alert("Gagal mengecek stok terbaru ke server. Periksa koneksi internet Anda lalu coba lagi.");
+                alert(t('err_check_stock_net'));
                 renderProductDetailContent(productId, false);
             }
         };
@@ -3073,7 +3860,7 @@
                 showModal('logoEditorModal');
             };
             img.onerror = function() {
-                alert("Gagal memuat gambar. Pastikan format file berupa JPG/PNG/WebP.");
+                alert(t('err_img_load'));
             };
             img.src = imageSrc;
         }
@@ -3100,7 +3887,7 @@
                 ? document.getElementById('settingStoreLogoBase64').value
                 : document.getElementById('prodLogoBase64').value);
             if (!src || src.startsWith('https://via.placeholder.com')) {
-                alert("Silakan unggah gambar logo terlebih dahulu.");
+                alert(t('err_logo_upload_first'));
                 return;
             }
             openLogoCropEditor(src, target);
@@ -3209,11 +3996,11 @@
             if (isGenerating) {
                 btnSend.disabled = true;
                 btnSend.className = 'flex-1 bg-neutral-800 text-neutral-400 text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-2 cursor-not-allowed';
-                btnText.textContent = 'Menyiapkan QRIS...';
+                btnText.textContent = t('order_preparing_btn');
             } else {
                 btnSend.disabled = false;
                 btnSend.className = 'flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl transition active:scale-95 flex items-center justify-center gap-2 shadow-lg cursor-pointer';
-                btnText.textContent = 'Kirim Bukti Pembayaran';
+                btnText.textContent = t('order_send_proof_btn');
             }
         }
 
@@ -3284,7 +4071,7 @@
             const activeVariant = product.variants[activeIdx] || product.variants[0];
 
             if (!activeVariant || (parseInt(activeVariant.stock) || 0) <= 0) {
-                alert("Maaf, stok untuk kategori ini sedang habis!");
+                alert(t('err_stock_oos'));
                 renderProductDetailContent(productId, false);
                 return;
             }
@@ -3305,7 +4092,7 @@
             document.getElementById('orderOutOfStockWarn').classList.add('hidden');
             document.getElementById('orderStockReservedNote').classList.add('hidden');
             document.getElementById('orderProdName').textContent = product.name;
-            document.getElementById('orderCategory').textContent = activeVariant.category;
+            document.getElementById('orderCategory').textContent = translateDynamicTextSync(activeVariant.category);
             document.getElementById('orderPrice').textContent = formatRupiahWA(activeVariant.price);
 
             const codeRow = document.getElementById('orderCodeRow');
@@ -3355,7 +4142,7 @@
                 setSendPaymentButtonState(true);
 
                 qrisStepTimer = setTimeout(() => {
-                    qrisLoadingText.textContent = 'Menyiapkan kode pembayaran...';
+                    qrisLoadingText.textContent = t('order_step_preparing');
                 }, 1500);
 
                 qrisAnimTimer = setTimeout(() => {
@@ -3398,7 +4185,7 @@
             if (!currentOrder) return;
             let waNumber = (storeSettings.whatsapp || '').replace(/\D/g, '');
             if (!waNumber) {
-                alert("Nomor WhatsApp Admin belum diatur. Silakan hubungi admin.");
+                alert(t('err_wa_not_set'));
                 return;
             }
             if (waNumber.startsWith('0')) {
@@ -3411,7 +4198,7 @@
             const btnText = document.getElementById('btnSendPaymentText');
             if (btnSend && btnText) {
                 btnSend.disabled = true;
-                btnText.textContent = 'Memproses pesanan...';
+                btnText.textContent = t('order_processing_btn');
             }
 
             await Promise.race([
@@ -3421,11 +4208,11 @@
 
             if (btnSend && btnText) {
                 btnSend.disabled = false;
-                btnText.textContent = 'Kirim Bukti Pembayaran';
+                btnText.textContent = t('order_send_proof_btn');
             }
 
             const codePart = orderSnapshot.code ? ` (${orderSnapshot.code})` : '';
-            const pesan = `Saya sudah pesan ${orderSnapshot.name} ${orderSnapshot.category}${codePart} ${formatRupiahWA(orderSnapshot.price)}`;
+            const pesan = `${t('wa_order_prefix')} ${orderSnapshot.name} ${orderSnapshot.category}${codePart} ${formatRupiahWA(orderSnapshot.price)}`;
             const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
 
             // Tampilkan layar Terima Kasih di web & kunci agar pembeli tidak bisa kembali ke QRIS
@@ -3457,6 +4244,7 @@
         }
 
         window.openSettingsModal = function() {
+            if (!isAdminEditAllowed()) return;
             setRawLogoCache('store', storeSettings.storeLogo || '');
             document.getElementById('settingStoreLogoBase64').value = storeSettings.storeLogo || '';
             document.getElementById('storeLogoFileInput').value = '';
@@ -3531,13 +4319,14 @@
             };
             img.onerror = function() {
                 URL.revokeObjectURL(objectUrl);
-                alert("Gagal memuat gambar QRIS.");
+                alert(t('err_qris_load'));
             };
             img.src = objectUrl;
         };
 
         window.saveSettings = async function(event) {
             event.preventDefault();
+            if (!isAdminEditAllowed()) return;
             const btn = document.getElementById('btnSaveSettings');
             btn.disabled = true;
             btn.innerText = 'Menyimpan...';
@@ -3562,12 +4351,12 @@
             try {
                 await setDoc(settingsDocRef, newSettings, { merge: true });
                 window.closeSettingsModal();
-                alert("Pengaturan toko berhasil disimpan!");
+                alert(t('settings_save_success'));
             } catch (error) {
-                alert("Gagal menyimpan pengaturan: " + formatFirestoreError(error));
+                alert(t('settings_save_fail') + formatFirestoreError(error));
             } finally {
                 btn.disabled = false;
-                btn.innerText = 'Simpan Pengaturan';
+                btn.innerText = t('settings_save_btn');
             }
         };
 
@@ -3578,7 +4367,7 @@
             const container = document.getElementById('prodMenuCategoriesContainer');
             const cats = getActiveMenuCategories();
             if (cats.length === 0) {
-                container.innerHTML = `<p class="text-xs text-neutral-500">Belum ada kategori atas. Tambahkan lewat tombol "Atur Kategori".</p>`;
+                container.innerHTML = `<p class="text-xs text-neutral-500">${t('cat_empty_hint')}</p>`;
                 return;
             }
             container.innerHTML = cats.map(c => {
@@ -3606,7 +4395,7 @@
             const rows = document.querySelectorAll('#variantsContainer .variant-row');
             rows.forEach((row, index) => {
                 const badge = row.querySelector('.var-order-label');
-                if (badge) badge.textContent = `Varian #${index + 1}`;
+                if (badge) badge.textContent = `${t('var_label')} #${index + 1}`;
             });
         }
 
@@ -3635,20 +4424,20 @@
             row.className = "bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-2.5 variant-row";
             row.innerHTML = `
                 <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-neutral-800/80">
-                    <span class="var-order-label text-[11px] font-bold text-neutral-300">Varian</span>
+                    <span class="var-order-label text-[11px] font-bold text-neutral-300">${t('var_label')}</span>
                     <div class="flex items-center gap-1">
-                        <button type="button" onclick="moveVariantRow(this, -1)" title="Pindah ke atas" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9650;</button>
-                        <button type="button" onclick="moveVariantRow(this, 1)" title="Pindah ke bawah" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9660;</button>
-                        <button type="button" onclick="removeVariantRow(this)" title="Hapus varian" class="w-7 h-7 rounded-lg bg-red-950/50 hover:bg-red-900/70 text-red-400 flex items-center justify-center font-bold text-base leading-none transition">&times;</button>
+                        <button type="button" onclick="moveVariantRow(this, -1)" title="${t('cat_move_up')}" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9650;</button>
+                        <button type="button" onclick="moveVariantRow(this, 1)" title="${t('cat_move_down')}" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9660;</button>
+                        <button type="button" onclick="removeVariantRow(this)" title="${t('var_remove')}" class="w-7 h-7 rounded-lg bg-red-950/50 hover:bg-red-900/70 text-red-400 flex items-center justify-center font-bold text-base leading-none transition">&times;</button>
                     </div>
                 </div>
                 <div class="grid grid-cols-12 gap-2 items-center">
-                    <input type="text" placeholder="Kategori (cth: 1P1U)" required class="col-span-5 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-cat">
-                    <input type="number" placeholder="Harga (40000)" required class="col-span-4 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-price">
-                    <input type="number" placeholder="Stok" required class="col-span-3 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-stock">
+                    <input type="text" placeholder="${t('var_cat_placeholder')}" required class="col-span-5 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-cat">
+                    <input type="number" placeholder="${t('var_price_placeholder')}" required class="col-span-4 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-price">
+                    <input type="number" placeholder="${t('var_stock_placeholder')}" required class="col-span-3 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-stock">
                 </div>
-                <input type="text" placeholder="ID Produk (opsional, cth: NF1P1U1B-S atau CC7D-NSA)" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#E50914] var-code">
-                <textarea rows="3" placeholder="Tulis 1 poin per baris (tanpa strip), contoh:&#10;1 Profil 2 User&#10;Plan Premium&#10;Garansi durasi 23 hari" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc"></textarea>
+                <input type="text" placeholder="${t('var_code_placeholder')}" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#E50914] var-code">
+                <textarea rows="3" placeholder="${t('var_desc_placeholder')}" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc"></textarea>
             `;
             row.querySelector('.var-cat').value = category;
             row.querySelector('.var-price').value = price;
@@ -3660,6 +4449,7 @@
         };
 
         window.openProductModal = function(productId = null) {
+            if (!isAdminEditAllowed()) return;
             const title = document.getElementById('modalTitle');
             const form = document.getElementById('productForm');
             const container = document.getElementById('variantsContainer');
@@ -3676,7 +4466,7 @@
             if (productId) {
                 const product = products.find(p => p.id === productId);
                 if (product) {
-                    title.innerText = 'Edit Produk';
+                    title.innerText = t('prod_modal_edit');
                     document.getElementById('editProductId').value = product.id;
                     document.getElementById('prodName').value = product.name;
                     document.getElementById('prodLogoBase64').value = product.logo;
@@ -3694,7 +4484,7 @@
                     });
                 }
             } else {
-                title.innerText = 'Tambah Produk Baru';
+                title.innerText = t('prod_modal_add');
                 renderProductMenuCategoryCheckboxes([]);
                 window.addVariantRow();
             }
@@ -3708,9 +4498,10 @@
 
         window.saveProduct = async function(event) {
             event.preventDefault();
+            if (!isAdminEditAllowed()) return;
             const rows = document.querySelectorAll('#variantsContainer .variant-row');
             if (rows.length === 0) {
-                alert("Tambahkan minimal 1 varian produk.");
+                alert(t('prod_min_variant_alert'));
                 return;
             }
 
@@ -3754,19 +4545,20 @@
                 await setDoc(doc(db, "products", id), productData);
                 window.closeProductModal();
             } catch (error) {
-                alert("Gagal menyimpan produk: " + formatFirestoreError(error));
+                alert(t('prod_save_fail') + formatFirestoreError(error));
             } finally {
                 btnSave.disabled = false;
-                btnSave.innerText = 'Simpan Online';
+                btnSave.innerText = t('prod_save_btn');
             }
         };
 
         window.deleteProduct = async function(productId) {
-            if (!confirm("Yakin ingin menghapus produk ini?")) return;
+            if (!isAdminEditAllowed()) return;
+            if (!confirm(t('prod_delete_confirm'))) return;
             try {
                 await deleteDoc(doc(db, "products", productId));
             } catch (error) {
-                alert("Gagal menghapus produk: " + formatFirestoreError(error));
+                alert(t('prod_delete_fail') + formatFirestoreError(error));
             }
         };
     </script>
