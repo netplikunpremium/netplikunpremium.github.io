@@ -374,6 +374,96 @@
         }
 
         /* ========================
+           ANIMASI CEKLIS HIJAU BERGERAK GAYA APPLE (TERIMA KASIH)
+           ======================== */
+        .apple-check-wrap {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .apple-check-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: rgba(52, 199, 89, 0.24);
+            animation: appleCheckPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .apple-check-ring-outer {
+            position: absolute;
+            inset: -8px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(52, 199, 89, 0.32);
+            animation: appleCheckRipple 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .apple-check-badge {
+            position: relative;
+            z-index: 2;
+            width: 72px;
+            height: 72px;
+            border-radius: 9999px;
+            background: linear-gradient(145deg, #34C759 0%, #24B44B 100%);
+            box-shadow: 0 14px 30px -8px rgba(52, 199, 89, 0.58), inset 0 1.5px 2px rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation:
+                appleCheckPop 0.58s cubic-bezier(0.22, 1.28, 0.36, 1) both,
+                appleCheckBreathe 2.6s ease-in-out 0.65s infinite;
+        }
+        .apple-check-svg {
+            width: 44px;
+            height: 44px;
+        }
+        .apple-check-mark {
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: appleCheckDraw 0.48s cubic-bezier(0.32, 0.72, 0, 1) 0.26s forwards;
+        }
+
+        @keyframes appleCheckPop {
+            0%   { opacity: 0; transform: scale(0.45); }
+            65%  { opacity: 1; transform: scale(1.08); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes appleCheckBreathe {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.045); }
+        }
+        @keyframes appleCheckDraw {
+            0%   { stroke-dashoffset: 48; }
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes appleCheckPulse {
+            0%, 100% { transform: scale(0.92); opacity: 0.45; }
+            50%      { transform: scale(1.12); opacity: 0.14; }
+        }
+        @keyframes appleCheckRipple {
+            0%   { transform: scale(0.82); opacity: 0.6; }
+            100% { transform: scale(1.26); opacity: 0; }
+        }
+
+        .apple-home-btn {
+            background-color: #FFFFFF;
+            color: #1D1D1F !important;
+            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
+            transition: background-color 0.2s ease, transform 0.16s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.2s ease;
+        }
+        .apple-home-btn:hover {
+            background-color: #E5E5EA;
+        }
+        html.light-mode .apple-home-btn {
+            background-color: #1D1D1F;
+            color: #FFFFFF !important;
+            box-shadow: 0 10px 22px -10px rgba(15, 23, 42, 0.45);
+        }
+        html.light-mode .apple-home-btn:hover {
+            background-color: #323236;
+        }
+
+        /* ========================
            LIGHT MODE OVERRIDES (APPLE CLEAN LOOK)
            ======================== */
         html.light-mode .border-neutral-800,
@@ -543,8 +633,13 @@
                 <p id="catalogSubtitleEl" class="text-xs sm:text-sm text-neutral-400 mt-1 break-words">Pilih produk untuk melihat harga, stok, & keterangan produk</p>
             </div>
             <div class="relative w-full md:w-72 shrink-0">
-                <input type="text" id="searchInput" onkeyup="renderProducts()" placeholder="Cari aplikasi atau ID..." 
-                    class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#E50914] shadow-sm transition">
+                <input type="text" id="searchInput" onkeyup="renderProducts()" placeholder="Cari aplikasi" 
+                    class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl pl-4 pr-10 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#E50914] shadow-sm transition">
+                <div class="pointer-events-none absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
             </div>
         </div>
 
@@ -1107,14 +1202,14 @@
                 </div>
 
                 <!-- Petunjuk -->
-<div class="text-[11px] sm:text-xs text-neutral-400 bg-neutral-900/70 rounded-xl p-3">
-    <ol class="list-decimal pl-4 space-y-1.5 leading-relaxed">
-        <li class="pl-0.5">Scan atau download QRIS di atas, lalu bayar sesuai nominal.</li>
-        <li class="pl-0.5">Pastikan nama QRIS yang tertera "fahri_dean - Airpay Shopee".</li>
-        <li class="pl-0.5">Simpan / screenshot bukti pembayaran Anda.</li>
-        <li class="pl-0.5">Klik tombol hijau di bawah untuk langsung menuju WhatsApp dan lampirkan bukti transaksi.</li>
-    </ol>
-</div>
+                <div class="text-[11px] sm:text-xs text-neutral-400 bg-neutral-900/70 rounded-xl p-3">
+                    <ol class="list-decimal pl-4 space-y-1.5 leading-relaxed">
+                        <li class="pl-0.5">Scan atau download QRIS di atas, lalu bayar sesuai nominal.</li>
+                        <li class="pl-0.5">Pastikan nama QRIS yang tertera "fahri_dean - Airpay Shopee".</li>
+                        <li class="pl-0.5">Simpan / screenshot bukti pembayaran Anda.</li>
+                        <li class="pl-0.5">Klik tombol hijau di bawah untuk langsung menuju WhatsApp dan lampirkan bukti transaksi.</li>
+                    </ol>
+                </div>
             </div>
 
             <!-- Footer Tombol Tetap Terlihat -->
@@ -1129,6 +1224,34 @@
                     <span id="btnSendPaymentText">Kirim Bukti Pembayaran</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal Terima Kasih Setelah Order (Gaya Khas Apple - Terkunci, Wajib Klik Kembali ke Halaman Utama) -->
+    <div id="thankYouModal" class="ios-modal fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
+        <div class="ios-modal-card card-dark modal-box w-full max-w-[390px] rounded-[28px] px-6 py-8 sm:px-8 sm:py-9 text-center flex flex-col items-center overflow-hidden">
+            <!-- Lambang Ceklis Hijau Bergerak -->
+            <div id="thankYouCheckContainer" class="apple-check-wrap mb-6">
+                <div class="apple-check-ring-outer"></div>
+                <div class="apple-check-ring"></div>
+                <div class="apple-check-badge">
+                    <svg viewBox="0 0 52 52" class="apple-check-svg" fill="none" aria-hidden="true">
+                        <path class="apple-check-mark" d="M14.5 27 L22.2 34.6 L37.5 18.8" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <h3 class="text-lg sm:text-[21px] font-bold text-white leading-snug tracking-tight">
+                Terima kasih telah order di <span id="thankYouBrandName">NETPLIKUN PREMIUM</span>
+            </h3>
+
+            <p class="text-xs sm:text-[13px] text-neutral-400 leading-relaxed mt-3 mb-7 max-w-[300px]">
+                Akun akan dikirimkan oleh admin melalui Whatsapp paling lambat 1 jam setelah pembayaran.
+            </p>
+
+            <button type="button" onclick="returnToHomeFromThankYou()" class="apple-home-btn w-full py-3.5 px-5 rounded-2xl text-sm sm:text-[15px] font-semibold active:scale-[0.97] cursor-pointer">
+                Kembali ke Halaman Utama
+            </button>
         </div>
     </div>
 
@@ -1185,6 +1308,7 @@
         const LOCAL_STOCK_DEDUCTION_KEY = 'netplikun_local_stock_deductions_v1';
         const VIEW_MODE_KEY = 'netplikun_view_mode_v2';
         const THEME_STORAGE_KEY = 'netplikun_theme_v2';
+        const ORDER_THANKYOU_KEY = 'netplikun_order_thankyou_lock_v1';
 
         function loadCachedUiSettings() {
             try {
@@ -1242,6 +1366,7 @@
         let qrisAnimTimer = null;
         let qrisStepTimer = null;
         let gridSwitchTimer = null;
+        let isThankYouLocked = false;
 
         // ========================
         // MODE LIGHT (DEFAULT) & DARK
@@ -1567,18 +1692,23 @@
 
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') {
+                restoreThankYouIfLocked();
                 refreshAllProductsFromServer(false);
             }
         });
         window.addEventListener('focus', () => {
+            restoreThankYouIfLocked();
             refreshAllProductsFromServer(false);
+        });
+        window.addEventListener('pageshow', () => {
+            restoreThankYouIfLocked();
         });
         window.addEventListener('online', () => {
             refreshAllProductsFromServer(true);
         });
 
         // ========================
-        // MANAJEMEN TUMPUKAN MODAL + ANIMASI IPHONE + TOMBOL BACK
+        // MANAJEMEN TUMPUKAN MODAL + ANIMASI IPHONE + TOMBOL BACK + KUNCI TERIMA KASIH
         // ========================
         let modalStack = [];
         let pendingHistoryBacks = 0;
@@ -1594,6 +1724,108 @@
                 qrisStepTimer = null;
             }
         }
+
+        function forceCloseModalInstant(modalId) {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            if (modalCloseTimers[modalId]) {
+                clearTimeout(modalCloseTimers[modalId]);
+                delete modalCloseTimers[modalId];
+            }
+            el.classList.remove('is-open', 'is-closing');
+            el.classList.add('hidden');
+        }
+
+        function restartThankYouCheckAnimation() {
+            const wrap = document.getElementById('thankYouCheckContainer');
+            if (!wrap) return;
+            const clone = wrap.cloneNode(true);
+            wrap.parentNode.replaceChild(clone, wrap);
+        }
+
+        function enterThankYouState() {
+            isThankYouLocked = true;
+            try {
+                sessionStorage.setItem(ORDER_THANKYOU_KEY, '1');
+            } catch (_) {}
+
+            clearQrisTimers();
+            currentOrder = null;
+            activeDetailProductId = null;
+            modalStack = [];
+
+            // Tutup paksa modal QRIS & Detail Produk agar pembeli tidak bisa kembali ke QRIS
+            forceCloseModalInstant('orderModal');
+            forceCloseModalInstant('productDetailModal');
+
+            const thankEl = document.getElementById('thankYouModal');
+            if (thankEl) {
+                if (modalCloseTimers['thankYouModal']) {
+                    clearTimeout(modalCloseTimers['thankYouModal']);
+                    delete modalCloseTimers['thankYouModal'];
+                }
+                const alreadyVisible = !thankEl.classList.contains('hidden') && thankEl.classList.contains('is-open');
+                if (!alreadyVisible) {
+                    restartThankYouCheckAnimation();
+                    thankEl.classList.remove('hidden', 'is-closing');
+                    void thankEl.offsetWidth;
+                    thankEl.classList.add('is-open');
+                }
+            }
+
+            document.body.style.overflow = 'hidden';
+
+            // Kunci riwayat browser agar tombol Back tidak dapat menutup layar terima kasih
+            try {
+                history.pushState({ thankYouLock: true }, '');
+            } catch (_) {}
+        }
+
+        function restoreThankYouIfLocked() {
+            let hasLock = isThankYouLocked;
+            if (!hasLock) {
+                try {
+                    hasLock = sessionStorage.getItem(ORDER_THANKYOU_KEY) === '1';
+                } catch (_) {}
+            }
+            if (hasLock) {
+                enterThankYouState();
+            }
+        }
+
+        window.returnToHomeFromThankYou = function() {
+            isThankYouLocked = false;
+            try {
+                sessionStorage.removeItem(ORDER_THANKYOU_KEY);
+            } catch (_) {}
+
+            currentOrder = null;
+            activeDetailProductId = null;
+            modalStack = [];
+            forceCloseModalInstant('orderModal');
+            forceCloseModalInstant('productDetailModal');
+
+            const thankEl = document.getElementById('thankYouModal');
+            if (thankEl && !thankEl.classList.contains('hidden')) {
+                thankEl.classList.remove('is-open');
+                thankEl.classList.add('is-closing');
+
+                if (modalCloseTimers['thankYouModal']) {
+                    clearTimeout(modalCloseTimers['thankYouModal']);
+                }
+                modalCloseTimers['thankYouModal'] = setTimeout(() => {
+                    thankEl.classList.add('hidden');
+                    thankEl.classList.remove('is-closing');
+                    delete modalCloseTimers['thankYouModal'];
+                    document.body.style.overflow = '';
+                }, 240);
+            } else {
+                document.body.style.overflow = '';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refreshAllProductsFromServer(true);
+        };
 
         function showModal(modalId) {
             const el = document.getElementById(modalId);
@@ -1644,7 +1876,7 @@
                 el.classList.add('hidden');
                 el.classList.remove('is-closing');
                 delete modalCloseTimers[modalId];
-                if (modalStack.length === 0) {
+                if (modalStack.length === 0 && !isThankYouLocked) {
                     document.body.style.overflow = '';
                 }
             }, 240);
@@ -1660,6 +1892,12 @@
         }
 
         window.addEventListener('popstate', () => {
+            if (isThankYouLocked) {
+                try {
+                    history.pushState({ thankYouLock: true }, '');
+                } catch (_) {}
+                return;
+            }
             if (pendingHistoryBacks > 0) {
                 pendingHistoryBacks--;
                 return;
@@ -1727,6 +1965,11 @@
             document.getElementById('catalogSubtitleEl').textContent = catalogSubtitle;
             document.getElementById('footerBrandName').textContent = fullBrandName;
 
+            const thankYouBrandEl = document.getElementById('thankYouBrandName');
+            if (thankYouBrandEl) {
+                thankYouBrandEl.textContent = fullBrandName;
+            }
+
             const navLogoImg = document.getElementById('navLogoImg');
             if (navLogoImg) {
                 const resolvedLogo = (storeSettings.storeLogo && storeSettings.storeLogo.trim() !== '')
@@ -1786,6 +2029,7 @@
 
         applyStoreSettings();
         updateViewModeButtons();
+        restoreThankYouIfLocked();
 
         // Sinkronisasi Produk Real-Time (Urut Abjad A-Z)
         let hasRenderedOnce = false;
@@ -2208,9 +2452,9 @@
             document.getElementById('detailTotalStockText').textContent = `Stok : ${totalStock} • ${product.variants.length} pilihan produk`;
 
             const selectEl = document.getElementById('detailCategorySelect');
-selectEl.innerHTML = product.variants.map((v, idx) =>
-    `<option value="${idx}" ${idx === activeIdx ? 'selected' : ''}>${escapeHtml(v.category)}</option>`
-).join('');
+            selectEl.innerHTML = product.variants.map((v, idx) =>
+                `<option value="${idx}" ${idx === activeIdx ? 'selected' : ''}>${escapeHtml(v.category)}</option>`
+            ).join('');
 
             const codeBox = document.getElementById('detailVariantCodeBox');
             if (variantCode) {
@@ -2258,6 +2502,7 @@ selectEl.innerHTML = product.variants.map((v, idx) =>
         }
 
         window.openProductDetail = function(productId) {
+            if (isThankYouLocked) return;
             activeDetailProductId = productId;
             renderProductDetailContent(productId, false);
             showModal('productDetailModal');
@@ -2568,6 +2813,7 @@ selectEl.innerHTML = product.variants.map((v, idx) =>
         }
 
         window.openOrderModal = function(productId) {
+            if (isThankYouLocked) return;
             const product = products.find(p => p.id === productId);
             if (!product) return;
 
@@ -2677,6 +2923,8 @@ selectEl.innerHTML = product.variants.map((v, idx) =>
                 waNumber = '62' + waNumber.slice(1);
             }
 
+            const orderSnapshot = { ...currentOrder };
+
             const btnSend = document.getElementById('btnSendPaymentProof');
             const btnText = document.getElementById('btnSendPaymentText');
             if (btnSend && btnText) {
@@ -2694,10 +2942,17 @@ selectEl.innerHTML = product.variants.map((v, idx) =>
                 btnText.textContent = 'Kirim Bukti Pembayaran';
             }
 
-            const codePart = currentOrder.code ? ` (${currentOrder.code})` : '';
-            const pesan = `Saya sudah pesan ${currentOrder.name} ${currentOrder.category}${codePart} ${formatRupiahWA(currentOrder.price)}`;
+            const codePart = orderSnapshot.code ? ` (${orderSnapshot.code})` : '';
+            const pesan = `Saya sudah pesan ${orderSnapshot.name} ${orderSnapshot.category}${codePart} ${formatRupiahWA(orderSnapshot.price)}`;
             const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
-            window.location.href = url;
+
+            // Tampilkan layar Terima Kasih di web & kunci agar pembeli tidak bisa kembali ke QRIS
+            enterThankYouState();
+
+            // Arahkan otomatis ke WhatsApp setelah layar Terima Kasih tampil
+            setTimeout(() => {
+                window.location.href = url;
+            }, 450);
         };
 
         // ========================
