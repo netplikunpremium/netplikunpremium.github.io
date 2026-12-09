@@ -223,6 +223,62 @@
         select option { background-color: #1E1E1E; color: #ffffff; }
         html.light-mode select option { background-color: #FFFFFF; color: #1D1D1F; }
 
+        /* ========================
+           CUSTOM DROPDOWN (BUKAN NATIVE DEVICE)
+           ======================== */
+        .custom-dd-menu {
+            background-color: #1E1E1E;
+            border: 1px solid #323236;
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.72), 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+            transform-origin: bottom center;
+            transition: opacity 0.16s cubic-bezier(0.32, 0.72, 0, 1), transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .custom-dd-menu.dd-down {
+            transform-origin: top center;
+        }
+        html.light-mode .custom-dd-menu {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E5EA;
+            box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+        }
+        .custom-dd-item {
+            color: #E5E5EA;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+        .custom-dd-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+        }
+        .custom-dd-item.is-selected {
+            background-color: rgba(229, 9, 20, 0.16);
+            color: #FF4D57;
+            font-weight: 700;
+        }
+        html.light-mode .custom-dd-item {
+            color: #1D1D1F;
+        }
+        html.light-mode .custom-dd-item:hover {
+            background-color: #F2F2F7;
+            color: #1D1D1F;
+        }
+        html.light-mode .custom-dd-item.is-selected {
+            background-color: rgba(229, 9, 20, 0.09);
+            color: #E50914;
+            font-weight: 700;
+        }
+        .dd-chevron {
+            transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .dd-open .dd-chevron {
+            transform: rotate(180deg);
+        }
+        .apple-brand-icon {
+            color: #FFFFFF;
+        }
+        html.light-mode .apple-brand-icon {
+            color: #1D1D1F;
+        }
+
         .checkerboard {
             background-color: #1a1a1a;
             background-image:
@@ -657,57 +713,37 @@
             </div>
         </div>
 
-        <!-- Bar Filter Kategori Atas + Jumlah Per Halaman + Pengalih Tampilan List / Kotak -->
-        <div id="catalogToolbarAnchor" class="mb-5 sm:mb-6">
-            <div class="catalog-toolbar rounded-2xl p-2 sm:p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-2.5">
-                <div id="categoryFilterBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5 w-full sm:w-auto sm:flex-1 min-w-0"></div>
+        <!-- Bar Filter Kategori Produk Atas (Tanpa Layer Kotak Belakang) -->
+        <div id="catalogToolbarAnchor" class="mb-4 sm:mb-5">
+            <div id="categoryFilterBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1 w-full min-w-0"></div>
 
-                <!-- Kontrol Kanan / Bawah (Mobile): Jumlah Per Halaman + Switcher List/Grid -->
-                <div class="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-neutral-800/80 shrink-0">
-                    <!-- Pilihan Jumlah Baris / Grid per Halaman -->
-                    <div class="relative inline-flex items-center rounded-full border border-neutral-700 bg-[#141414] shadow-sm transition hover:border-neutral-500">
-                        <span id="pageSizeIconWrap" class="pointer-events-none pl-2.5 pr-1 text-neutral-400 flex items-center" title="Jumlah tampilan per halaman">
-                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M4 12h16M4 18h7" />
-                            </svg>
-                        </span>
-                        <select id="pageSizeSelect" onchange="changePageSize(this.value)" aria-label="Jumlah produk per halaman" title="Jumlah produk per halaman"
-                            class="appearance-none bg-transparent text-xs font-semibold text-white pl-0.5 pr-6 py-1.5 sm:py-2 focus:outline-none cursor-pointer">
-                        </select>
-                        <span class="pointer-events-none absolute right-2 flex items-center text-neutral-400">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </span>
-                    </div>
-
-                    <!-- Switcher List / Grid -->
-                    <div role="group" aria-label="Pilihan Tampilan Produk" class="inline-flex items-center rounded-full border border-neutral-700 bg-[#141414] overflow-hidden shrink-0 shadow-sm">
-                        <button type="button" id="btnViewList" onclick="setViewMode('list')" title="Tampilan Daftar (List)" aria-label="Tampilan Daftar"
-                            class="flex items-center justify-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 border-r border-neutral-700 transition-all duration-200 active:scale-95 cursor-pointer">
-                            <svg id="checkViewList" class="hidden w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                            </svg>
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                        </button>
-                        <button type="button" id="btnViewGrid" onclick="setViewMode('grid')" title="Tampilan Kotak (Grid)" aria-label="Tampilan Kotak"
-                            class="flex items-center justify-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 transition-all duration-200 active:scale-95 cursor-pointer">
-                            <svg id="checkViewGrid" class="hidden w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                            </svg>
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-                                <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-                                <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-                                <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-                            </svg>
-                        </button>
-                    </div>
+            <!-- Terpisah di Bawah Kategori: Pengalih Tampilan List / Kotak -->
+            <div class="mt-2.5 flex items-center justify-end gap-2">
+                <div role="group" aria-label="Pilihan Tampilan Produk" class="inline-flex items-center rounded-full border border-neutral-700 bg-[#1E1E1E] overflow-hidden shrink-0 shadow-sm">
+                    <button type="button" id="btnViewList" onclick="setViewMode('list')" title="Tampilan Daftar (List)" aria-label="Tampilan Daftar"
+                        class="flex items-center justify-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 border-r border-neutral-700 transition-all duration-200 active:scale-95 cursor-pointer">
+                        <svg id="checkViewList" class="hidden w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <button type="button" id="btnViewGrid" onclick="setViewMode('grid')" title="Tampilan Kotak (Grid)" aria-label="Tampilan Kotak"
+                        class="flex items-center justify-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 transition-all duration-200 active:scale-95 cursor-pointer">
+                        <svg id="checkViewGrid" class="hidden w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+                            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+                            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+                            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+                        </svg>
+                    </button>
                 </div>
             </div>
-            <div class="toolbar-divider-shadow mt-3.5 rounded-full"></div>
+            <div class="toolbar-divider-shadow mt-3 rounded-full"></div>
         </div>
 
         <!-- Panel Kontrol Admin -->
@@ -743,16 +779,152 @@
         <!-- Daftar / Grid Produk (Default List) -->
         <div id="productGrid" class="flex flex-col gap-2.5"></div>
 
-        <!-- Navigasi Halaman (Pagination) -->
+        <!-- Navigasi Halaman (Pagination) + Pilihan Angka Per Halaman -->
         <div id="paginationBar" class="hidden mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-neutral-800/80">
             <p id="paginationInfo" class="text-xs text-neutral-400"></p>
-            <div id="paginationButtons" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <div class="flex items-center gap-2.5 flex-wrap justify-center">
+                <!-- Custom Dropdown Angka Per Halaman (Simpel hanya angka, muncul dekat ikon) -->
+                <div id="pageSizeDropdownWrap" class="relative inline-flex items-center">
+                    <button type="button" id="pageSizeTrigger" onclick="togglePageSizeDropdown(event)" aria-haspopup="listbox" aria-expanded="false" aria-label="Jumlah produk per halaman" title="Jumlah produk per halaman"
+                        class="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-neutral-800 bg-[#1E1E1E] hover:border-neutral-600 text-xs font-semibold text-white transition active:scale-95 cursor-pointer shadow-sm">
+                        <span id="pageSizeValueLabel" class="min-w-[16px] text-center">5</span>
+                        <svg class="dd-chevron w-3 h-3 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="pageSizeMenu" role="listbox"
+                        class="custom-dd-menu hidden absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-30 min-w-[68px] rounded-2xl p-1.5 flex flex-col gap-0.5">
+                    </div>
+                </div>
+
+                <!-- Tombol Perpindahan Angka Halaman -->
+                <div id="paginationButtons" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            </div>
         </div>
 
         <!-- State Kosong -->
         <div id="emptyState" class="hidden text-center py-16">
             <p class="text-neutral-400 text-base sm:text-lg">Belum ada produk di kategori ini atau produk tidak ditemukan.</p>
         </div>
+
+        <!-- Tutorial Menambahkan Aplikasi Netplikun (Klik Android / iPhone untuk Menampilkan Keterangan) -->
+        <section id="installTutorialSection" class="mt-10 sm:mt-12 pt-7 border-t border-neutral-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="min-w-0">
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Tambahkan Aplikasi Netplikun</h3>
+                    <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">Pasang aplikasi Netplikun untuk mempermudah akses dan dapat dibuka kapan saja</p>
+                </div>
+
+                <!-- Pilihan Ikon Android & iPhone -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button type="button" id="btnTutorialAndroid" onclick="toggleInstallTutorial('android')" aria-expanded="false" aria-controls="tutorialPanelAndroid"
+                        class="card-dark inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:border-emerald-500/50 transition active:scale-95 cursor-pointer">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                            <!-- Logo Android -->
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
+                                <path d="M17.523 15.3414C17.523 15.9016 17.0689 16.3557 16.5087 16.3557C15.9485 16.3557 15.4944 15.9016 15.4944 15.3414C15.4944 14.7812 15.9485 14.3271 16.5087 14.3271C17.0689 14.3271 17.523 14.7812 17.523 15.3414ZM8.5056 15.3414C8.5056 15.9016 8.0515 16.3557 7.4913 16.3557C6.9311 16.3557 6.477 15.9016 6.477 15.3414C6.477 14.7812 6.9311 14.3271 7.4913 14.3271C8.0515 14.3271 8.5056 14.7812 8.5056 15.3414ZM17.8788 10.6787L19.7294 7.4735C19.8693 7.2312 19.7863 6.9212 19.544 6.7813C19.3017 6.6414 18.9917 6.7244 18.8518 6.9667L16.9765 10.2148C15.5129 9.5471 13.8186 9.1738 12 9.1738C10.1814 9.1738 8.4871 9.5471 7.0235 10.2148L5.1482 6.9667C5.0083 6.7244 4.6983 6.6414 4.456 6.7813C4.2137 6.9212 4.1307 7.2312 4.2706 7.4735L6.1212 10.6787C2.9613 12.3937 0.8037 15.5453 0.5 19.25H23.5C23.1963 15.5453 21.0387 12.3937 17.8788 10.6787Z"/>
+                            </svg>
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold text-white">Android</span>
+                        <svg id="chevronTutorialAndroid" class="dd-chevron w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <button type="button" id="btnTutorialIphone" onclick="toggleInstallTutorial('iphone')" aria-expanded="false" aria-controls="tutorialPanelIphone"
+                        class="card-dark inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:border-neutral-500 transition active:scale-95 cursor-pointer">
+                        <span class="w-7 h-7 rounded-lg bg-neutral-800 border border-neutral-700 flex items-center justify-center shrink-0">
+                            <!-- Logo Apple -->
+                            <svg class="w-4 h-4 apple-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+                            </svg>
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold text-white">iPhone</span>
+                        <svg id="chevronTutorialIphone" class="dd-chevron w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Keterangan Android (Muncul saat tombol Android diklik) -->
+            <div id="tutorialPanelAndroid" class="hidden mt-4 card-dark rounded-2xl p-4 sm:p-5 ios-soft-swap">
+                <div class="flex items-center justify-between gap-3 mb-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
+                                <path d="M17.523 15.3414C17.523 15.9016 17.0689 16.3557 16.5087 16.3557C15.9485 16.3557 15.4944 15.9016 15.4944 15.3414C15.4944 14.7812 15.9485 14.3271 16.5087 14.3271C17.0689 14.3271 17.523 14.7812 17.523 15.3414ZM8.5056 15.3414C8.5056 15.9016 8.0515 16.3557 7.4913 16.3557C6.9311 16.3557 6.477 15.9016 6.477 15.3414C6.477 14.7812 6.9311 14.3271 7.4913 14.3271C8.0515 14.3271 8.5056 14.7812 8.5056 15.3414ZM17.8788 10.6787L19.7294 7.4735C19.8693 7.2312 19.7863 6.9212 19.544 6.7813C19.3017 6.6414 18.9917 6.7244 18.8518 6.9667L16.9765 10.2148C15.5129 9.5471 13.8186 9.1738 12 9.1738C10.1814 9.1738 8.4871 9.5471 7.0235 10.2148L5.1482 6.9667C5.0083 6.7244 4.6983 6.6414 4.456 6.7813C4.2137 6.9212 4.1307 7.2312 4.2706 7.4735L6.1212 10.6787C2.9613 12.3937 0.8037 15.5453 0.5 19.25H23.5C23.1963 15.5453 21.0387 12.3937 17.8788 10.6787Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm sm:text-base font-bold text-white leading-tight">Cara Pasang di Android</h4>
+                            <p class="text-[11px] sm:text-xs text-neutral-400">Menggunakan Google Chrome</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleInstallTutorial('android')" aria-label="Tutup panduan Android"
+                        class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-lg leading-none transition active:scale-90 cursor-pointer">
+                        &times;
+                    </button>
+                </div>
+                <ol class="space-y-2 text-xs sm:text-[13px] text-neutral-300 leading-relaxed">
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-neutral-800 text-neutral-200 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <span>Buka halaman ini melalui browser <strong class="text-white">Chrome</strong> di HP Android.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-neutral-800 text-neutral-200 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <span>Ketuk ikon <strong class="text-white">titik tiga (⋮)</strong> di pojok kanan atas layar.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-neutral-800 text-neutral-200 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <span>Pilih <strong class="text-white">Tambahkan ke layar utama</strong> atau <strong class="text-white">Instal aplikasi</strong>.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-neutral-800 text-neutral-200 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                        <span>Ketuk <strong class="text-white">Tambahkan / Instal</strong>, lalu ikon Netplikun akan muncul di beranda HP Anda.</span>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Panel Keterangan iPhone (Muncul saat tombol iPhone diklik) -->
+            <div id="tutorialPanelIphone" class="hidden mt-4 card-dark rounded-2xl p-4 sm:p-5 ios-soft-swap">
+                <div class="flex items-center justify-between gap-3 mb-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-neutral-800 border border-neutral-700 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 apple-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm sm:text-base font-bold text-white leading-tight">Cara Pasang di iPhone (iOS)</h4>
+                            <p class="text-[11px] sm:text-xs text-neutral-400">Menggunakan Safari</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleInstallTutorial('iphone')" aria-label="Tutup panduan iPhone"
+                        class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-lg leading-none transition active:scale-90 cursor-pointer">
+                        &times;
+                    </button>
+                </div>
+                <ol class="space-y-2 text-xs sm:text-[13px] text-neutral-300 leading-relaxed">
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-neutral-800 text-neutral-200 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <span>Buka halaman ini melalui browser <strong class="text-white">Safari</strong> di iPhone.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-neutral-800 text-neutral-200 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <span>Ketuk ikon <strong class="text-white">Bagikan (Share)</strong> — kotak dengan panah ke atas di bagian bawah layar.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-neutral-800 text-neutral-200 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <span>Geser ke bawah lalu pilih <strong class="text-white">Tambah ke Layar Utama</strong> (<em>Add to Home Screen</em>).</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-neutral-800 text-neutral-200 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                        <span>Ketuk <strong class="text-white">Tambah</strong> di pojok kanan atas, dan ikon Netplikun siap digunakan.</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -868,15 +1040,17 @@
 
             <!-- Konten Detail Bisa Di-Scroll -->
             <div class="overflow-y-auto overscroll-contain flex-1 min-h-0 pr-1 space-y-3.5">
-                <!-- Dropdown Pilihan Kategori -->
+                <!-- Custom Dropdown Pilihan Kategori Akun (Script Sendiri, Bukan Native Device) -->
                 <div>
-                    <label for="detailCategorySelect" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Pilih Kategori Akun</label>
-                    <div class="relative">
-                        <select id="detailCategorySelect" onchange="changeDetailCategory(this.value)" 
-                            class="w-full appearance-none bg-[#141414] border border-neutral-700 hover:border-neutral-500 rounded-xl pl-3.5 pr-9 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#E50914] cursor-pointer transition">
-                        </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-neutral-400">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Pilih Kategori Akun</label>
+                    <div id="detailCategoryDropdownWrap" class="relative">
+                        <button type="button" id="detailCategoryTrigger" onclick="toggleDetailCategoryDropdown(event)" aria-haspopup="listbox" aria-expanded="false"
+                            class="w-full flex items-center justify-between gap-2 bg-[#141414] border border-neutral-700 hover:border-neutral-500 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#E50914] cursor-pointer transition text-left">
+                            <span id="detailCategoryTriggerLabel" class="truncate">Pilih kategori...</span>
+                            <svg class="dd-chevron h-4 w-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div id="detailCategoryMenu" role="listbox"
+                            class="custom-dd-menu dd-down hidden absolute left-0 right-0 top-full mt-1.5 z-30 max-h-56 overflow-y-auto overscroll-contain rounded-xl p-1.5 space-y-0.5">
                         </div>
                     </div>
                 </div>
@@ -1356,14 +1530,14 @@
             grid: [4, 8, 16, 32, 64, 128]
         };
         const DEFAULT_PAGE_SIZES = {
-            list: 10,
-            grid: 8
+            list: 5,
+            grid: 4
         };
 
         const SETTINGS_CACHE_KEY = 'netplikun_ui_cache_v2';
         const LOCAL_STOCK_DEDUCTION_KEY = 'netplikun_local_stock_deductions_v1';
         const VIEW_MODE_KEY = 'netplikun_view_mode_v2';
-        const PAGE_SIZE_KEY = 'netplikun_page_size_v1';
+        const PAGE_SIZE_KEY = 'netplikun_page_size_v2';
         const THEME_STORAGE_KEY = 'netplikun_theme_v2';
         const ORDER_THANKYOU_KEY = 'netplikun_order_thankyou_lock_v1';
 
@@ -1490,35 +1664,147 @@
         syncThemeIcons();
 
         // ========================
-        // PENGALIH MODE TAMPILAN (LIST / KOTAK) & JUMLAH PER HALAMAN
+        // TUTORIAL TAMBAHKAN APLIKASI (KLIK ANDROID / IPHONE)
         // ========================
+        let activeInstallTutorial = null;
+
+        window.toggleInstallTutorial = function(platform) {
+            const next = activeInstallTutorial === platform ? null : platform;
+            activeInstallTutorial = next;
+
+            const platforms = [
+                { key: 'android', btnId: 'btnTutorialAndroid', panelId: 'tutorialPanelAndroid', activeBorder: 'border-emerald-500/60' },
+                { key: 'iphone', btnId: 'btnTutorialIphone', panelId: 'tutorialPanelIphone', activeBorder: 'border-[#E50914]' }
+            ];
+
+            platforms.forEach(({ key, btnId, panelId, activeBorder }) => {
+                const btn = document.getElementById(btnId);
+                const panel = document.getElementById(panelId);
+                const isOpen = next === key;
+
+                if (btn) {
+                    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                    btn.classList.toggle('dd-open', isOpen);
+                    btn.classList.toggle(activeBorder, isOpen);
+                }
+                if (panel) {
+                    if (isOpen) {
+                        panel.classList.remove('hidden', 'ios-soft-swap');
+                        void panel.offsetWidth;
+                        panel.classList.add('ios-soft-swap');
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                }
+            });
+        };
+
+        // ========================
+        // PENGALIH MODE TAMPILAN (LIST / KOTAK) & CUSTOM DROPDOWN ANGKA PER HALAMAN
+        // ========================
+        function closePageSizeDropdown() {
+            const wrap = document.getElementById('pageSizeDropdownWrap');
+            const trigger = document.getElementById('pageSizeTrigger');
+            const menu = document.getElementById('pageSizeMenu');
+            if (wrap) wrap.classList.remove('dd-open');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            if (menu) menu.classList.add('hidden');
+        }
+
+        function closeDetailCategoryDropdown() {
+            const wrap = document.getElementById('detailCategoryDropdownWrap');
+            const trigger = document.getElementById('detailCategoryTrigger');
+            const menu = document.getElementById('detailCategoryMenu');
+            if (wrap) wrap.classList.remove('dd-open');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            if (menu) menu.classList.add('hidden');
+        }
+
+        window.togglePageSizeDropdown = function(event) {
+            if (event) event.stopPropagation();
+            const wrap = document.getElementById('pageSizeDropdownWrap');
+            const trigger = document.getElementById('pageSizeTrigger');
+            const menu = document.getElementById('pageSizeMenu');
+            if (!wrap || !menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            closeDetailCategoryDropdown();
+            if (willOpen) {
+                menu.classList.remove('hidden');
+                wrap.classList.add('dd-open');
+                if (trigger) trigger.setAttribute('aria-expanded', 'true');
+            } else {
+                closePageSizeDropdown();
+            }
+        };
+
+        window.toggleDetailCategoryDropdown = function(event) {
+            if (event) event.stopPropagation();
+            const wrap = document.getElementById('detailCategoryDropdownWrap');
+            const trigger = document.getElementById('detailCategoryTrigger');
+            const menu = document.getElementById('detailCategoryMenu');
+            if (!wrap || !menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            closePageSizeDropdown();
+            if (willOpen) {
+                menu.classList.remove('hidden');
+                wrap.classList.add('dd-open');
+                if (trigger) trigger.setAttribute('aria-expanded', 'true');
+            } else {
+                closeDetailCategoryDropdown();
+            }
+        };
+
+        document.addEventListener('click', (e) => {
+            const psWrap = document.getElementById('pageSizeDropdownWrap');
+            if (psWrap && !psWrap.contains(e.target)) {
+                closePageSizeDropdown();
+            }
+            const dcWrap = document.getElementById('detailCategoryDropdownWrap');
+            if (dcWrap && !dcWrap.contains(e.target)) {
+                closeDetailCategoryDropdown();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePageSizeDropdown();
+                closeDetailCategoryDropdown();
+            }
+        });
+
         function renderPageSizeSelector() {
-            const select = document.getElementById('pageSizeSelect');
-            const iconWrap = document.getElementById('pageSizeIconWrap');
-            if (!select) return;
+            const menu = document.getElementById('pageSizeMenu');
+            const valueLabel = document.getElementById('pageSizeValueLabel');
+            if (!menu) return;
 
             const options = PAGE_SIZE_OPTIONS[viewMode] || PAGE_SIZE_OPTIONS.list;
             const currentVal = pageSizeByMode[viewMode] || DEFAULT_PAGE_SIZES[viewMode];
-            const labelSuffix = viewMode === 'list' ? 'baris' : 'grid';
 
-            select.innerHTML = options.map(n =>
-                `<option value="${n}" ${n === currentVal ? 'selected' : ''}>${n} ${labelSuffix}</option>`
-            ).join('');
-
-            if (iconWrap) {
-                iconWrap.innerHTML = viewMode === 'list'
-                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M4 12h16M4 18h7" /></svg>`
-                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></svg>`;
+            if (valueLabel) {
+                valueLabel.textContent = String(currentVal);
             }
+
+            menu.innerHTML = options.map(n => {
+                const selected = n === currentVal;
+                return `
+                    <button type="button" role="option" aria-selected="${selected ? 'true' : 'false'}" onclick="changePageSize(${n})"
+                        class="custom-dd-item ${selected ? 'is-selected' : ''} w-full px-3 py-1.5 rounded-xl text-xs text-center cursor-pointer">
+                        ${n}
+                    </button>
+                `;
+            }).join('');
         }
 
         window.changePageSize = function(val) {
             const num = parseInt(val, 10);
             const validList = PAGE_SIZE_OPTIONS[viewMode] || PAGE_SIZE_OPTIONS.list;
+            closePageSizeDropdown();
             if (!validList.includes(num)) return;
+            if (pageSizeByMode[viewMode] === num) return;
             pageSizeByMode[viewMode] = num;
             savePageSizes(pageSizeByMode);
             currentPage = 1;
+            renderPageSizeSelector();
             animateGridTransition(() => window.renderProducts(true));
         };
 
@@ -1527,10 +1813,6 @@
             if (isNaN(target) || target === currentPage || target < 1) return;
             currentPage = target;
             animateGridTransition(() => window.renderProducts(true));
-            const anchor = document.getElementById('catalogToolbarAnchor');
-            if (anchor) {
-                anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
         };
 
         window.handleSearchInput = function() {
@@ -1573,11 +1855,16 @@
                 clearTimeout(gridSwitchTimer);
                 gridSwitchTimer = null;
             }
+            const prevHeight = grid.offsetHeight;
+            if (prevHeight > 0) {
+                grid.style.minHeight = prevHeight + 'px';
+            }
             grid.classList.add('grid-switching');
             gridSwitchTimer = setTimeout(() => {
                 callback();
                 requestAnimationFrame(() => {
                     grid.classList.remove('grid-switching');
+                    grid.style.minHeight = '';
                 });
             }, 115);
         }
@@ -1999,6 +2286,7 @@
 
             if (modalId === 'productDetailModal') {
                 activeDetailProductId = null;
+                closeDetailCategoryDropdown();
             }
             if (modalId === 'orderModal') {
                 clearQrisTimers();
@@ -2152,7 +2440,7 @@
                     <button type="button" onclick="selectFilterCategory('${item.id}')"
                         class="shrink-0 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 border ${isActive
                             ? 'brand-red border-[#E50914] text-white shadow-md'
-                            : 'bg-[#141414] border-neutral-800 text-neutral-300 hover:border-neutral-600 hover:text-white'}">
+                            : 'bg-[#1E1E1E] border-neutral-800 text-neutral-300 hover:border-neutral-500 hover:text-white shadow-sm'}">
                         ${escapeHtml(item.name)}
                     </button>
                 `;
@@ -2253,13 +2541,21 @@
             const btns = document.getElementById('paginationButtons');
             if (!bar || !info || !btns) return;
 
-            if (totalItems === 0 || totalPages <= 1) {
+            if (totalItems === 0) {
                 bar.classList.add('hidden');
                 return;
             }
 
             bar.classList.remove('hidden');
+            renderPageSizeSelector();
             info.textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} aplikasi`;
+
+            if (totalPages <= 1) {
+                btns.innerHTML = '';
+                btns.classList.add('hidden');
+                return;
+            }
+            btns.classList.remove('hidden');
 
             const pagesToShow = [];
             if (totalPages <= 5) {
@@ -2670,10 +2966,23 @@
             document.getElementById('detailProdName').textContent = product.name;
             document.getElementById('detailTotalStockText').textContent = `Stok : ${totalStock} • ${product.variants.length} pilihan produk`;
 
-            const selectEl = document.getElementById('detailCategorySelect');
-            selectEl.innerHTML = product.variants.map((v, idx) =>
-                `<option value="${idx}" ${idx === activeIdx ? 'selected' : ''}>${escapeHtml(v.category)}</option>`
-            ).join('');
+            const triggerLabel = document.getElementById('detailCategoryTriggerLabel');
+            const menuEl = document.getElementById('detailCategoryMenu');
+            if (triggerLabel) {
+                triggerLabel.textContent = activeVariant ? activeVariant.category : 'Pilih kategori...';
+            }
+            if (menuEl) {
+                menuEl.innerHTML = product.variants.map((v, idx) => {
+                    const isSelected = idx === activeIdx;
+                    return `
+                        <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="changeDetailCategory(${idx})"
+                            class="custom-dd-item ${isSelected ? 'is-selected' : ''} w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm text-left cursor-pointer">
+                            <span class="truncate">${escapeHtml(v.category)}</span>
+                            ${isSelected ? `<svg class="w-4 h-4 shrink-0 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ''}
+                        </button>
+                    `;
+                }).join('');
+            }
 
             const codeBox = document.getElementById('detailVariantCodeBox');
             if (variantCode) {
@@ -2733,8 +3042,11 @@
         };
 
         window.changeDetailCategory = function(variantIdx) {
+            closeDetailCategoryDropdown();
             if (!activeDetailProductId) return;
-            selectedVariantIndex[activeDetailProductId] = parseInt(variantIdx);
+            const nextIdx = parseInt(variantIdx, 10);
+            if (selectedVariantIndex[activeDetailProductId] === nextIdx) return;
+            selectedVariantIndex[activeDetailProductId] = nextIdx;
             renderProductDetailContent(activeDetailProductId, true);
         };
 
