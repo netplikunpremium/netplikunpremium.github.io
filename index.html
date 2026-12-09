@@ -631,8 +631,25 @@
         html.light-mode .text-emerald-200 {
             color: #065F46 !important;
         }
-        html.light-mode .text-amber-400 {
+        html.light-mode .text-amber-400,
+        html.light-mode .text-amber-400\/90 {
             color: #B45309 !important;
+        }
+        html.light-mode .hover\:bg-neutral-800:hover {
+            background-color: #E8E8ED !important;
+        }
+        html.light-mode #detailQtyStepper {
+            background-color: #FFFFFF !important;
+            border-color: #D2D2D7 !important;
+        }
+        html.light-mode #btnDetailQtyMinus,
+        html.light-mode #btnDetailQtyPlus,
+        html.light-mode #detailQtyValue {
+            color: #1D1D1F !important;
+        }
+        html.light-mode #btnDetailQtyMinus:hover:not(:disabled),
+        html.light-mode #btnDetailQtyPlus:hover:not(:disabled) {
+            background-color: #E8E8ED !important;
         }
         html.light-mode #adminActiveDot {
             --tw-ring-color: #FFFFFF;
@@ -671,7 +688,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-xl font-bold tracking-tight text-white leading-tight break-words">
-                        <span id="navTitleMain">NETPLIKUN</span><span id="navTitleAccent" class="text-brand-red"> PREMIUM</span><span id="navEnBetaBadge" class="hidden ml-1.5 text-[10px] sm:text-xs font-light tracking-tight uppercase text-neutral-400 align-middle">BETA</span>
+                        <span id="navTitleMain">NETPLIKUN</span><span id="navTitleAccent" class="text-brand-red"> PREMIUM</span>
                     </h1>
                     <p id="navSubtitle" class="text-[11px] sm:text-xs text-neutral-400 truncate">Layanan Digital Aplikasi Premium</p>
                 </div>
@@ -840,36 +857,30 @@
             <p data-i18n="empty_state" class="text-neutral-400 text-base sm:text-lg">Belum ada produk di kategori ini atau produk tidak ditemukan.</p>
         </div>
 
-        <!-- Tutorial Menambahkan Aplikasi Netplikun (Klik Android / iPhone untuk Membuka Pop-Up Besar) -->
+        <!-- Tutorial Menambahkan Aplikasi (Klik Logo Android / iPhone untuk Membuka Pop-Up Besar) -->
         <section id="installTutorialSection" class="mt-10 sm:mt-12 pt-7 border-t border-neutral-800/80">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="min-w-0">
-                    <h3 data-i18n="install_title" class="text-base sm:text-lg font-bold text-white tracking-tight">Tambahkan Aplikasi Netplikun</h3>
-                    <p data-i18n="install_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-0.5">Pasang aplikasi Netplikun untuk mempermudah akses dan dapat dibuka kapan saja</p>
+            <div class="flex items-center justify-between gap-3 sm:gap-4">
+                <div class="min-w-0 flex-1">
+                    <h3 data-i18n="install_title" class="text-base sm:text-lg font-bold text-white tracking-tight">Tambahkan Aplikasi</h3>
+                    <p data-i18n="install_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-0.5">Pasang aplikasi untuk mempermudah akses dan dapat dibuka kapan saja</p>
                 </div>
 
-                <!-- Pilihan Ikon Android & iPhone -->
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <button type="button" id="btnTutorialAndroid" onclick="openInstallTutorialModal('android')"
-                        class="card-dark inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl hover:border-emerald-500/60 transition active:scale-95 cursor-pointer">
-                        <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-                            <!-- Logo Android -->
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
-                                <path d="M17.523 15.3414C17.523 15.9016 17.0689 16.3557 16.5087 16.3557C15.9485 16.3557 15.4944 15.9016 15.4944 15.3414C15.4944 14.7812 15.9485 14.3271 16.5087 14.3271C17.0689 14.3271 17.523 14.7812 17.523 15.3414ZM8.5056 15.3414C8.5056 15.9016 8.0515 16.3557 7.4913 16.3557C6.9311 16.3557 6.477 15.9016 6.477 15.3414C6.477 14.7812 6.9311 14.3271 7.4913 14.3271C8.0515 14.3271 8.5056 14.7812 8.5056 15.3414ZM17.8788 10.6787L19.7294 7.4735C19.8693 7.2312 19.7863 6.9212 19.544 6.7813C19.3017 6.6414 18.9917 6.7244 18.8518 6.9667L16.9765 10.2148C15.5129 9.5471 13.8186 9.1738 12 9.1738C10.1814 9.1738 8.4871 9.5471 7.0235 10.2148L5.1482 6.9667C5.0083 6.7244 4.6983 6.6414 4.456 6.7813C4.2137 6.9212 4.1307 7.2312 4.2706 7.4735L6.1212 10.6787C2.9613 12.3937 0.8037 15.5453 0.5 19.25H23.5C23.1963 15.5453 21.0387 12.3937 17.8788 10.6787Z"/>
-                            </svg>
-                        </span>
-                        <span class="text-xs sm:text-sm font-semibold text-white">Android</span>
+                <!-- Pilihan Logo Android & iPhone -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="btnTutorialAndroid" onclick="openInstallTutorialModal('android')" aria-label="Android" title="Android"
+                        class="card-dark w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center hover:border-emerald-500/60 transition active:scale-95 cursor-pointer">
+                        <!-- Logo Android -->
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
+                            <path d="M17.523 15.3414C17.523 15.9016 17.0689 16.3557 16.5087 16.3557C15.9485 16.3557 15.4944 15.9016 15.4944 15.3414C15.4944 14.7812 15.9485 14.3271 16.5087 14.3271C17.0689 14.3271 17.523 14.7812 17.523 15.3414ZM8.5056 15.3414C8.5056 15.9016 8.0515 16.3557 7.4913 16.3557C6.9311 16.3557 6.477 15.9016 6.477 15.3414C6.477 14.7812 6.9311 14.3271 7.4913 14.3271C8.0515 14.3271 8.5056 14.7812 8.5056 15.3414ZM17.8788 10.6787L19.7294 7.4735C19.8693 7.2312 19.7863 6.9212 19.544 6.7813C19.3017 6.6414 18.9917 6.7244 18.8518 6.9667L16.9765 10.2148C15.5129 9.5471 13.8186 9.1738 12 9.1738C10.1814 9.1738 8.4871 9.5471 7.0235 10.2148L5.1482 6.9667C5.0083 6.7244 4.6983 6.6414 4.456 6.7813C4.2137 6.9212 4.1307 7.2312 4.2706 7.4735L6.1212 10.6787C2.9613 12.3937 0.8037 15.5453 0.5 19.25H23.5C23.1963 15.5453 21.0387 12.3937 17.8788 10.6787Z"/>
+                        </svg>
                     </button>
 
-                    <button type="button" id="btnTutorialIphone" onclick="openInstallTutorialModal('iphone')"
-                        class="card-dark inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl hover:border-neutral-500 transition active:scale-95 cursor-pointer">
-                        <span class="w-7 h-7 rounded-lg bg-neutral-800 border border-neutral-700 flex items-center justify-center shrink-0">
-                            <!-- Logo Apple -->
-                            <svg class="w-4 h-4 apple-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
-                            </svg>
-                        </span>
-                        <span class="text-xs sm:text-sm font-semibold text-white">iPhone</span>
+                    <button type="button" id="btnTutorialIphone" onclick="openInstallTutorialModal('iphone')" aria-label="iPhone" title="iPhone"
+                        class="card-dark w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center hover:border-neutral-500 transition active:scale-95 cursor-pointer">
+                        <!-- Logo Apple -->
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 apple-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -1069,7 +1080,7 @@
                         <div id="detailQuantityRow" class="pt-2 border-t border-neutral-800/80 space-y-1">
                             <div class="flex items-center justify-between gap-2">
                                 <span data-i18n="detail_qty_label" class="text-xs text-neutral-400 font-medium">Jumlah Pembelian</span>
-                                <div class="inline-flex items-center rounded-xl border border-neutral-700 bg-[#1E1E1E] overflow-hidden">
+                                <div id="detailQtyStepper" class="inline-flex items-center rounded-xl border border-neutral-700 bg-[#1E1E1E] overflow-hidden">
                                     <button type="button" id="btnDetailQtyMinus" onclick="changeDetailQuantity(-1)" aria-label="Kurangi jumlah"
                                         class="w-8 h-8 flex items-center justify-center text-sm font-bold text-neutral-200 hover:bg-neutral-800 transition active:scale-90 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">&minus;</button>
                                     <span id="detailQtyValue" class="min-w-[2.25rem] text-center text-xs sm:text-sm font-bold text-white select-none">1</span>
@@ -1659,8 +1670,8 @@
                 product_id: 'ID Produk',
                 price_label: 'Harga',
                 product_details: 'Keterangan Produk',
-                install_title: 'Tambahkan Aplikasi Netplikun',
-                install_subtitle: 'Pasang aplikasi Netplikun untuk mempermudah akses dan dapat dibuka kapan saja',
+                install_title: 'Tambahkan Aplikasi',
+                install_subtitle: 'Pasang aplikasi untuk mempermudah akses dan dapat dibuka kapan saja',
                 install_android_title: 'Cara Pemasangan di Android',
                 install_android_sub: 'Menggunakan Google Chrome',
                 install_iphone_title: 'Cara Pemasangan di iPhone (iOS)',
@@ -1860,8 +1871,8 @@
                 product_id: 'Product ID',
                 price_label: 'Price',
                 product_details: 'Product Details',
-                install_title: 'Add Netplikun App',
-                install_subtitle: 'Install the Netplikun app for easier access and open it anytime',
+                install_title: 'Add App',
+                install_subtitle: 'Install the app for easier access and open it anytime',
                 install_android_title: 'How to Install on Android',
                 install_android_sub: 'Using Google Chrome',
                 install_iphone_title: 'How to Install on iPhone (iOS)',
