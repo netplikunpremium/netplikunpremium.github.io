@@ -904,7 +904,7 @@
             </a>
         </div>
         <div>&copy; 2026 <span id="footerBrandName">Netplikun Premium</span></div>
-        <div class="text-[11px] text-neutral-500/80">v1.1.1</div>
+        <div class="text-[11px] text-neutral-500/80">v1.1.2</div>
     </footer>
 
     <!-- Modal Pop-Up Besar: Tutorial Menambahkan Aplikasi Netplikun (Android & iPhone) -->
@@ -1520,6 +1520,76 @@
         </div>
     </div>
 
+    <!-- Modal Pilih Metode Pembayaran USD (USDT Address BEP-20 / UID Binance -> USDT / USDC) -->
+    <div id="usdMethodModal" onclick="if(event.target === this) closeUsdMethodModal()" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden">
+            <!-- Step 1: Pilih USDT Address (BEP-20) atau UID Binance -->
+            <div id="usdMethodStep1" class="space-y-4">
+                <div class="flex items-start justify-between gap-2 border-b border-neutral-800 pb-3">
+                    <div>
+                        <h3 data-i18n="usd_method_title" class="text-base font-bold text-white">Pilih Metode Pembayaran</h3>
+                        <p data-i18n="usd_method_sub" class="text-[11px] sm:text-xs text-neutral-400 mt-0.5">Pilih metode transfer USD yang Anda gunakan</p>
+                    </div>
+                    <button type="button" onclick="closeUsdMethodModal()" aria-label="Tutup" class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-lg leading-none transition active:scale-90 cursor-pointer">&times;</button>
+                </div>
+
+                <div class="space-y-2.5">
+                    <button type="button" onclick="selectUsdPaymentMethod('USDT Address (BEP-20)')"
+                        class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-[#141414] hover:bg-neutral-800/90 border border-neutral-800 hover:border-emerald-500/60 text-left transition active:scale-[0.98] cursor-pointer">
+                        <div>
+                            <div class="text-sm font-bold text-white">USDT Address (BEP-20)</div>
+                            <div data-i18n="usd_method_bep20_desc" class="text-[11px] text-neutral-400 mt-0.5">Transfer via jaringan BSC (BEP-20)</div>
+                        </div>
+                        <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <button type="button" onclick="showUsdBinanceCoinStep()"
+                        class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-[#141414] hover:bg-neutral-800/90 border border-neutral-800 hover:border-amber-500/60 text-left transition active:scale-[0.98] cursor-pointer">
+                        <div>
+                            <div class="text-sm font-bold text-white">UID Binance</div>
+                            <div data-i18n="usd_method_binance_desc" class="text-[11px] text-neutral-400 mt-0.5">Transfer USDT / USDC via UID Binance</div>
+                        </div>
+                        <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <div class="pt-1">
+                    <button type="button" onclick="closeUsdMethodModal()" data-i18n="btn_cancel" class="w-full py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 transition active:scale-95 cursor-pointer">Batal</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Pilih USDT atau USDC untuk UID Binance -->
+            <div id="usdMethodStep2" class="hidden space-y-4">
+                <div class="flex items-start justify-between gap-2 border-b border-neutral-800 pb-3">
+                    <div>
+                        <h3 data-i18n="usd_coin_title" class="text-base font-bold text-white">Pilih Koin (UID Binance)</h3>
+                        <p data-i18n="usd_coin_sub" class="text-[11px] sm:text-xs text-neutral-400 mt-0.5">Pilih jenis koin yang Anda transfer</p>
+                    </div>
+                    <button type="button" onclick="closeUsdMethodModal()" aria-label="Tutup" class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-lg leading-none transition active:scale-90 cursor-pointer">&times;</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="selectUsdPaymentMethod('UID Binance (USDT)')"
+                        class="flex flex-col items-center justify-center gap-1 px-4 py-4 rounded-2xl bg-[#141414] hover:bg-neutral-800/90 border border-neutral-800 hover:border-emerald-500/60 transition active:scale-[0.97] cursor-pointer">
+                        <span class="text-base font-bold text-emerald-400">USDT</span>
+                        <span class="text-[11px] text-neutral-400">Tether USD</span>
+                    </button>
+
+                    <button type="button" onclick="selectUsdPaymentMethod('UID Binance (USDC)')"
+                        class="flex flex-col items-center justify-center gap-1 px-4 py-4 rounded-2xl bg-[#141414] hover:bg-neutral-800/90 border border-neutral-800 hover:border-sky-500/60 transition active:scale-[0.97] cursor-pointer">
+                        <span class="text-base font-bold text-sky-400">USDC</span>
+                        <span class="text-[11px] text-neutral-400">USD Coin</span>
+                    </button>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="backToUsdMethodStep1()" data-i18n="btn_back" class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 transition active:scale-95 cursor-pointer">Kembali</button>
+                    <button type="button" onclick="closeUsdMethodModal()" data-i18n="btn_cancel" class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 transition active:scale-95 cursor-pointer">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Terima Kasih Setelah Order (Gaya Khas Apple - Terkunci, Wajib Klik Kembali ke Halaman Utama) -->
     <div id="thankYouModal" class="ios-modal fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-[390px] rounded-[28px] px-6 py-8 sm:px-8 sm:py-9 text-center flex flex-col items-center overflow-hidden">
@@ -1830,6 +1900,12 @@
                 order_usdt_preloading_desc: 'Mohon tunggu sebentar dan jangan tutup halaman ini hingga kode QR USDT tampil sepenuhnya.',
                 order_label_product_price: 'Harga Produk',
                 order_label_admin_fee: 'Biaya Administrasi (10%)',
+                usd_method_title: 'Pilih Metode Pembayaran',
+                usd_method_sub: 'Pilih metode transfer USD yang Anda gunakan',
+                usd_method_bep20_desc: 'Transfer via jaringan BSC (BEP-20)',
+                usd_method_binance_desc: 'Transfer USDT / USDC via UID Binance',
+                usd_coin_title: 'Pilih Koin (UID Binance)',
+                usd_coin_sub: 'Pilih jenis koin yang Anda transfer',
                 order_usdt_instructions: [
                     'Lakukan transfer melalui Address USDT (BSC/BEP-20) dengan QR di atas, atau transfer USDT/USDC via UID Binance.',
                     'Jika memilih transfer melalui Address USDT pastikan jaringan yang dipilih adalah BSC (BEP-20), atau jika memilih transfer melalui UID Binance pastikan username yang tertera adalah "fatihulazrr".',
@@ -2031,6 +2107,12 @@
                 order_usdt_preloading_desc: 'Please wait a moment and do not close this page until the USDT QR code is fully displayed.',
                 order_label_product_price: 'Product Price',
                 order_label_admin_fee: 'Admin Fee (10%)',
+                usd_method_title: 'Select Payment Method',
+                usd_method_sub: 'Choose the USD transfer method you used',
+                usd_method_bep20_desc: 'Transfer via BSC (BEP-20) network',
+                usd_method_binance_desc: 'Transfer USDT / USDC via Binance UID',
+                usd_coin_title: 'Select Coin (Binance UID)',
+                usd_coin_sub: 'Choose the coin you transferred',
                 order_usdt_instructions: [
                     'Transfer via the USDT (BSC/BEP-20) Address using the QR above, or transfer USDT/USDC via Binance UID.',
                     'If transferring via USDT Address, make sure the selected network is BSC (BEP-20); if transferring via Binance UID, make sure the displayed username is "fatihulazrr".',
@@ -2691,9 +2773,7 @@
 
             const langLabel = document.getElementById('langToggleLabel');
             const langBtn = document.getElementById('btnLangToggle');
-            const betaBadge = document.getElementById('navEnBetaBadge');
             if (langLabel) langLabel.textContent = currentLang.toUpperCase();
-            if (betaBadge) betaBadge.classList.toggle('hidden', currentLang !== 'en');
             if (langBtn) {
                 langBtn.title = t('lang_toggle_title');
                 langBtn.setAttribute('aria-label', t('lang_toggle_title'));
@@ -4801,7 +4881,48 @@
             hideModal('orderModal');
         };
 
-        window.goToWhatsApp = async function() {
+        window.openUsdMethodModal = function() {
+            const step1 = document.getElementById('usdMethodStep1');
+            const step2 = document.getElementById('usdMethodStep2');
+            if (step1) step1.classList.remove('hidden');
+            if (step2) step2.classList.add('hidden');
+            showModal('usdMethodModal');
+        };
+
+        window.closeUsdMethodModal = function() {
+            hideModal('usdMethodModal');
+        };
+
+        window.showUsdBinanceCoinStep = function() {
+            const step1 = document.getElementById('usdMethodStep1');
+            const step2 = document.getElementById('usdMethodStep2');
+            if (step1) step1.classList.add('hidden');
+            if (step2) {
+                step2.classList.remove('hidden');
+                step2.classList.remove('ios-soft-swap');
+                void step2.offsetWidth;
+                step2.classList.add('ios-soft-swap');
+            }
+        };
+
+        window.backToUsdMethodStep1 = function() {
+            const step1 = document.getElementById('usdMethodStep1');
+            const step2 = document.getElementById('usdMethodStep2');
+            if (step2) step2.classList.add('hidden');
+            if (step1) {
+                step1.classList.remove('hidden');
+                step1.classList.remove('ios-soft-swap');
+                void step1.offsetWidth;
+                step1.classList.add('ios-soft-swap');
+            }
+        };
+
+        window.selectUsdPaymentMethod = async function(methodLabel) {
+            hideModal('usdMethodModal');
+            await proceedToWhatsApp(methodLabel);
+        };
+
+        async function proceedToWhatsApp(paymentMethodLabel = '') {
             if (!currentOrder) return;
             let waNumber = (storeSettings.whatsapp || '').replace(/\D/g, '');
             if (!waNumber) {
@@ -4835,7 +4956,8 @@
             const qtyPart = qty > 1 ? ` x${qty}` : '';
             const codePart = orderSnapshot.code ? ` (${orderSnapshot.code})` : '';
             const totalFormatted = formatOrderTotalPrice(orderSnapshot.price, qty);
-            const priceText = currentCurrency === 'USD' ? `${totalFormatted} (USDT BSC/BEP-20)` : totalFormatted;
+            const methodSuffix = paymentMethodLabel ? ` - ${paymentMethodLabel}` : ' - USDT Address (BEP-20)';
+            const priceText = currentCurrency === 'USD' ? `${totalFormatted}${methodSuffix}` : totalFormatted;
             const pesan = `${t('wa_order_prefix')} ${orderSnapshot.name} ${orderSnapshot.category}${qtyPart}${codePart} ${priceText}`;
             const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
 
@@ -4846,6 +4968,20 @@
             setTimeout(() => {
                 window.location.href = url;
             }, 450);
+        }
+
+        window.goToWhatsApp = async function() {
+            if (!currentOrder) return;
+            let waNumber = (storeSettings.whatsapp || '').replace(/\D/g, '');
+            if (!waNumber) {
+                alert(t('err_wa_not_set'));
+                return;
+            }
+            if (currentCurrency === 'USD') {
+                window.openUsdMethodModal();
+                return;
+            }
+            await proceedToWhatsApp('');
         };
 
         // ========================
