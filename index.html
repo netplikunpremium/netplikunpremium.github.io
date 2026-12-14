@@ -322,9 +322,9 @@
             -webkit-backdrop-filter: blur(0px);
             backdrop-filter: blur(0px);
             transition:
-                opacity 0.28s cubic-bezier(0.32, 0.72, 0, 1),
-                backdrop-filter 0.34s cubic-bezier(0.32, 0.72, 0, 1),
-                -webkit-backdrop-filter 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+                opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                backdrop-filter 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                -webkit-backdrop-filter 0.48s cubic-bezier(0.22, 1, 0.36, 1);
         }
         html.light-mode .ios-modal {
             background-color: rgba(15, 23, 42, 0.38);
@@ -336,10 +336,10 @@
         }
         .ios-modal .ios-modal-card {
             opacity: 0;
-            transform: scale(0.84) translateY(22px);
+            transform: scale(0.97) translateY(6px);
             transition:
-                transform 0.4s cubic-bezier(0.22, 1.12, 0.36, 1),
-                opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+                transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform, opacity;
         }
         .ios-modal.is-open .ios-modal-card {
@@ -352,16 +352,16 @@
             -webkit-backdrop-filter: blur(0px);
             backdrop-filter: blur(0px);
             transition:
-                opacity 0.23s cubic-bezier(0.32, 0.72, 0, 1),
-                backdrop-filter 0.23s cubic-bezier(0.32, 0.72, 0, 1),
-                -webkit-backdrop-filter 0.23s cubic-bezier(0.32, 0.72, 0, 1);
+                opacity 0.36s ease,
+                backdrop-filter 0.36s ease,
+                -webkit-backdrop-filter 0.36s ease;
         }
         .ios-modal.is-closing .ios-modal-card {
             opacity: 0;
-            transform: scale(0.86) translateY(16px);
+            transform: scale(0.98) translateY(4px);
             transition:
-                transform 0.23s cubic-bezier(0.32, 0.72, 0, 1),
-                opacity 0.19s ease-in;
+                transform 0.36s ease,
+                opacity 0.36s ease;
         }
 
         /* Animasi Pindah Jenis Produk & Mode Tampilan */
@@ -395,11 +395,11 @@
             animation: iosSoftSwap 0.26s cubic-bezier(0.32, 0.72, 0, 1);
         }
         @keyframes iosViewEnter {
-            0% { opacity: 0; transform: scale(0.985) translateY(8px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
+            0% { opacity: 0; transform: translateY(4px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
         .ios-view-enter {
-            animation: iosViewEnter 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
+            animation: iosViewEnter 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         #initialLoadOverlay {
             background-color: #121212;
@@ -465,22 +465,6 @@
         html.light-mode .dash-tile-sky svg { color: #0284C7 !important; }
         html.light-mode .dash-tile-pink svg { color: #DB2777 !important; }
 
-        /* Overlay Loading Singkat Saat Klik Menu Dashboard */
-        #navQuickLoader {
-            background-color: rgba(12, 12, 14, 0.42);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            opacity: 0;
-            transition: opacity 0.16s ease;
-            pointer-events: none;
-        }
-        html.light-mode #navQuickLoader {
-            background-color: rgba(245, 245, 247, 0.52);
-        }
-        #navQuickLoader.is-active {
-            opacity: 1;
-            pointer-events: auto;
-        }
 
         /* ========================
            LOADING QRIS ALA IPHONE (BLUR + iOS ACTIVITY INDICATOR 3 DETIK)
@@ -865,17 +849,6 @@
         })();
     </script>
 
-    <!-- Efek Loading Singkat ala QRIS (iOS Activity Indicator) Saat Klik Menu -->
-    <div id="navQuickLoader" class="fixed inset-0 z-[85] hidden flex items-center justify-center p-4" aria-live="polite" aria-busy="true">
-        <div class="w-14 h-14 rounded-2xl bg-black/65 backdrop-blur-md flex items-center justify-center shadow-xl border border-white/15">
-            <div class="ios-spinner" aria-label="Memuat">
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
-            </div>
-        </div>
-    </div>
-
     <!-- Navbar -->
     <header class="site-header sticky top-0 z-40 border-b border-neutral-800">
         <div class="max-w-6xl mx-auto px-2 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-2">
@@ -961,7 +934,7 @@
             <!-- 4 Kartu Menu Dashboard (Grid 2x2 di HP, Logo Besar & Background Mengikuti Warna Logo) -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <!-- Kartu 1: Katalog Layanan Digital -->
-                <button type="button" onclick="switchAppView('catalog', true)"
+                <button type="button" onclick="switchAppView('catalog')"
                     class="dash-tile-red product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] cursor-pointer group shadow-sm">
                     <svg class="w-11 h-11 sm:w-12 sm:h-12 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
@@ -970,7 +943,7 @@
                 </button>
 
                 <!-- Kartu 2: Ketentuan Umum -->
-                <button type="button" onclick="switchAppView('terms', true)"
+                <button type="button" onclick="switchAppView('terms')"
                     class="dash-tile-amber product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] cursor-pointer group shadow-sm">
                     <svg class="w-11 h-11 sm:w-12 sm:h-12 text-amber-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -979,7 +952,7 @@
                 </button>
 
                 <!-- Kartu 3: Refund Dana -->
-                <button type="button" onclick="switchAppView('refund', true)"
+                <button type="button" onclick="switchAppView('refund')"
                     class="dash-tile-emerald product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] cursor-pointer group shadow-sm">
                     <svg class="w-11 h-11 sm:w-12 sm:h-12 text-emerald-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
@@ -988,7 +961,7 @@
                 </button>
 
                 <!-- Kartu 4: Kontak Admin -->
-                <button type="button" onclick="switchAppView('contact', true)"
+                <button type="button" onclick="switchAppView('contact')"
                     class="dash-tile-sky product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] cursor-pointer group shadow-sm">
                     <svg class="w-11 h-11 sm:w-12 sm:h-12 text-sky-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
@@ -1030,7 +1003,7 @@
         <!-- VIEW 1: KATALOG LAYANAN DIGITAL -->
         <div id="viewCatalog" class="hidden">
         <div class="mb-3">
-            <button type="button" onclick="switchAppView('dashboard', true)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer">
+            <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
             </button>
@@ -1173,7 +1146,7 @@
         <!-- VIEW 2: KETENTUAN UMUM -->
         <section id="viewTerms" class="hidden space-y-5">
             <div>
-                <button type="button" onclick="switchAppView('dashboard', true)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
+                <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
                 </button>
@@ -1197,7 +1170,7 @@
         <!-- VIEW 3: REFUND DANA -->
         <section id="viewRefund" class="hidden space-y-5">
             <div>
-                <button type="button" onclick="switchAppView('dashboard', true)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
+                <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
                 </button>
@@ -1334,7 +1307,7 @@
         <!-- VIEW 4: KONTAK ADMIN -->
         <section id="viewContact" class="hidden space-y-5">
             <div>
-                <button type="button" onclick="switchAppView('dashboard', true)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
+                <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
                 </button>
@@ -1393,7 +1366,7 @@
             </a>
         </div>
         <div>&copy; 2026 <span id="footerBrandName">Netplikun Premium</span></div>
-        <div class="text-[11px] text-neutral-500/80">v2.0.2</div>
+        <div class="text-[11px] text-neutral-500/80">v2.0.3</div>
     </footer>
 
     <!-- Modal Pop-Up Besar: Tutorial Menambahkan Aplikasi Netplikun (Android & iPhone) -->
@@ -2059,31 +2032,31 @@
                 </div>
 
                 <nav class="space-y-1.5">
-                    <button type="button" id="navItemDashboard" onclick="switchAppView('dashboard', true)"
+                    <button type="button" id="navItemDashboard" onclick="switchAppView('dashboard')"
                         class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.98] cursor-pointer text-left">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                         <span data-i18n="nav_dashboard">Dashboard</span>
                     </button>
 
-                    <button type="button" id="navItemCatalog" onclick="switchAppView('catalog', true)"
+                    <button type="button" id="navItemCatalog" onclick="switchAppView('catalog')"
                         class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.98] cursor-pointer text-left">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
                         <span data-i18n="nav_catalog">Katalog Layanan Digital</span>
                     </button>
 
-                    <button type="button" id="navItemTerms" onclick="switchAppView('terms', true)"
+                    <button type="button" id="navItemTerms" onclick="switchAppView('terms')"
                         class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.98] cursor-pointer text-left">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         <span data-i18n="nav_terms">Ketentuan Umum</span>
                     </button>
 
-                    <button type="button" id="navItemRefund" onclick="switchAppView('refund', true)"
+                    <button type="button" id="navItemRefund" onclick="switchAppView('refund')"
                         class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.98] cursor-pointer text-left">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                         <span data-i18n="nav_refund">Refund Dana</span>
                     </button>
 
-                    <button type="button" id="navItemContact" onclick="switchAppView('contact', true)"
+                    <button type="button" id="navItemContact" onclick="switchAppView('contact')"
                         class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.98] cursor-pointer text-left">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                         <span data-i18n="nav_contact">Kontak Admin</span>
@@ -2093,7 +2066,7 @@
 
             <div class="pt-3 border-t border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
                 <span>Netplikun Premium</span>
-                <span>v2.0.2</span>
+                <span>v2.0.3</span>
             </div>
         </aside>
     </div>
@@ -6276,9 +6249,7 @@
             }, 260);
         };
 
-        let navQuickLoaderTimer = null;
-
-        function performAppViewSwitch(viewKey) {
+        window.switchAppView = function(viewKey) {
             const allowed = ['dashboard', 'catalog', 'terms', 'refund', 'contact'];
             activeAppView = allowed.includes(viewKey) ? viewKey : 'dashboard';
 
@@ -6312,43 +6283,6 @@
                 window.populateRefundProducts();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function runWithQuickLoader(actionFn, delayMs = 260) {
-            const loader = document.getElementById('navQuickLoader');
-            if (navQuickLoaderTimer) {
-                clearTimeout(navQuickLoaderTimer);
-                navQuickLoaderTimer = null;
-            }
-            if (!loader) {
-                actionFn();
-                return;
-            }
-            loader.classList.remove('hidden');
-            void loader.offsetWidth;
-            loader.classList.add('is-active');
-            navQuickLoaderTimer = setTimeout(() => {
-                try {
-                    actionFn();
-                } finally {
-                    loader.classList.remove('is-active');
-                    setTimeout(() => {
-                        if (!loader.classList.contains('is-active')) {
-                            loader.classList.add('hidden');
-                        }
-                    }, 170);
-                    navQuickLoaderTimer = null;
-                }
-            }, delayMs);
-        }
-
-        window.switchAppView = function(viewKey, withLoader = false) {
-            if (!withLoader) {
-                performAppViewSwitch(viewKey);
-                return;
-            }
-            window.closeSideNav();
-            runWithQuickLoader(() => performAppViewSwitch(viewKey), 300);
         };
 
         // ========================
@@ -6832,44 +6766,6 @@
         renderGeneralTermsList();
 
 
-        // ========================
-        // TERAPKAN EFEK LOADING ALA QRIS KE KLIK PRODUK, KEMBALI, MODAL, PAGINATION, DLL.
-        // (Kecuali Kategori, Grid/List, Rp/$, dan ID/EN yang tetap memakai efek sebelumnya)
-        // ========================
-        (function attachQuickLoaderToActions() {
-            const wrapAlways = (fnName, delayMs = 250) => {
-                const orig = window[fnName];
-                if (typeof orig !== 'function') return;
-                window[fnName] = function(...args) {
-                    runWithQuickLoader(() => orig.apply(this, args), delayMs);
-                };
-            };
-
-            wrapAlways('openProductDetail', 260);
-            wrapAlways('closeOrderModal', 220);
-            wrapAlways('openWaContactModal', 240);
-            wrapAlways('openInstallTutorialModal', 240);
-            wrapAlways('handleAdminAuth', 240);
-            wrapAlways('openProductModal', 240);
-            wrapAlways('openCategoryModal', 240);
-            wrapAlways('openSettingsModal', 240);
-            wrapAlways('openTermsEditorModal', 240);
-            wrapAlways('goToPage', 240);
-            wrapAlways('backToUsdMethodStep1', 200);
-
-            const origOpenOrder = window.openOrderModal;
-            if (typeof origOpenOrder === 'function') {
-                window.openOrderModal = function(...args) {
-                    const modal = document.getElementById('orderModal');
-                    const isHidden = !modal || modal.classList.contains('hidden');
-                    if (isHidden) {
-                        runWithQuickLoader(() => origOpenOrder.apply(this, args), 250);
-                    } else {
-                        origOpenOrder.apply(this, args);
-                    }
-                };
-            }
-        })();
     </script>
 </body>
 </html>
