@@ -1601,6 +1601,26 @@
             </div>
         </section>
     </main>
+    <script>
+        (function() {
+            try {
+                var savedView = sessionStorage.getItem('netplikun_active_view_v1');
+                var map = {
+                    dashboard: 'viewDashboard',
+                    catalog: 'viewCatalog',
+                    terms: 'viewTerms',
+                    refund: 'viewRefund',
+                    contact: 'viewContact'
+                };
+                if (savedView && map[savedView] && savedView !== 'dashboard') {
+                    var dashEl = document.getElementById('viewDashboard');
+                    var targetEl = document.getElementById(map[savedView]);
+                    if (dashEl) dashEl.classList.add('hidden');
+                    if (targetEl) targetEl.classList.remove('hidden');
+                }
+            } catch (_) {}
+        })();
+    </script>
 
     <!-- Footer -->
     <footer class="relative z-10 shrink-0 border-t border-neutral-800 pt-3 pb-3 sm:py-6 px-4 text-center text-xs text-neutral-500 space-y-0.5 sm:space-y-1" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));">
@@ -6986,9 +7006,14 @@
 
         let appViewSwitchTimer = null;
 
-        window.switchAppView = function(viewKey) {
+        window.switchAppView = function(viewKey, options = {}) {
             const allowed = ['dashboard', 'catalog', 'terms', 'refund', 'contact'];
             const nextView = allowed.includes(viewKey) ? viewKey : 'dashboard';
+            const instant = Boolean(options && options.instant);
+
+            try {
+                sessionStorage.setItem('netplikun_active_view_v1', nextView);
+            } catch (_) {}
 
             const viewMap = {
                 dashboard: document.getElementById('viewDashboard'),
@@ -7008,7 +7033,9 @@
             activeAppView = nextView;
 
             updateNavActiveStyles();
-            window.closeSideNav();
+            if (!instant) {
+                window.closeSideNav();
+            }
 
             const revealNextView = () => {
                 Object.entries(viewMap).forEach(([key, el]) => {
@@ -7022,31 +7049,37 @@
 
                 if (nextEl) {
                     nextEl.classList.remove('hidden');
-                    void nextEl.offsetWidth;
-                    nextEl.classList.add('ios-view-enter');
+                    if (!instant) {
+                        void nextEl.offsetWidth;
+                        nextEl.classList.add('ios-view-enter');
 
-                    // Efek stagger pop-in ala iPhone Next Page pada kartu/item di dalam halaman
-                    const animTargets = nextEl.querySelectorAll('.product-card-interactive, #generalTermsList > li');
-                    animTargets.forEach((item, idx) => {
-                        item.classList.remove('ios-item-enter');
-                        item.style.animationDelay = `${Math.min(idx * 42, 240)}ms`;
-                        void item.offsetWidth;
-                        item.classList.add('ios-item-enter');
-                    });
+                        // Efek stagger pop-in ala iPhone Next Page pada kartu/item di dalam halaman
+                        const animTargets = nextEl.querySelectorAll('.product-card-interactive, #generalTermsList > li');
+                        animTargets.forEach((item, idx) => {
+                            item.classList.remove('ios-item-enter');
+                            item.style.animationDelay = `${Math.min(idx * 42, 240)}ms`;
+                            void item.offsetWidth;
+                            item.classList.add('ios-item-enter');
+                        });
+                    }
                 }
 
                 if (activeAppView === 'catalog' && typeof window.renderProducts === 'function') {
-                    window.renderProducts(true);
+                    window.renderProducts(!instant);
                 } else if (activeAppView === 'terms') {
                     renderGeneralTermsList();
                     syncAdminEditLockUI();
                 } else if (activeAppView === 'refund') {
                     window.populateRefundProducts();
                 }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (instant) {
+                    window.scrollTo(0, 0);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
             };
 
-            if (prevEl && prevEl !== nextEl && !prevEl.classList.contains('hidden')) {
+            if (!instant && prevEl && prevEl !== nextEl && !prevEl.classList.contains('hidden')) {
                 prevEl.classList.add('app-view-pane');
                 prevEl.classList.remove('ios-view-enter');
                 void prevEl.offsetWidth;
@@ -8361,9 +8394,19 @@
             window.open(url, '_blank', 'noopener,noreferrer');
         };
 
-        updateNavActiveStyles();
         renderGeneralTermsList();
         renderRefundDestinationUI();
+        (function restoreLastOpenedView() {
+            let savedView = 'dashboard';
+            try {
+                savedView = sessionStorage.getItem('netplikun_active_view_v1') || 'dashboard';
+            } catch (_) {}
+            if (['catalog', 'terms', 'refund', 'contact'].includes(savedView)) {
+                window.switchAppView(savedView, { instant: true });
+            } else {
+                updateNavActiveStyles();
+            }
+        })();
 
 
     </script>
