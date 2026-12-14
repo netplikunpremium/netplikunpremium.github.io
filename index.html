@@ -394,6 +394,13 @@
         .ios-soft-swap {
             animation: iosSoftSwap 0.26s cubic-bezier(0.32, 0.72, 0, 1);
         }
+        @keyframes iosViewEnter {
+            0% { opacity: 0; transform: scale(0.985) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .ios-view-enter {
+            animation: iosViewEnter 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
+        }
 
         /* ========================
            LOADING QRIS ALA IPHONE (BLUR + iOS ACTIVITY INDICATOR 3 DETIK)
@@ -673,6 +680,33 @@
             border-color: #FECACA !important;
             color: #B91C1C !important;
         }
+        #sideNavOverlay {
+            background-color: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            transition: opacity 0.24s ease;
+        }
+        #sideNavOverlay.is-open {
+            opacity: 1;
+        }
+        #sideNavPanel {
+            transform: translateX(-100%);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #sideNavOverlay.is-open #sideNavPanel {
+            transform: translateX(0);
+        }
+        html.light-mode #sideNavPanel {
+            background-color: #FFFFFF !important;
+            border-color: #E5E5EA !important;
+        }
+        html.light-mode input[type="date"] {
+            color-scheme: light;
+        }
+        input[type="date"] {
+            color-scheme: dark;
+        }
 
         html.light-mode #adminActiveDot {
             --tw-ring-color: #FFFFFF;
@@ -705,6 +739,13 @@
     <header class="site-header sticky top-0 z-40 border-b border-neutral-800">
         <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                <!-- Tombol Menu Garis Tiga (Pojok Kiri Atas) -->
+                <button id="btnNavMenu" type="button" onclick="openSideNav()" title="Menu Navigasi" aria-label="Buka Menu"
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm shrink-0 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
                 <!-- Logo Toko 1:1 (Langsung tampil sesuai logo utama tanpa berkedip) -->
                 <div class="w-10 h-10 sm:w-11 sm:h-11 aspect-square rounded-xl bg-[#222222] border border-neutral-700 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
                     <img id="navLogoImg" src="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg" alt="Logo Toko" class="w-full h-full object-cover">
@@ -761,6 +802,142 @@
 
     <!-- Konten Utama -->
     <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-8">
+        <!-- VIEW 0: DASHBOARD BERANDA (DEFAULT - 3 MENU BERJEJER) -->
+        <section id="viewDashboard" class="space-y-6 sm:space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex items-center flex-wrap gap-2.5">
+                        <h2 data-i18n="nav_dashboard" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Dashboard</h2>
+                        <span id="dashStatusBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] sm:text-xs font-semibold tracking-tight shrink-0">
+                            <span id="dashStatusDot" class="w-2 h-2 rounded-full shrink-0"></span>
+                            <span id="dashStatusLabel">Online</span>
+                        </span>
+                    </div>
+                    <p data-i18n="dash_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Pilih layanan yang ingin Anda akses di bawah ini</p>
+                </div>
+            </div>
+
+            <!-- 4 Kartu Menu Dashboard -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                <!-- Kartu 1: Katalog Layanan Digital -->
+                <button type="button" onclick="switchAppView('catalog')"
+                    class="card-dark product-card-interactive rounded-[22px] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 cursor-pointer group">
+                    <div class="space-y-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 text-brand-red flex items-center justify-center shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 data-i18n="nav_catalog" class="text-base sm:text-lg font-bold text-white leading-snug">Katalog Layanan Digital</h3>
+                            <p data-i18n="dash_card_catalog_desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Lihat daftar produk, harga, stok, dan lakukan pemesanan instan.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-neutral-800/80 text-xs font-semibold text-brand-red">
+                        <span data-i18n="dash_open_btn">Buka Menu</span>
+                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </button>
+
+                <!-- Kartu 2: Ketentuan Umum -->
+                <button type="button" onclick="switchAppView('terms')"
+                    class="card-dark product-card-interactive rounded-[22px] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 cursor-pointer group">
+                    <div class="space-y-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 data-i18n="nav_terms" class="text-base sm:text-lg font-bold text-white leading-snug">Ketentuan Umum</h3>
+                            <p data-i18n="dash_card_terms_desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Baca aturan transaksi, klaim garansi, dan S&amp;K layanan resmi.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-neutral-800/80 text-xs font-semibold text-amber-400">
+                        <span data-i18n="dash_open_btn">Buka Menu</span>
+                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </button>
+
+                <!-- Kartu 3: Refund Dana -->
+                <button type="button" onclick="switchAppView('refund')"
+                    class="card-dark product-card-interactive rounded-[22px] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 cursor-pointer group">
+                    <div class="space-y-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 data-i18n="nav_refund" class="text-base sm:text-lg font-bold text-white leading-snug">Refund Dana</h3>
+                            <p data-i18n="dash_card_refund_desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Hitung estimasi pengembalian dana sesuai sisa garansi &amp; kirim ke admin.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-neutral-800/80 text-xs font-semibold text-emerald-400">
+                        <span data-i18n="dash_open_btn">Buka Menu</span>
+                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </button>
+
+                <!-- Kartu 4: Kontak Admin -->
+                <button type="button" onclick="switchAppView('contact')"
+                    class="card-dark product-card-interactive rounded-[22px] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 cursor-pointer group">
+                    <div class="space-y-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 data-i18n="nav_contact" class="text-base sm:text-lg font-bold text-white leading-snug">Kontak Admin</h3>
+                            <p data-i18n="dash_card_contact_desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Hubungi admin via WhatsApp, bergabung ke grup resmi, atau ikuti Instagram kami.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-neutral-800/80 text-xs font-semibold text-sky-400">
+                        <span data-i18n="dash_open_btn">Buka Menu</span>
+                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </button>
+            </div>
+
+        <!-- Tutorial Menambahkan Aplikasi (Klik Logo Android / iPhone untuk Membuka Pop-Up Besar) -->
+        <section id="installTutorialSection" class="mt-10 sm:mt-12 pt-7 border-t border-neutral-800/80">
+            <div class="flex items-center justify-between gap-3 sm:gap-4">
+                <div class="min-w-0 flex-1">
+                    <h3 data-i18n="install_title" class="text-base sm:text-lg font-bold text-white tracking-tight">Tambahkan Aplikasi</h3>
+                    <p data-i18n="install_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-0.5">Pasang aplikasi untuk mempermudah akses dan dapat dibuka kapan saja</p>
+                </div>
+
+                <!-- Pilihan Logo Android & iPhone -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="btnTutorialAndroid" onclick="openInstallTutorialModal('android')" aria-label="Android" title="Android"
+                        class="card-dark w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center hover:border-emerald-500/60 transition active:scale-95 cursor-pointer">
+                        <!-- Logo Android -->
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
+                            <path d="M17.523 15.3414C17.523 15.9016 17.0689 16.3557 16.5087 16.3557C15.9485 16.3557 15.4944 15.9016 15.4944 15.3414C15.4944 14.7812 15.9485 14.3271 16.5087 14.3271C17.0689 14.3271 17.523 14.7812 17.523 15.3414ZM8.5056 15.3414C8.5056 15.9016 8.0515 16.3557 7.4913 16.3557C6.9311 16.3557 6.477 15.9016 6.477 15.3414C6.477 14.7812 6.9311 14.3271 7.4913 14.3271C8.0515 14.3271 8.5056 14.7812 8.5056 15.3414ZM17.8788 10.6787L19.7294 7.4735C19.8693 7.2312 19.7863 6.9212 19.544 6.7813C19.3017 6.6414 18.9917 6.7244 18.8518 6.9667L16.9765 10.2148C15.5129 9.5471 13.8186 9.1738 12 9.1738C10.1814 9.1738 8.4871 9.5471 7.0235 10.2148L5.1482 6.9667C5.0083 6.7244 4.6983 6.6414 4.456 6.7813C4.2137 6.9212 4.1307 7.2312 4.2706 7.4735L6.1212 10.6787C2.9613 12.3937 0.8037 15.5453 0.5 19.25H23.5C23.1963 15.5453 21.0387 12.3937 17.8788 10.6787Z"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" id="btnTutorialIphone" onclick="openInstallTutorialModal('iphone')" aria-label="iPhone" title="iPhone"
+                        class="card-dark w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center hover:border-neutral-500 transition active:scale-95 cursor-pointer">
+                        <!-- Logo Apple -->
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 apple-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+        </section>
+
+        <!-- VIEW 1: KATALOG LAYANAN DIGITAL -->
+        <div id="viewCatalog" class="hidden">
+        <div class="mb-3">
+            <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
+            </button>
+        </div>
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 sm:mb-6">
             <div class="min-w-0">
                 <div class="flex items-center flex-wrap gap-2.5">
@@ -894,33 +1071,250 @@
         <div id="emptyState" class="hidden text-center py-16">
             <p data-i18n="empty_state" class="text-neutral-400 text-base sm:text-lg">Belum ada produk di kategori ini atau produk tidak ditemukan.</p>
         </div>
+        </div>
 
-        <!-- Tutorial Menambahkan Aplikasi (Klik Logo Android / iPhone untuk Membuka Pop-Up Besar) -->
-        <section id="installTutorialSection" class="mt-10 sm:mt-12 pt-7 border-t border-neutral-800/80">
-            <div class="flex items-center justify-between gap-3 sm:gap-4">
-                <div class="min-w-0 flex-1">
-                    <h3 data-i18n="install_title" class="text-base sm:text-lg font-bold text-white tracking-tight">Tambahkan Aplikasi</h3>
-                    <p data-i18n="install_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-0.5">Pasang aplikasi untuk mempermudah akses dan dapat dibuka kapan saja</p>
-                </div>
-
-                <!-- Pilihan Logo Android & iPhone -->
-                <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" id="btnTutorialAndroid" onclick="openInstallTutorialModal('android')" aria-label="Android" title="Android"
-                        class="card-dark w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center hover:border-emerald-500/60 transition active:scale-95 cursor-pointer">
-                        <!-- Logo Android -->
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
-                            <path d="M17.523 15.3414C17.523 15.9016 17.0689 16.3557 16.5087 16.3557C15.9485 16.3557 15.4944 15.9016 15.4944 15.3414C15.4944 14.7812 15.9485 14.3271 16.5087 14.3271C17.0689 14.3271 17.523 14.7812 17.523 15.3414ZM8.5056 15.3414C8.5056 15.9016 8.0515 16.3557 7.4913 16.3557C6.9311 16.3557 6.477 15.9016 6.477 15.3414C6.477 14.7812 6.9311 14.3271 7.4913 14.3271C8.0515 14.3271 8.5056 14.7812 8.5056 15.3414ZM17.8788 10.6787L19.7294 7.4735C19.8693 7.2312 19.7863 6.9212 19.544 6.7813C19.3017 6.6414 18.9917 6.7244 18.8518 6.9667L16.9765 10.2148C15.5129 9.5471 13.8186 9.1738 12 9.1738C10.1814 9.1738 8.4871 9.5471 7.0235 10.2148L5.1482 6.9667C5.0083 6.7244 4.6983 6.6414 4.456 6.7813C4.2137 6.9212 4.1307 7.2312 4.2706 7.4735L6.1212 10.6787C2.9613 12.3937 0.8037 15.5453 0.5 19.25H23.5C23.1963 15.5453 21.0387 12.3937 17.8788 10.6787Z"/>
-                        </svg>
-                    </button>
-
-                    <button type="button" id="btnTutorialIphone" onclick="openInstallTutorialModal('iphone')" aria-label="iPhone" title="iPhone"
-                        class="card-dark w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center hover:border-neutral-500 transition active:scale-95 cursor-pointer">
-                        <!-- Logo Apple -->
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6 apple-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
-                        </svg>
+        <!-- VIEW 2: KETENTUAN UMUM -->
+        <section id="viewTerms" class="hidden space-y-5">
+            <div>
+                <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
+                </button>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 data-i18n="nav_terms" class="text-xl sm:text-2xl font-bold text-white">Ketentuan Umum</h2>
+                        <p data-i18n="terms_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Mohon baca dan pahami ketentuan transaksi serta garansi sebelum melakukan pembelian</p>
+                    </div>
+                    <button type="button" id="btnEditTermsAdmin" onclick="openTermsEditorModal()"
+                        class="hidden shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition active:scale-95 shadow-sm cursor-pointer">
+                        <span data-i18n="terms_edit_btn">Edit Ketentuan</span>
                     </button>
                 </div>
+            </div>
+
+            <div class="card-dark rounded-[22px] p-4 sm:p-6">
+                <ol id="generalTermsList" class="space-y-3"></ol>
+            </div>
+        </section>
+
+        <!-- VIEW 3: REFUND DANA -->
+        <section id="viewRefund" class="hidden space-y-5">
+            <div>
+                <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
+                </button>
+                <h2 data-i18n="nav_refund" class="text-xl sm:text-2xl font-bold text-white">Refund Dana</h2>
+                <p data-i18n="refund_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Hitung estimasi nominal refund berdasarkan produk, durasi garansi, dan riwayat klaim</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+                <!-- Form Kalkulator Refund Dana -->
+                <div class="lg:col-span-7 card-dark rounded-[22px] p-4 sm:p-6 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Custom Dropdown Produk -->
+                        <div>
+                            <label data-i18n="refund_product_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Produk</label>
+                            <div id="refundProductDropdownWrap" class="relative">
+                                <button type="button" id="refundProductTrigger" onclick="toggleRefundDropdown('product', event)" aria-haspopup="listbox" aria-expanded="false"
+                                    class="w-full flex items-center justify-between gap-2 bg-[#141414] border border-neutral-700 hover:border-neutral-500 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#E50914] cursor-pointer transition text-left">
+                                    <span id="refundProductTriggerLabel" class="truncate text-neutral-400">Pilih Produk</span>
+                                    <svg class="dd-chevron h-4 w-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div id="refundProductMenu" role="listbox"
+                                    class="custom-dd-menu dd-down hidden absolute left-0 right-0 top-full mt-1.5 z-30 max-h-60 overflow-y-auto overscroll-contain rounded-xl p-1.5 space-y-0.5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Dropdown Subproduk -->
+                        <div>
+                            <label data-i18n="refund_subproduct_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Subproduk</label>
+                            <div id="refundVariantDropdownWrap" class="relative">
+                                <button type="button" id="refundVariantTrigger" onclick="toggleRefundDropdown('variant', event)" aria-haspopup="listbox" aria-expanded="false" disabled
+                                    class="w-full flex items-center justify-between gap-2 bg-[#141414] border border-neutral-700 hover:border-neutral-500 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#E50914] cursor-pointer transition text-left disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <span id="refundVariantTriggerLabel" class="truncate text-neutral-400">Pilih Subproduk</span>
+                                    <svg class="dd-chevron h-4 w-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div id="refundVariantMenu" role="listbox"
+                                    class="custom-dd-menu dd-down hidden absolute left-0 right-0 top-full mt-1.5 z-30 max-h-60 overflow-y-auto overscroll-contain rounded-xl p-1.5 space-y-0.5">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label data-i18n="refund_buy_date" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Tanggal Beli</label>
+                            <input type="date" id="refundBuyDate" onchange="calculateRefundResult()"
+                                class="w-full bg-[#141414] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
+                        </div>
+                        <div>
+                            <label data-i18n="refund_issue_date" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Tanggal Bermasalah</label>
+                            <input type="date" id="refundIssueDate" onchange="calculateRefundResult()"
+                                class="w-full bg-[#141414] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="bg-[#141414] border border-neutral-800 rounded-xl px-3.5 py-2.5">
+                            <p data-i18n="refund_warranty_label" class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Durasi Garansi</p>
+                            <p id="refundWarrantyDisplay" class="text-sm sm:text-base font-bold text-white mt-0.5">-</p>
+                        </div>
+                        <div class="bg-[#141414] border border-neutral-800 rounded-xl px-3.5 py-2.5">
+                            <p data-i18n="refund_price_label" class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Harga Beli</p>
+                            <p id="refundPriceDisplay" class="text-sm sm:text-base font-bold text-white mt-0.5">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Custom Dropdown Keterangan -->
+                    <div>
+                        <label data-i18n="refund_claim_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Keterangan</label>
+                        <div id="refundClaimDropdownWrap" class="relative">
+                            <button type="button" id="refundClaimTrigger" onclick="toggleRefundDropdown('claim', event)" aria-haspopup="listbox" aria-expanded="false"
+                                class="w-full flex items-center justify-between gap-2 bg-[#141414] border border-neutral-700 hover:border-neutral-500 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#E50914] cursor-pointer transition text-left">
+                                <span id="refundClaimTriggerLabel" class="truncate">Belum Pernah Klaim Garansi</span>
+                                <svg class="dd-chevron h-4 w-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div id="refundClaimMenu" role="listbox"
+                                class="custom-dd-menu dd-down hidden absolute left-0 right-0 top-full mt-1.5 z-30 overflow-hidden rounded-xl p-1.5 space-y-0.5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hasil Refund -->
+                    <div class="bg-[#141414] border border-neutral-800 rounded-2xl p-4 space-y-2">
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <span data-i18n="refund_rate_label" class="text-neutral-400 font-medium">Rate Refund</span>
+                            <span id="refundRateDisplay" class="font-bold text-amber-400">-</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-neutral-800">
+                            <span data-i18n="refund_result_label" class="text-xs sm:text-sm font-semibold text-neutral-200">Hasil Refund</span>
+                            <span id="refundResultDisplay" class="text-xl sm:text-2xl font-bold text-brand-red">-</span>
+                        </div>
+                        <p id="refundBreakdownNote" class="text-[11px] text-neutral-400 leading-relaxed pt-1"></p>
+                    </div>
+
+                    <button type="button" id="btnSendRefundWa" onclick="sendRefundToWhatsApp()"
+                        class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold py-3 px-4 rounded-xl transition active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.125-4.484-5.281-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.25.219-.313.422-.266.719-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+                        </svg>
+                        <span data-i18n="refund_send_wa_btn">Kirim Pengajuan Refund ke WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Keterangan Rate Refund -->
+                <div class="lg:col-span-5 card-dark rounded-[22px] p-4 sm:p-6 space-y-3.5">
+                    <h3 data-i18n="refund_info_title" class="text-sm sm:text-base font-bold text-white">Keterangan Rate Refund</h3>
+                    <div class="space-y-2.5 text-xs sm:text-sm">
+                        <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-emerald-400">Rate &times; 0.8 (80%)</span>
+                            </div>
+                            <p data-i18n="refund_rule_08" class="text-xs text-neutral-400 leading-relaxed">Pemakaian kurang dari 7 hari dan belum pernah melakukan klaim garansi.</p>
+                        </div>
+                        <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-amber-400">Rate &times; 0.7 (70%)</span>
+                            </div>
+                            <p data-i18n="refund_rule_07" class="text-xs text-neutral-400 leading-relaxed">Belum pernah klaim garansi dan pemakaian sudah 7 hari atau lebih.</p>
+                        </div>
+                        <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-red-400">Rate &times; 0.6 (60%)</span>
+                            </div>
+                            <p data-i18n="refund_rule_06" class="text-xs text-neutral-400 leading-relaxed">Sudah pernah klaim garansi sebelumnya (berlaku walaupun pemakaian belum 7 hari).</p>
+                        </div>
+                    </div>
+                    <p data-i18n="refund_formula_note" class="text-[11px] text-neutral-500 leading-relaxed pt-1 border-t border-neutral-800">
+                        Rumus: (Sisa Hari Garansi &divide; Durasi Garansi) &times; Harga Beli &times; Rate Refund.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: KONTAK ADMIN -->
+        <section id="viewContact" class="hidden space-y-5">
+            <div>
+                <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
+                </button>
+                <h2 data-i18n="nav_contact" class="text-xl sm:text-2xl font-bold text-white">Kontak Admin</h2>
+                <p data-i18n="contact_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Pilih kontak admin, grup resmi, atau media sosial kami di bawah ini</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <a href="https://wa.me/6288287606169" target="_blank" rel="noopener noreferrer"
+                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <p data-i18n="wa_opt_main" class="text-sm sm:text-base font-bold text-white truncate">WhatsApp Utama</p>
+                            <p data-i18n="contact_wa_main_desc" class="text-xs text-neutral-400 truncate mt-0.5">Chat langsung dengan admin utama</p>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
+
+                <a href="https://wa.me/6287882523536" target="_blank" rel="noopener noreferrer"
+                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <p data-i18n="wa_opt_backup" class="text-sm sm:text-base font-bold text-white truncate">WhatsApp Cadangan</p>
+                            <p data-i18n="contact_wa_backup_desc" class="text-xs text-neutral-400 truncate mt-0.5">Alternatif jika WhatsApp utama sibuk</p>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
+
+                <a href="https://chat.whatsapp.com/J5eVKrL5oR9I3UwfaRbNhh" target="_blank" rel="noopener noreferrer"
+                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <p data-i18n="wa_opt_group_main" class="text-sm sm:text-base font-bold text-white truncate">Grup Utama</p>
+                            <p data-i18n="contact_group_main_desc" class="text-xs text-neutral-400 truncate mt-0.5">Bergabung ke grup resmi utama</p>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
+
+                <a href="https://chat.whatsapp.com/CaqCgkp8JpZFdkXiveXKgF?s=cl&p=a&mlu=4" target="_blank" rel="noopener noreferrer"
+                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <p data-i18n="wa_opt_group_backup" class="text-sm sm:text-base font-bold text-white truncate">Grup Cadangan</p>
+                            <p data-i18n="contact_group_backup_desc" class="text-xs text-neutral-400 truncate mt-0.5">Bergabung ke grup resmi cadangan</p>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
+
+                <a href="https://www.instagram.com/apkprem_netplikun" target="_blank" rel="noopener noreferrer"
+                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group sm:col-span-2">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <span class="w-11 h-11 rounded-2xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324Zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-sm sm:text-base font-bold text-white truncate"><span data-i18n="contact_ig_label">Instagram</span> <span class="text-xs font-medium text-neutral-400">@apkprem_netplikun</span></p>
+                            <p data-i18n="contact_ig_desc" class="text-xs text-neutral-400 truncate mt-0.5">Ikuti info &amp; promo terbaru</p>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
             </div>
         </section>
     </main>
@@ -942,7 +1336,7 @@
             </a>
         </div>
         <div>&copy; 2026 <span id="footerBrandName">Netplikun Premium</span></div>
-        <div class="text-[11px] text-neutral-500/80">v1.1.3</div>
+        <div class="text-[11px] text-neutral-500/80">v2.0.0</div>
     </footer>
 
     <!-- Modal Pop-Up Besar: Tutorial Menambahkan Aplikasi Netplikun (Android & iPhone) -->
@@ -1598,6 +1992,76 @@
         </div>
     </div>
 
+    <!-- Drawer Menu Navigasi Kiri (Dashboard, Ketentuan Umum, Rumus Refund) -->
+    <div id="sideNavOverlay" onclick="if(event.target === this) closeSideNav()" class="fixed inset-0 z-[65] hidden flex">
+        <aside id="sideNavPanel" class="w-72 max-w-[82vw] h-full bg-[#161616] border-r border-neutral-800 p-4 sm:p-5 flex flex-col justify-between shadow-2xl">
+            <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-neutral-800">
+                    <span data-i18n="nav_menu_title" class="text-sm font-bold uppercase tracking-wider text-neutral-300">Menu Utama</span>
+                    <button type="button" onclick="closeSideNav()" aria-label="Tutup Menu" class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-lg leading-none transition active:scale-90 cursor-pointer">&times;</button>
+                </div>
+
+                <nav class="space-y-1.5">
+                    <button type="button" id="navItemDashboard" onclick="switchAppView('dashboard')"
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-left">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        <span data-i18n="nav_dashboard">Dashboard</span>
+                    </button>
+
+                    <button type="button" id="navItemCatalog" onclick="switchAppView('catalog')"
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-left">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                        <span data-i18n="nav_catalog">Katalog Layanan Digital</span>
+                    </button>
+
+                    <button type="button" id="navItemTerms" onclick="switchAppView('terms')"
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-left">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span data-i18n="nav_terms">Ketentuan Umum</span>
+                    </button>
+
+                    <button type="button" id="navItemRefund" onclick="switchAppView('refund')"
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.98] cursor-pointer text-left">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        <span data-i18n="nav_refund">Refund Dana</span>
+                    </button>
+
+                    <button type="button" id="navItemContact" onclick="switchAppView('contact')"
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.98] cursor-pointer text-left">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        <span data-i18n="nav_contact">Kontak Admin</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="pt-3 border-t border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
+                <span>Netplikun Premium</span>
+                <span>v2.0.0</span>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal Edit Ketentuan Umum (Admin) -->
+    <div id="termsEditorModal" onclick="if(event.target === this) closeTermsEditorModal()" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="ios-modal-card card-dark modal-box w-full max-w-lg rounded-2xl p-4 sm:p-6 flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center border-b border-neutral-800 pb-3.5 mb-4 shrink-0">
+                <h3 data-i18n="terms_edit_title" class="text-base sm:text-lg font-bold text-white">Edit Ketentuan Umum</h3>
+                <button type="button" onclick="closeTermsEditorModal()" class="w-8 h-8 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xl leading-none transition active:scale-90 cursor-pointer">&times;</button>
+            </div>
+            <form onsubmit="saveGeneralTerms(event)" class="flex flex-col flex-1 min-h-0 space-y-3">
+                <div class="overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-2">
+                    <label data-i18n="terms_edit_hint" class="block text-xs text-neutral-400">Tulis 1 poin per baris (nomor urut dibuat otomatis):</label>
+                    <textarea id="termsEditorTextarea" rows="12" required
+                        class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white leading-relaxed focus:outline-none focus:border-[#E50914]"></textarea>
+                </div>
+                <div class="flex justify-end gap-2.5 pt-3 border-t border-neutral-800 shrink-0">
+                    <button type="button" onclick="closeTermsEditorModal()" data-i18n="btn_cancel" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-medium transition active:scale-95 cursor-pointer">Batal</button>
+                    <button type="submit" id="btnSaveTerms" data-i18n="terms_save_btn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">Simpan Ketentuan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Modal Pilihan Kontak & Grup WhatsApp (Nomor & Link Disembunyikan) -->
     <div id="waContactModal" onclick="if(event.target === this) closeWaContactModal()" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden space-y-4">
@@ -1820,6 +2284,17 @@
         const REALTIME_RATE_CACHE_KEY = 'netplikun_realtime_usd_rate_v1';
         const REALTIME_RATE_TTL_MS = 60 * 1000; // 1 menit
 
+        const DEFAULT_GENERAL_TERMS = [
+            "Transaksi hanya dilakukan di website https://netplikunpremium.github.io/ atau melalui Admin Netplikun. Hati-hati penipuan mengatasnamakan Netplikun.",
+            "Mohon selalu membaca keterangan, petunjuk, serta S&K sebelum dan setelah membeli akun.",
+            "Akun yang sudah didrop tidak bisa refund dengan alasan apapun.",
+            "Komplain hanya boleh jika masih masuk waktu garansi dan sesuai S&K. Produk NOGAR mohon tidak komplain dengan alasan apapun.",
+            "Klaim garansi wajib melampirkan / tag akun yang bermasalah.",
+            "Jika admin tidak bisa memberikan garansi, maka pembeli akan mendapatkan refund dana sesuai dengan ketentuan yang berlaku.",
+            "Akun hilang karena kesalahan pembeli (chat kehapus, kereset dll) bukan tanggung jawab admin.",
+            "Mohon tidak spam atau call, pasti dibalas satu persatu."
+        ];
+
         const DEFAULT_SETTINGS = {
             storeLogo: "",
             logoPosition: "left",
@@ -1835,6 +2310,7 @@
             warningText: "",
             statusEnabled: false,
             storeStatus: "online",
+            generalTerms: DEFAULT_GENERAL_TERMS,
             menuCategories: DEFAULT_MENU_CATEGORIES
         };
 
@@ -2072,6 +2548,54 @@
                 wa_opt_backup: 'WhatsApp Cadangan',
                 wa_opt_group_main: 'Grup Utama',
                 wa_opt_group_backup: 'Grup Cadangan',
+                nav_menu_title: 'Menu Utama',
+                nav_dashboard: 'Dashboard',
+                nav_catalog: 'Katalog Layanan Digital',
+                nav_terms: 'Ketentuan Umum',
+                nav_refund: 'Refund Dana',
+                nav_contact: 'Kontak Admin',
+                dash_subtitle: 'Pilih layanan yang ingin Anda akses di bawah ini',
+                dash_card_catalog_desc: 'Lihat daftar produk, harga, stok, dan lakukan pemesanan instan.',
+                dash_card_terms_desc: 'Baca aturan transaksi, klaim garansi, dan S&K layanan resmi.',
+                dash_card_refund_desc: 'Hitung estimasi pengembalian dana sesuai sisa garansi & kirim ke admin.',
+                dash_card_contact_desc: 'Hubungi admin via WhatsApp, bergabung ke grup resmi, atau ikuti Instagram kami.',
+                contact_subtitle: 'Pilih kontak admin, grup resmi, atau media sosial kami di bawah ini',
+                contact_wa_main_desc: 'Chat langsung dengan admin utama',
+                contact_wa_backup_desc: 'Alternatif jika WhatsApp utama sibuk',
+                contact_group_main_desc: 'Bergabung ke grup resmi utama',
+                contact_group_backup_desc: 'Bergabung ke grup resmi cadangan',
+                contact_ig_label: 'Instagram',
+                contact_ig_desc: 'Ikuti info & promo terbaru',
+                dash_open_btn: 'Buka Menu',
+                back_to_dashboard: 'Kembali ke Dashboard',
+                refund_select_product: 'Pilih Produk',
+                refund_select_subproduct: 'Pilih Subproduk',
+                terms_subtitle: 'Mohon baca dan pahami ketentuan transaksi serta garansi sebelum melakukan pembelian',
+                terms_edit_btn: 'Edit Ketentuan',
+                terms_edit_title: 'Edit Ketentuan Umum',
+                terms_edit_hint: 'Tulis 1 poin per baris (nomor urut dibuat otomatis):',
+                terms_save_btn: 'Simpan Ketentuan',
+                terms_save_success: 'Ketentuan Umum berhasil diperbarui!',
+                terms_save_fail: 'Gagal menyimpan ketentuan: ',
+                refund_subtitle: 'Hitung estimasi nominal refund berdasarkan produk, durasi garansi, dan riwayat klaim',
+                refund_product_label: 'Produk',
+                refund_subproduct_label: 'Subproduk',
+                refund_buy_date: 'Tanggal Beli',
+                refund_issue_date: 'Tanggal Bermasalah',
+                refund_warranty_label: 'Durasi Garansi',
+                refund_price_label: 'Harga Beli',
+                refund_claim_label: 'Keterangan',
+                refund_claim_never: 'Belum Pernah Klaim Garansi',
+                refund_claim_done: 'Sudah Pernah Klaim Garansi',
+                refund_rate_label: 'Rate Refund',
+                refund_result_label: 'Hasil Refund',
+                refund_send_wa_btn: 'Kirim Pengajuan Refund ke WhatsApp',
+                refund_info_title: 'Keterangan Rate Refund',
+                refund_rule_08: 'Pemakaian kurang dari 7 hari dan belum pernah melakukan klaim garansi.',
+                refund_rule_07: 'Belum pernah klaim garansi dan pemakaian sudah 7 hari atau lebih.',
+                refund_rule_06: 'Sudah pernah klaim garansi sebelumnya (berlaku walaupun pemakaian belum 7 hari).',
+                refund_formula_note: 'Rumus: (Sisa Hari Garansi ÷ Durasi Garansi) × Harga Beli × Rate Refund.',
+                var_warranty_placeholder: 'Garansi (Hari)',
                 order_usdt_instructions: [
                     'Lakukan transfer melalui Address USDT (BSC/BEP-20) dengan QR di atas, atau transfer USDT/USDC via UID Binance.',
                     'Jika memilih transfer melalui Address USDT pastikan jaringan yang dipilih adalah BSC (BEP-20), atau jika memilih transfer melalui UID Binance pastikan username yang tertera adalah "fatihulazrr".',
@@ -2300,6 +2824,54 @@
                 wa_opt_backup: 'Backup WhatsApp',
                 wa_opt_group_main: 'Main Group',
                 wa_opt_group_backup: 'Backup Group',
+                nav_menu_title: 'Main Menu',
+                nav_dashboard: 'Dashboard',
+                nav_catalog: 'Digital Services Catalog',
+                nav_terms: 'General Terms',
+                nav_refund: 'Refund',
+                nav_contact: 'Contact Admin',
+                dash_subtitle: 'Select the service you want to access below',
+                dash_card_catalog_desc: 'Browse products, prices, live stock, and place instant orders.',
+                dash_card_terms_desc: 'Read transaction rules, warranty claims, and official terms.',
+                dash_card_refund_desc: 'Calculate estimated refund based on remaining warranty & send to admin.',
+                dash_card_contact_desc: 'Reach admin via WhatsApp, join official groups, or follow our Instagram.',
+                contact_subtitle: 'Choose our admin contact, official group, or social media below',
+                contact_wa_main_desc: 'Chat directly with our main admin',
+                contact_wa_backup_desc: 'Alternative if main WhatsApp is busy',
+                contact_group_main_desc: 'Join our main official group',
+                contact_group_backup_desc: 'Join our backup official group',
+                contact_ig_label: 'Instagram',
+                contact_ig_desc: 'Follow for latest updates & promos',
+                dash_open_btn: 'Open Menu',
+                back_to_dashboard: 'Back to Dashboard',
+                refund_select_product: 'Select Product',
+                refund_select_subproduct: 'Select Sub-product',
+                terms_subtitle: 'Please read and understand the transaction and warranty terms before purchasing',
+                terms_edit_btn: 'Edit Terms',
+                terms_edit_title: 'Edit General Terms',
+                terms_edit_hint: 'Write 1 point per line (numbering is automatic):',
+                terms_save_btn: 'Save Terms',
+                terms_save_success: 'General Terms updated successfully!',
+                terms_save_fail: 'Failed to save terms: ',
+                refund_subtitle: 'Calculate estimated refund based on product, warranty duration, and claim history',
+                refund_product_label: 'Product',
+                refund_subproduct_label: 'Sub-product',
+                refund_buy_date: 'Purchase Date',
+                refund_issue_date: 'Issue Date',
+                refund_warranty_label: 'Warranty Duration',
+                refund_price_label: 'Purchase Price',
+                refund_claim_label: 'Status',
+                refund_claim_never: 'Never Claimed Warranty',
+                refund_claim_done: 'Already Claimed Warranty',
+                refund_rate_label: 'Refund Rate',
+                refund_result_label: 'Refund Result',
+                refund_send_wa_btn: 'Send Refund Request to WhatsApp',
+                refund_info_title: 'Refund Rate Details',
+                refund_rule_08: 'Used for less than 7 days and never claimed warranty.',
+                refund_rule_07: 'Never claimed warranty and used for 7 days or more.',
+                refund_rule_06: 'Already claimed warranty previously (even if used under 7 days).',
+                refund_formula_note: 'Formula: (Remaining Warranty Days ÷ Warranty Duration) × Purchase Price × Refund Rate.',
+                var_warranty_placeholder: 'Warranty (Days)',
                 order_usdt_instructions: [
                     'Transfer via the USDT (BSC/BEP-20) Address using the QR above, or transfer USDT/USDC via Binance UID.',
                     'If transferring via USDT Address, make sure the selected network is BSC (BEP-20); if transferring via Binance UID, make sure the displayed username is "fatihulazrr".',
@@ -2490,9 +3062,11 @@
         function syncAdminEditLockUI() {
             const editGroup = document.getElementById('adminEditButtonsGroup');
             const switchBtn = document.getElementById('btnSwitchIdForAdmin');
+            const editTermsBtn = document.getElementById('btnEditTermsAdmin');
             const locked = isAdmin && currentLang === 'en';
             if (editGroup) editGroup.classList.toggle('hidden', locked);
             if (switchBtn) switchBtn.classList.toggle('hidden', !locked);
+            if (editTermsBtn) editTermsBtn.classList.toggle('hidden', !(isAdmin && !locked));
 
             if (locked) {
                 if (typeof window.closeProductModal === 'function') window.closeProductModal();
@@ -2533,6 +3107,7 @@
                     warningText: String(settingsObj.warningText || ''),
                     statusEnabled: Boolean(settingsObj.statusEnabled),
                     storeStatus: ['online', 'busy', 'offline'].includes(settingsObj.storeStatus) ? settingsObj.storeStatus : 'online',
+                    generalTerms: Array.isArray(settingsObj.generalTerms) && settingsObj.generalTerms.length > 0 ? settingsObj.generalTerms : DEFAULT_GENERAL_TERMS,
                     menuCategories: settingsObj.menuCategories
                 };
                 localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify(lightweight));
@@ -2831,6 +3406,9 @@
                 updateRealtimeRateUI();
                 if (typeof window.renderProducts === 'function') {
                     window.renderProducts(true);
+                }
+                if (typeof window.calculateRefundResult === 'function') {
+                    window.calculateRefundResult();
                 }
                 if (activeDetailProductId && typeof renderProductDetailContent === 'function') {
                     renderProductDetailContent(activeDetailProductId, false);
@@ -3876,40 +4454,42 @@
         }
 
         function renderStoreStatusBadge() {
-            const badge = document.getElementById('storeStatusBadge');
-            const dot = document.getElementById('storeStatusDot');
-            const label = document.getElementById('storeStatusLabel');
-            if (!badge || !dot || !label) return;
-
+            const targets = [
+                { badge: document.getElementById('storeStatusBadge'), dot: document.getElementById('storeStatusDot'), label: document.getElementById('storeStatusLabel') },
+                { badge: document.getElementById('dashStatusBadge'), dot: document.getElementById('dashStatusDot'), label: document.getElementById('dashStatusLabel') }
+            ];
             const enabled = Boolean(storeSettings && storeSettings.statusEnabled);
-            if (!enabled) {
-                badge.classList.add('hidden');
-                return;
-            }
-
-            const status = ['online', 'busy', 'offline'].includes(storeSettings.storeStatus)
+            const status = ['online', 'busy', 'offline'].includes(storeSettings && storeSettings.storeStatus)
                 ? storeSettings.storeStatus
                 : 'online';
 
-            if (status === 'online') {
-                badge.className = 'status-pill-online inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border bg-emerald-500/15 border-emerald-500/35 text-emerald-400 text-[11px] sm:text-xs font-semibold tracking-tight shrink-0';
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
-                label.textContent = t('status_badge_online');
-            } else if (status === 'busy') {
-                badge.className = 'status-pill-busy inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border bg-amber-500/15 border-amber-500/35 text-amber-400 text-[11px] sm:text-xs font-semibold tracking-tight shrink-0';
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-                label.textContent = t('status_badge_busy');
-            } else {
-                badge.className = 'status-pill-offline inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border bg-red-500/15 border-red-500/35 text-red-400 text-[11px] sm:text-xs font-semibold tracking-tight shrink-0';
-                dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
-                label.textContent = t('status_badge_offline');
-            }
+            targets.forEach(({ badge, dot, label }) => {
+                if (!badge || !dot || !label) return;
+                if (!enabled) {
+                    badge.classList.add('hidden');
+                    return;
+                }
+                if (status === 'online') {
+                    badge.className = 'status-pill-online inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border bg-emerald-500/15 border-emerald-500/35 text-emerald-400 text-[11px] sm:text-xs font-semibold tracking-tight shrink-0';
+                    dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
+                    label.textContent = t('status_badge_online');
+                } else if (status === 'busy') {
+                    badge.className = 'status-pill-busy inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border bg-amber-500/15 border-amber-500/35 text-amber-400 text-[11px] sm:text-xs font-semibold tracking-tight shrink-0';
+                    dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                    label.textContent = t('status_badge_busy');
+                } else {
+                    badge.className = 'status-pill-offline inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border bg-red-500/15 border-red-500/35 text-red-400 text-[11px] sm:text-xs font-semibold tracking-tight shrink-0';
+                    dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
+                    label.textContent = t('status_badge_offline');
+                }
+            });
         }
 
         function applyStoreSettings() {
             syncRealtimeRateSchedule();
             renderStoreWarningBanner();
             renderStoreStatusBadge();
+            if (typeof renderGeneralTermsList === 'function') renderGeneralTermsList();
             const titleMain = (storeSettings.titleMain && storeSettings.titleMain.trim() !== '') ? storeSettings.titleMain : DEFAULT_SETTINGS.titleMain;
             const titleAccent = storeSettings.titleAccent !== undefined ? storeSettings.titleAccent : DEFAULT_SETTINGS.titleAccent;
             let navbarSubtitle = resolveNavbarSubtitle(storeSettings.navbarSubtitle);
@@ -4019,6 +4599,9 @@
             window.renderProducts(!hasRenderedOnce);
             hasRenderedOnce = true;
             syncOpenModalsWithLatestProducts();
+            if (typeof window.populateRefundProducts === 'function') {
+                window.populateRefundProducts();
+            }
         }, () => {
             document.getElementById('loadingState').innerHTML = `<p class="text-red-400 text-sm">Gagal terhubung ke database. Pastikan aturan baca (allow read: if true) pada Firestore Rules sudah aktif.</p>`;
         });
@@ -5434,7 +6017,7 @@
             refreshVariantNumbers();
         };
 
-        window.addVariantRow = function(category = '', price = '', stock = '', description = '', code = '') {
+        window.addVariantRow = function(category = '', price = '', stock = '', description = '', code = '', warrantyDays = '') {
             const container = document.getElementById('variantsContainer');
             const row = document.createElement('div');
             row.className = "bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-2.5 variant-row";
@@ -5452,13 +6035,17 @@
                     <input type="number" placeholder="${t('var_price_placeholder')}" required class="col-span-4 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-price">
                     <input type="number" placeholder="${t('var_stock_placeholder')}" required class="col-span-3 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-stock">
                 </div>
-                <input type="text" placeholder="${t('var_code_placeholder')}" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#E50914] var-code">
+                <div class="grid grid-cols-12 gap-2 items-center">
+                    <input type="text" placeholder="${t('var_code_placeholder')}" class="col-span-7 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#E50914] var-code">
+                    <input type="number" min="0" step="1" placeholder="${t('var_warranty_placeholder')}" class="col-span-5 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-warranty">
+                </div>
                 <textarea rows="3" placeholder="${t('var_desc_placeholder')}" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc"></textarea>
             `;
             row.querySelector('.var-cat').value = category;
             row.querySelector('.var-price').value = price;
             row.querySelector('.var-stock').value = stock;
             row.querySelector('.var-code').value = code;
+            row.querySelector('.var-warranty').value = (warrantyDays !== '' && warrantyDays !== undefined && warrantyDays !== null) ? warrantyDays : '';
             row.querySelector('.var-desc').value = description;
             container.appendChild(row);
             refreshVariantNumbers();
@@ -5496,7 +6083,7 @@
                         const desc = v.description !== undefined ? v.description : (product.description || '');
                         const code = getVariantCode(product, v);
                         const trueStock = v._serverStock !== undefined ? v._serverStock : v.stock;
-                        window.addVariantRow(v.category, v.price, trueStock, desc, code);
+                        window.addVariantRow(v.category, v.price, trueStock, desc, code, v.warrantyDays !== undefined ? v.warrantyDays : '');
                     });
                 }
             } else {
@@ -5536,12 +6123,18 @@
             rows.forEach(row => {
                 const category = row.querySelector('.var-cat').value.trim();
                 const code = row.querySelector('.var-code').value.trim();
-                variants.push({
+                const rawWarranty = row.querySelector('.var-warranty') ? row.querySelector('.var-warranty').value.trim() : '';
+                const parsedWarranty = rawWarranty === '' ? null : Math.max(0, parseInt(rawWarranty, 10) || 0);
+                const variantObj = {
                     category,
                     price: parseInt(row.querySelector('.var-price').value) || 0,
                     stock: parseInt(row.querySelector('.var-stock').value) || 0,
                     description: row.querySelector('.var-desc').value.trim()
-                });
+                };
+                if (parsedWarranty !== null) {
+                    variantObj.warrantyDays = parsedWarranty;
+                }
+                variants.push(variantObj);
                 if (code) {
                     variantCodes.push({ category, code });
                 }
@@ -5577,6 +6170,571 @@
                 alert(t('prod_delete_fail') + formatFirestoreError(error));
             }
         };
+
+        // ========================
+        // NAVIGASI DRAWER (DASHBOARD / KATALOG / KETENTUAN UMUM / REFUND DANA)
+        // ========================
+        let activeAppView = 'dashboard';
+        let lastRefundCalc = null;
+        let selectedRefundProductId = '';
+        let selectedRefundVariantIdx = null;
+        let selectedRefundClaimStatus = 'never';
+
+        function updateNavActiveStyles() {
+            const items = [
+                { id: 'navItemDashboard', key: 'dashboard' },
+                { id: 'navItemCatalog', key: 'catalog' },
+                { id: 'navItemTerms', key: 'terms' },
+                { id: 'navItemRefund', key: 'refund' },
+                { id: 'navItemContact', key: 'contact' }
+            ];
+            items.forEach(({ id, key }) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                if (activeAppView === key) {
+                    btn.className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.98] cursor-pointer text-left brand-red text-white shadow-sm';
+                } else {
+                    btn.className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.98] cursor-pointer text-left text-neutral-300 hover:bg-neutral-800/80 hover:text-white';
+                }
+            });
+        }
+
+        window.openSideNav = function() {
+            const overlay = document.getElementById('sideNavOverlay');
+            if (!overlay) return;
+            updateNavActiveStyles();
+            overlay.classList.remove('hidden');
+            void overlay.offsetWidth;
+            overlay.classList.add('is-open');
+        };
+
+        window.closeSideNav = function() {
+            const overlay = document.getElementById('sideNavOverlay');
+            if (!overlay) return;
+            overlay.classList.remove('is-open');
+            setTimeout(() => {
+                if (!overlay.classList.contains('is-open')) {
+                    overlay.classList.add('hidden');
+                }
+            }, 260);
+        };
+
+        window.switchAppView = function(viewKey) {
+            const allowed = ['dashboard', 'catalog', 'terms', 'refund', 'contact'];
+            activeAppView = allowed.includes(viewKey) ? viewKey : 'dashboard';
+
+            const viewMap = {
+                dashboard: document.getElementById('viewDashboard'),
+                catalog: document.getElementById('viewCatalog'),
+                terms: document.getElementById('viewTerms'),
+                refund: document.getElementById('viewRefund'),
+                contact: document.getElementById('viewContact')
+            };
+
+            Object.entries(viewMap).forEach(([key, el]) => {
+                if (!el) return;
+                if (key === activeAppView) {
+                    el.classList.remove('hidden', 'ios-view-enter');
+                    void el.offsetWidth;
+                    el.classList.add('ios-view-enter');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('ios-view-enter');
+                }
+            });
+
+            updateNavActiveStyles();
+            window.closeSideNav();
+
+            if (activeAppView === 'terms') {
+                renderGeneralTermsList();
+                syncAdminEditLockUI();
+            } else if (activeAppView === 'refund') {
+                window.populateRefundProducts();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ========================
+        // KETENTUAN UMUM (EDITABLE OLEH ADMIN)
+        // ========================
+        function getActiveGeneralTerms() {
+            if (storeSettings && Array.isArray(storeSettings.generalTerms) && storeSettings.generalTerms.length > 0) {
+                return storeSettings.generalTerms;
+            }
+            return DEFAULT_GENERAL_TERMS;
+        }
+
+        function formatTermLineHtml(text) {
+            const safe = escapeHtml(text);
+            return safe.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-brand-red underline hover:opacity-80 break-all">$1</a>');
+        }
+
+        function renderGeneralTermsList() {
+            const listEl = document.getElementById('generalTermsList');
+            if (!listEl) return;
+            const terms = getActiveGeneralTerms();
+            listEl.innerHTML = terms.map((line, idx) => {
+                const display = currentLang === 'en' ? translateDynamicTextSync(line) : line;
+                return `
+                    <li class="flex items-start gap-3 bg-[#141414] border border-neutral-800/90 rounded-2xl p-3.5 sm:p-4">
+                        <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full brand-red text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                        <span class="text-xs sm:text-sm text-neutral-200 leading-relaxed flex-1 min-w-0 break-words">${formatTermLineHtml(display)}</span>
+                    </li>
+                `;
+            }).join('');
+
+            if (currentLang === 'en') {
+                requestLiveEnTranslations(terms, () => {
+                    if (currentLang === 'en' && activeAppView === 'terms') {
+                        renderGeneralTermsList();
+                    }
+                });
+            }
+        }
+
+        window.openTermsEditorModal = function() {
+            if (!isAdminEditAllowed()) return;
+            const ta = document.getElementById('termsEditorTextarea');
+            if (ta) {
+                ta.value = getActiveGeneralTerms().join('\n');
+            }
+            showModal('termsEditorModal');
+        };
+
+        window.closeTermsEditorModal = function() {
+            hideModal('termsEditorModal');
+        };
+
+        window.saveGeneralTerms = async function(event) {
+            event.preventDefault();
+            if (!isAdminEditAllowed()) return;
+            const ta = document.getElementById('termsEditorTextarea');
+            const btn = document.getElementById('btnSaveTerms');
+            if (!ta) return;
+
+            const lines = ta.value
+                .split('\n')
+                .map(s => s.trim().replace(/^\d+\.\s*/, ''))
+                .filter(Boolean);
+
+            if (lines.length === 0) return;
+
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = t('settings_saving_btn');
+            }
+            try {
+                await setDoc(settingsDocRef, { generalTerms: lines }, { merge: true });
+                window.closeTermsEditorModal();
+                alert(t('terms_save_success'));
+            } catch (error) {
+                alert(t('terms_save_fail') + formatFirestoreError(error));
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = t('terms_save_btn');
+                }
+            }
+        };
+
+        // ========================
+        // REFUND DANA (CUSTOM DROPDOWN + DEFAULT GARANSI 0 + WHATSAPP)
+        // ========================
+        function inferVariantWarrantyDays(variant) {
+            if (!variant) return 0;
+            if (variant.warrantyDays !== undefined && variant.warrantyDays !== null && variant.warrantyDays !== '') {
+                const n = parseInt(variant.warrantyDays, 10);
+                if (Number.isFinite(n) && n >= 0) return n;
+            }
+            return 0;
+        }
+
+        function getTodayIsoDate() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function formatIndoDate(isoStr) {
+            if (!isoStr) return '-';
+            const parts = isoStr.split('-');
+            if (parts.length !== 3) return isoStr;
+            const months = currentLang === 'en'
+                ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                : ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+            return `${parseInt(parts[2], 10)} ${months[mIdx]} ${parts[0]}`;
+        }
+
+        function closeAllRefundDropdowns(exceptKey = '') {
+            const map = {
+                product: { menu: 'refundProductMenu', trigger: 'refundProductTrigger' },
+                variant: { menu: 'refundVariantMenu', trigger: 'refundVariantTrigger' },
+                claim: { menu: 'refundClaimMenu', trigger: 'refundClaimTrigger' }
+            };
+            Object.entries(map).forEach(([k, ids]) => {
+                if (k === exceptKey) return;
+                const menu = document.getElementById(ids.menu);
+                const trigger = document.getElementById(ids.trigger);
+                if (menu) menu.classList.add('hidden');
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        window.toggleRefundDropdown = function(key, event) {
+            if (event) event.stopPropagation();
+            const map = {
+                product: { menu: 'refundProductMenu', trigger: 'refundProductTrigger' },
+                variant: { menu: 'refundVariantMenu', trigger: 'refundVariantTrigger' },
+                claim: { menu: 'refundClaimMenu', trigger: 'refundClaimTrigger' }
+            };
+            const ids = map[key];
+            if (!ids) return;
+            const menu = document.getElementById(ids.menu);
+            const trigger = document.getElementById(ids.trigger);
+            if (!menu || !trigger || trigger.disabled) return;
+            const isOpen = !menu.classList.contains('hidden');
+            closeAllRefundDropdowns();
+            if (!isOpen) {
+                menu.classList.remove('hidden');
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+        };
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#refundProductDropdownWrap') &&
+                !e.target.closest('#refundVariantDropdownWrap') &&
+                !e.target.closest('#refundClaimDropdownWrap')) {
+                closeAllRefundDropdowns();
+            }
+        });
+
+        function renderRefundClaimDropdown() {
+            const labelEl = document.getElementById('refundClaimTriggerLabel');
+            const menuEl = document.getElementById('refundClaimMenu');
+            const opts = [
+                { value: 'never', label: t('refund_claim_never') },
+                { value: 'claimed', label: t('refund_claim_done') }
+            ];
+            const active = opts.find(o => o.value === selectedRefundClaimStatus) || opts[0];
+            if (labelEl) labelEl.textContent = active.label;
+            if (menuEl) {
+                menuEl.innerHTML = opts.map(o => {
+                    const isSelected = o.value === selectedRefundClaimStatus;
+                    return `
+                        <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="selectRefundClaimStatus('${o.value}')"
+                            class="custom-dd-item ${isSelected ? 'is-selected' : ''} w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm text-left cursor-pointer">
+                            <span class="truncate">${escapeHtml(o.label)}</span>
+                            ${isSelected ? `<svg class="w-4 h-4 shrink-0 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ''}
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        window.selectRefundClaimStatus = function(val) {
+            selectedRefundClaimStatus = val === 'claimed' ? 'claimed' : 'never';
+            closeAllRefundDropdowns();
+            renderRefundClaimDropdown();
+            window.calculateRefundResult();
+        };
+
+        window.selectRefundProduct = function(productId) {
+            selectedRefundProductId = productId || '';
+            selectedRefundVariantIdx = null;
+            closeAllRefundDropdowns();
+            window.populateRefundProducts();
+        };
+
+        window.selectRefundVariant = function(idx) {
+            selectedRefundVariantIdx = Number(idx);
+            closeAllRefundDropdowns();
+            renderRefundVariantDropdown();
+            window.calculateRefundResult();
+        };
+
+        function renderRefundVariantDropdown() {
+            const trigger = document.getElementById('refundVariantTrigger');
+            const labelEl = document.getElementById('refundVariantTriggerLabel');
+            const menuEl = document.getElementById('refundVariantMenu');
+            if (!trigger || !labelEl || !menuEl) return;
+
+            const product = products.find(p => p.id === selectedRefundProductId);
+            if (!product || !Array.isArray(product.variants) || product.variants.length === 0) {
+                trigger.disabled = true;
+                labelEl.textContent = t('refund_select_subproduct');
+                labelEl.className = 'truncate text-neutral-400';
+                menuEl.innerHTML = '';
+                selectedRefundVariantIdx = null;
+                return;
+            }
+
+            trigger.disabled = false;
+            const activeVar = (selectedRefundVariantIdx !== null && product.variants[selectedRefundVariantIdx])
+                ? product.variants[selectedRefundVariantIdx]
+                : null;
+
+            if (activeVar) {
+                labelEl.textContent = currentLang === 'en' ? translateDynamicTextSync(activeVar.category) : activeVar.category;
+                labelEl.className = 'truncate text-white';
+            } else {
+                labelEl.textContent = t('refund_select_subproduct');
+                labelEl.className = 'truncate text-neutral-400';
+            }
+
+            menuEl.innerHTML = product.variants.map((v, idx) => {
+                const isSelected = selectedRefundVariantIdx === idx;
+                const catText = currentLang === 'en' ? translateDynamicTextSync(v.category) : v.category;
+                return `
+                    <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="selectRefundVariant(${idx})"
+                        class="custom-dd-item ${isSelected ? 'is-selected' : ''} w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm text-left cursor-pointer">
+                        <span class="truncate">${escapeHtml(catText)}</span>
+                        ${isSelected ? `<svg class="w-4 h-4 shrink-0 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.populateRefundProducts = function() {
+            const labelEl = document.getElementById('refundProductTriggerLabel');
+            const menuEl = document.getElementById('refundProductMenu');
+            if (!labelEl || !menuEl) return;
+
+            const buyInput = document.getElementById('refundBuyDate');
+            const issueInput = document.getElementById('refundIssueDate');
+            const today = getTodayIsoDate();
+            if (issueInput && !issueInput.value) issueInput.value = today;
+            if (buyInput && !buyInput.value) buyInput.value = today;
+
+            if (selectedRefundProductId && !products.some(p => p.id === selectedRefundProductId)) {
+                selectedRefundProductId = '';
+                selectedRefundVariantIdx = null;
+            }
+
+            const selectedProd = products.find(p => p.id === selectedRefundProductId) || null;
+            if (selectedProd) {
+                labelEl.textContent = selectedProd.name;
+                labelEl.className = 'truncate text-white';
+            } else {
+                labelEl.textContent = t('refund_select_product');
+                labelEl.className = 'truncate text-neutral-400';
+            }
+
+            menuEl.innerHTML = (products || []).map(p => {
+                const isSelected = p.id === selectedRefundProductId;
+                return `
+                    <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="selectRefundProduct('${escapeHtml(p.id)}')"
+                        class="custom-dd-item ${isSelected ? 'is-selected' : ''} w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm text-left cursor-pointer">
+                        <span class="truncate">${escapeHtml(p.name)}</span>
+                        ${isSelected ? `<svg class="w-4 h-4 shrink-0 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            renderRefundVariantDropdown();
+            renderRefundClaimDropdown();
+            window.calculateRefundResult();
+        };
+
+        window.calculateRefundResult = function() {
+            const buyInput = document.getElementById('refundBuyDate');
+            const issueInput = document.getElementById('refundIssueDate');
+            const warrantyEl = document.getElementById('refundWarrantyDisplay');
+            const priceEl = document.getElementById('refundPriceDisplay');
+            const rateEl = document.getElementById('refundRateDisplay');
+            const resultEl = document.getElementById('refundResultDisplay');
+            const noteEl = document.getElementById('refundBreakdownNote');
+            const btnWa = document.getElementById('btnSendRefundWa');
+
+            const isEn = currentLang === 'en';
+            const product = products.find(p => p.id === selectedRefundProductId);
+            const variant = (product && Array.isArray(product.variants) && selectedRefundVariantIdx !== null)
+                ? product.variants[selectedRefundVariantIdx]
+                : null;
+
+            const setRefundResultText = (text, isNotice = false) => {
+                if (!resultEl) return;
+                resultEl.textContent = text;
+                resultEl.className = isNotice
+                    ? 'text-xs sm:text-sm font-semibold text-red-400 text-right leading-snug max-w-[68%]'
+                    : 'text-xl sm:text-2xl font-bold text-brand-red';
+            };
+
+            if (!product || !variant) {
+                if (warrantyEl) warrantyEl.textContent = '-';
+                if (priceEl) priceEl.textContent = '-';
+                if (rateEl) rateEl.textContent = '-';
+                setRefundResultText('-', false);
+                if (noteEl) {
+                    noteEl.textContent = !product
+                        ? (isEn ? 'Please select a product first.' : 'Silakan pilih produk terlebih dahulu.')
+                        : (isEn ? 'Please select a sub-product.' : 'Silakan pilih subproduk terlebih dahulu.');
+                }
+                if (btnWa) btnWa.disabled = true;
+                lastRefundCalc = null;
+                return;
+            }
+
+            const warrantyDays = inferVariantWarrantyDays(variant);
+            const priceIdr = Math.max(0, Number(variant.price) || 0);
+            const priceFormatted = currentCurrency === 'USD'
+                ? formatUsdPrice(priceIdr)
+                : 'Rp' + priceIdr.toLocaleString('id-ID');
+
+            if (warrantyEl) {
+                warrantyEl.textContent = isEn ? `${warrantyDays} Days` : `${warrantyDays} Hari`;
+            }
+            if (priceEl) priceEl.textContent = priceFormatted;
+
+            const buyStr = buyInput ? buyInput.value : '';
+            const issueStr = issueInput ? issueInput.value : '';
+            const hasClaimed = selectedRefundClaimStatus === 'claimed';
+
+            if (!buyStr || !issueStr) {
+                if (rateEl) rateEl.textContent = '-';
+                setRefundResultText('-', false);
+                if (noteEl) noteEl.textContent = isEn ? 'Please choose both Purchase Date and Issue Date.' : 'Pilih Tanggal Beli dan Tanggal Bermasalah terlebih dahulu.';
+                if (btnWa) btnWa.disabled = true;
+                lastRefundCalc = null;
+                return;
+            }
+
+            const buyTime = new Date(buyStr + 'T00:00:00').getTime();
+            const issueTime = new Date(issueStr + 'T00:00:00').getTime();
+            const diffDays = Math.round((issueTime - buyTime) / 86400000);
+
+            if (diffDays < 0) {
+                if (rateEl) rateEl.textContent = '-';
+                setRefundResultText('-', false);
+                if (noteEl) noteEl.textContent = isEn ? 'Issue Date cannot be earlier than Purchase Date.' : 'Tanggal bermasalah tidak boleh lebih awal dari Tanggal Beli.';
+                if (btnWa) btnWa.disabled = true;
+                lastRefundCalc = null;
+                return;
+            }
+
+            if (warrantyDays <= 0) {
+                if (rateEl) rateEl.textContent = '0%';
+                setRefundResultText(
+                    isEn
+                        ? 'This product has no warranty and is not eligible for a refund'
+                        : 'Produk tidak bergaransi sehingga tidak dapat dilakukan refund dana',
+                    true
+                );
+                if (noteEl) noteEl.textContent = '';
+                if (btnWa) btnWa.disabled = true;
+                lastRefundCalc = null;
+                return;
+            }
+
+            let rate = 0.7;
+            if (hasClaimed) {
+                rate = 0.6;
+            } else if (diffDays < 7) {
+                rate = 0.8;
+            } else {
+                rate = 0.7;
+            }
+
+            const remainingDays = Math.max(0, warrantyDays - diffDays);
+            let refundFormatted = '';
+            if (currentCurrency === 'USD') {
+                const usdCents = getUsdCents(priceIdr);
+                const refundCents = remainingDays > 0 ? Math.round(usdCents * (remainingDays / warrantyDays) * rate) : 0;
+                refundFormatted = formatUsdFromCents(refundCents);
+            } else {
+                const refundIdr = remainingDays > 0 ? Math.round(priceIdr * (remainingDays / warrantyDays) * rate) : 0;
+                refundFormatted = 'Rp' + refundIdr.toLocaleString('id-ID');
+            }
+
+            if (rateEl) rateEl.textContent = `${rate} (${Math.round(rate * 100)}%)`;
+
+            if (remainingDays <= 0) {
+                setRefundResultText(
+                    isEn
+                        ? 'The warranty period has expired and is not eligible for a refund'
+                        : 'Sudah lewat tanggal garansi sehingga tidak dapat dilakukan refund dana',
+                    true
+                );
+                if (noteEl) noteEl.textContent = isEn
+                    ? `Used: ${diffDays} day(s) • Warranty: ${warrantyDays} day(s)`
+                    : `Pemakaian: ${diffDays} hari • Durasi garansi: ${warrantyDays} hari`;
+                if (btnWa) btnWa.disabled = true;
+                lastRefundCalc = null;
+                return;
+            }
+
+            setRefundResultText(refundFormatted, false);
+
+            if (noteEl) {
+                noteEl.textContent = isEn
+                    ? `Used: ${diffDays} day(s) • Remaining warranty: ${remainingDays}/${warrantyDays} day(s) • Rate: ${rate}`
+                    : `Pemakaian: ${diffDays} hari • Sisa garansi: ${remainingDays}/${warrantyDays} hari • Rate: ${rate}`;
+            }
+            if (btnWa) btnWa.disabled = false;
+
+            lastRefundCalc = {
+                productName: product.name,
+                variantName: variant.category,
+                buyDate: buyStr,
+                issueDate: issueStr,
+                usedDays: diffDays,
+                warrantyDays,
+                remainingDays,
+                priceFormatted,
+                claimLabel: hasClaimed ? t('refund_claim_done') : t('refund_claim_never'),
+                rate,
+                refundFormatted
+            };
+        };
+
+        window.sendRefundToWhatsApp = function() {
+            if (!lastRefundCalc) return;
+            let waNumber = (storeSettings.whatsapp || '').replace(/\D/g, '');
+            if (!waNumber) {
+                alert(t('err_wa_not_set'));
+                return;
+            }
+            if (waNumber.startsWith('0')) {
+                waNumber = '62' + waNumber.slice(1);
+            }
+
+            const c = lastRefundCalc;
+            const msg = currentLang === 'en'
+                ? [
+                    'Hello admin, I would like to submit a refund request:',
+                    `Product: ${c.productName}`,
+                    `Sub-product: ${c.variantName}`,
+                    `Purchase Date: ${formatIndoDate(c.buyDate)}`,
+                    `Issue Date: ${formatIndoDate(c.issueDate)} (Used: ${c.usedDays} days)`,
+                    `Warranty Duration: ${c.warrantyDays} days (Remaining: ${c.remainingDays} days)`,
+                    `Purchase Price: ${c.priceFormatted}`,
+                    `Status: ${c.claimLabel}`,
+                    `Refund Rate: ${c.rate} (${Math.round(c.rate * 100)}%)`,
+                    `Refund Result: ${c.refundFormatted}`
+                ].join('\n')
+                : [
+                    'Halo admin, saya ingin mengajukan refund dengan rincian berikut:',
+                    `Produk: ${c.productName}`,
+                    `Subproduk: ${c.variantName}`,
+                    `Tanggal Beli: ${formatIndoDate(c.buyDate)}`,
+                    `Tanggal Bermasalah: ${formatIndoDate(c.issueDate)} (Pemakaian: ${c.usedDays} hari)`,
+                    `Durasi Garansi: ${c.warrantyDays} hari (Sisa: ${c.remainingDays} hari)`,
+                    `Harga Beli: ${c.priceFormatted}`,
+                    `Keterangan: ${c.claimLabel}`,
+                    `Rate Refund: ${c.rate} (${Math.round(c.rate * 100)}%)`,
+                    `Hasil Refund: ${c.refundFormatted}`
+                ].join('\n');
+
+            const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        };
+
+        updateNavActiveStyles();
+        renderGeneralTermsList();
+
     </script>
 </body>
 </html>
