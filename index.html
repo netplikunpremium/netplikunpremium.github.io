@@ -2486,6 +2486,33 @@
         </div>
     </div>
 
+    <!-- Modal Konfirmasi Keluar Aplikasi (Saat Tekan Back di Dashboard Android) -->
+    <div id="exitAppConfirmModal" onclick="if(event.target === this) closeExitAppConfirmModal()" class="ios-modal fixed inset-0 z-[75] hidden flex items-center justify-center p-4">
+        <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden space-y-4">
+            <div class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-2xl bg-red-500/15 border border-red-500/35 text-red-400 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/>
+                    </svg>
+                </span>
+                <div class="min-w-0">
+                    <h3 id="exitAppConfirmTitle" class="text-base font-bold text-white leading-snug">Keluar dari Aplikasi?</h3>
+                    <p id="exitAppConfirmMessage" class="text-xs sm:text-sm text-neutral-300 leading-relaxed mt-1">Apakah Anda yakin ingin keluar dari aplikasi?</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="btnExitAppCancel" onclick="closeExitAppConfirmModal()"
+                    class="py-2.5 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 transition active:scale-95 cursor-pointer">
+                    Batal
+                </button>
+                <button type="button" id="btnExitAppConfirm" onclick="confirmExitApp()"
+                    class="py-2.5 px-4 rounded-xl brand-red brand-red-hover text-xs sm:text-sm font-semibold text-white transition active:scale-95 shadow-sm cursor-pointer">
+                    Keluar
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Pilih Metode Pembayaran USD (USDT Address BEP-20 / UID Binance -> USDT / USDC) -->
     <div id="usdMethodModal" onclick="if(event.target === this) closeUsdMethodModal()" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden">
@@ -7010,10 +7037,27 @@
             const allowed = ['dashboard', 'catalog', 'terms', 'refund', 'contact'];
             const nextView = allowed.includes(viewKey) ? viewKey : 'dashboard';
             const instant = Boolean(options && options.instant);
+            const fromPopState = Boolean(options && options.fromPopState);
+            const prevView = activeAppView;
 
             try {
                 sessionStorage.setItem('netplikun_active_view_v1', nextView);
             } catch (_) {}
+
+            // Sinkronisasi History API agar tombol Back Android dari sub-halaman selalu kembali ke Dashboard
+            if (!instant && !fromPopState && window.history && typeof window.history.pushState === 'function') {
+                try {
+                    if (nextView !== 'dashboard') {
+                        if (prevView === 'dashboard') {
+                            window.history.pushState({ netplikunView: nextView }, '', window.location.href);
+                        } else {
+                            window.history.replaceState({ netplikunView: nextView }, '', window.location.href);
+                        }
+                    } else if (prevView !== 'dashboard') {
+                        window.history.replaceState({ netplikunView: 'dashboard' }, '', window.location.href);
+                    }
+                } catch (_) {}
+            }
 
             const viewMap = {
                 dashboard: document.getElementById('viewDashboard'),
@@ -7028,7 +7072,7 @@
                 appViewSwitchTimer = null;
             }
 
-            const prevEl = viewMap[activeAppView];
+            const prevEl = viewMap[prevView];
             const nextEl = viewMap[nextView];
             activeAppView = nextView;
 
@@ -8396,16 +8440,118 @@
 
         renderGeneralTermsList();
         renderRefundDestinationUI();
-        (function restoreLastOpenedView() {
+        let allowAppExit = false;
+
+        window.openExitAppConfirmModal = function() {
+            const isEn = currentLang === 'en';
+            const titleEl = document.getElementById('exitAppConfirmTitle');
+            const msgEl = document.getElementById('exitAppConfirmMessage');
+            const btnCancel = document.getElementById('btnExitAppCancel');
+            const btnConfirm = document.getElementById('btnExitAppConfirm');
+            if (titleEl) titleEl.textContent = isEn ? 'Exit App?' : 'Keluar dari Aplikasi?';
+            if (msgEl) msgEl.textContent = isEn
+                ? 'Are you sure you want to exit the app?'
+                : 'Apakah Anda yakin ingin keluar dari aplikasi?';
+            if (btnCancel) btnCancel.textContent = isEn ? 'Cancel' : 'Batal';
+            if (btnConfirm) btnConfirm.textContent = isEn ? 'Exit' : 'Keluar';
+            showModal('exitAppConfirmModal');
+        };
+
+        window.closeExitAppConfirmModal = function() {
+            hideModal('exitAppConfirmModal');
+        };
+
+        window.confirmExitApp = function() {
+            allowAppExit = true;
+            hideModal('exitAppConfirmModal');
+            try {
+                window.history.go(-2);
+            } catch (_) {
+                window.history.back();
+            }
+            setTimeout(() => {
+                try { window.close(); } catch (_) {}
+            }, 120);
+        };
+
+        (function initViewAndAndroidBackNavigation() {
             let savedView = 'dashboard';
             try {
                 savedView = sessionStorage.getItem('netplikun_active_view_v1') || 'dashboard';
             } catch (_) {}
-            if (['catalog', 'terms', 'refund', 'contact'].includes(savedView)) {
+            const isSubView = ['catalog', 'terms', 'refund', 'contact'].includes(savedView);
+            if (isSubView) {
                 window.switchAppView(savedView, { instant: true });
             } else {
+                savedView = 'dashboard';
                 updateNavActiveStyles();
             }
+
+            if (window.history && typeof window.history.pushState === 'function') {
+                try {
+                    const curState = window.history.state;
+                    const alreadySeeded = curState && curState.netplikunView === savedView;
+                    if (!alreadySeeded) {
+                        window.history.replaceState({ netplikunGuard: 'exit-sentinel' }, '', window.location.href);
+                        window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
+                        if (isSubView) {
+                            window.history.pushState({ netplikunView: savedView }, '', window.location.href);
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            window.addEventListener('popstate', () => {
+                if (allowAppExit) return;
+
+                // Jika modal konfirmasi keluar sedang terbuka, tombol Back menutupnya (batal keluar)
+                const exitModal = document.getElementById('exitAppConfirmModal');
+                if (exitModal && !exitModal.classList.contains('hidden')) {
+                    window.closeExitAppConfirmModal();
+                    try { window.history.pushState({ netplikunView: activeAppView }, '', window.location.href); } catch (_) {}
+                    return;
+                }
+
+                // Tutup side drawer jika sedang terbuka
+                const sideNav = document.getElementById('sideNavOverlay');
+                if (sideNav && sideNav.classList.contains('is-open')) {
+                    window.closeSideNav();
+                    try { window.history.pushState({ netplikunView: activeAppView }, '', window.location.href); } catch (_) {}
+                    return;
+                }
+
+                // Tutup modal detail produk atau tutorial jika sedang terbuka
+                const detailModal = document.getElementById('productDetailModal');
+                if (detailModal && !detailModal.classList.contains('hidden')) {
+                    if (typeof window.closeProductDetail === 'function') window.closeProductDetail();
+                    try { window.history.pushState({ netplikunView: activeAppView }, '', window.location.href); } catch (_) {}
+                    return;
+                }
+                const installModal = document.getElementById('installTutorialModal');
+                if (installModal && !installModal.classList.contains('hidden')) {
+                    if (typeof window.closeInstallTutorialModal === 'function') window.closeInstallTutorialModal();
+                    try { window.history.pushState({ netplikunView: activeAppView }, '', window.location.href); } catch (_) {}
+                    return;
+                }
+
+                // Dari Katalog / Ketentuan / Refund / Kontak -> kembali ke Dashboard
+                if (activeAppView !== 'dashboard') {
+                    window.switchAppView('dashboard', { fromPopState: true });
+                    // Pastikan guard Dashboard tetap aktif agar Back berikutnya memunculkan konfirmasi keluar
+                    try {
+                        if (!window.history.state || window.history.state.netplikunGuard === 'exit-sentinel') {
+                            window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
+                        }
+                    } catch (_) {}
+                    return;
+                }
+
+                // Sedang di Dashboard -> tahan di aplikasi & tampilkan konfirmasi keluar
+                try {
+                    window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
+                } catch (_) {}
+                window.openExitAppConfirmModal();
+            });
         })();
 
 
