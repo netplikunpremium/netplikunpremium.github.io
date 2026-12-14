@@ -7017,23 +7017,23 @@
                 sessionStorage.setItem('netplikun_active_view_v1', nextView);
             } catch (_) {}
 
-            // Sinkronisasi History API agar tombol Back Android dari sub-halaman selalu kembali ke Dashboard
+            // Sinkronisasi History API agar stack selalu tepat: [0: exit-sentinel] -> [1: dashboard] -> [2: sub-halaman]
             if (!instant && !fromPopState && window.history && typeof window.history.pushState === 'function') {
                 try {
+                    const st = window.history.state || {};
                     if (nextView !== 'dashboard') {
-                        if (!userActivatedGuardReady) {
+                        if (st.netplikunGuard === 'exit-sentinel' || !st.netplikunView) {
                             window.history.replaceState({ netplikunGuard: 'exit-sentinel' }, '', window.location.href);
                             window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
                             window.history.pushState({ netplikunView: nextView }, '', window.location.href);
-                            userActivatedGuardReady = true;
-                        } else if (prevView === 'dashboard') {
+                        } else if (st.netplikunView === 'dashboard') {
                             window.history.pushState({ netplikunView: nextView }, '', window.location.href);
                         } else {
                             window.history.replaceState({ netplikunView: nextView }, '', window.location.href);
                         }
                     } else if (prevView !== 'dashboard') {
-                        // Jika klik tombol "Kembali ke Dashboard" di UI, pop 1 entri sub-halaman agar stack tetap bersih
-                        if (window.history.state && window.history.state.netplikunView === prevView) {
+                        // Klik tombol "Kembali ke Dashboard" di UI -> pop 1 entri sub-halaman agar kembali tepat ke [1: dashboard]
+                        if (st.netplikunView === prevView) {
                             window.history.back();
                             return;
                         }
@@ -8423,7 +8423,6 @@
 
         renderGeneralTermsList();
         renderRefundDestinationUI();
-        let userActivatedGuardReady = false;
         let exitHintToastTimer = null;
 
         function showExitHintToast(message, durationMs = 2200) {
@@ -8441,15 +8440,6 @@
             if (exitHintToastTimer) clearTimeout(exitHintToastTimer);
             exitHintToastTimer = setTimeout(() => {
                 toast.style.opacity = '0';
-                // Jika user tidak jadi tekan Back dalam 2.2 detik, pasang lagi guard Dashboard saat interaksi berikutnya
-                userActivatedGuardReady = false;
-                if (activeAppView === 'dashboard' && window.history && typeof window.history.pushState === 'function') {
-                    try {
-                        if (!window.history.state || window.history.state.netplikunGuard === 'exit-sentinel') {
-                            window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
-                        }
-                    } catch (_) {}
-                }
             }, durationMs);
         }
 
@@ -8466,33 +8456,29 @@
                 updateNavActiveStyles();
             }
 
-            if (window.history && typeof window.history.pushState === 'function') {
+            // Hanya tandai posisi dasar (index 0) saat load tanpa menggandakan entri history
+            if (window.history && typeof window.history.replaceState === 'function') {
                 try {
                     const curState = window.history.state;
-                    const alreadySeeded = curState && curState.netplikunView === savedView;
-                    if (!alreadySeeded) {
+                    if (!curState || (!curState.netplikunGuard && !curState.netplikunView)) {
                         window.history.replaceState({ netplikunGuard: 'exit-sentinel' }, '', window.location.href);
-                        window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
-                        if (isSubView) {
-                            window.history.pushState({ netplikunView: savedView }, '', window.location.href);
-                        }
                     }
                 } catch (_) {}
             }
 
-            // Pasang guard ber-aktivasi user setiap kali guard belum siap dan layar disentuh
+            // Saat layar disentuh dan posisi masih di index 0 (exit-sentinel), dorong TEPAT 1 entri [dashboard]
+            // (dan 1 entri sub-halaman bila sedang di sub-halaman) agar tekan Back di Dashboard selalu pas 2x untuk keluar
             const ensureUserActivatedGuard = () => {
-                if (userActivatedGuardReady) return;
-                userActivatedGuardReady = true;
-                if (window.history && typeof window.history.pushState === 'function') {
-                    try {
-                        window.history.replaceState({ netplikunGuard: 'exit-sentinel' }, '', window.location.href);
+                if (!window.history || typeof window.history.pushState !== 'function') return;
+                try {
+                    const st = window.history.state || {};
+                    if (st.netplikunGuard === 'exit-sentinel' || !st.netplikunView) {
                         window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
                         if (activeAppView !== 'dashboard') {
                             window.history.pushState({ netplikunView: activeAppView }, '', window.location.href);
                         }
-                    } catch (_) {}
-                }
+                    }
+                } catch (_) {}
             };
             window.addEventListener('pointerdown', ensureUserActivatedGuard, { capture: true, passive: true });
             window.addEventListener('touchstart', ensureUserActivatedGuard, { capture: true, passive: true });
