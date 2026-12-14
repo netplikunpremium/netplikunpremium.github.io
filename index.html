@@ -2,7 +2,7 @@
 <html lang="id" class="light-mode">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>NETPLIKUN PREMIUM - Layanan Digital Aplikasi Premium</title>
 
     <!-- Deskripsi & Ikon Tab Browser (Favicon) -->
@@ -920,7 +920,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col overflow-x-hidden">
+<body class="min-h-[100dvh] flex flex-col overflow-x-hidden" style="min-height: 100vh; min-height: 100dvh;">
 
     <!-- Efek Loading Awal Saat Pertama Kali Membuka Link -->
     <div id="initialLoadOverlay" class="fixed inset-0 z-[90] flex flex-col items-center justify-center p-6 gap-4" aria-live="polite" aria-busy="true">
@@ -1036,7 +1036,7 @@
     </div>
 
     <!-- Konten Utama -->
-    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-8">
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-3.5 sm:py-8">
         <!-- Panel Kontrol Admin (Selalu Tampil di Semua Halaman Saat Mode Admin Aktif) -->
         <div id="adminBanner" class="hidden mb-5 p-3.5 sm:p-4 rounded-2xl bg-red-950/30 border border-red-800/60 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
             <div class="flex items-center gap-2 min-w-0">
@@ -1065,11 +1065,11 @@
         </div>
 
         <!-- VIEW 0: DASHBOARD BERANDA (DEFAULT - 3 MENU BERJEJER) -->
-        <section id="viewDashboard" class="space-y-6 sm:space-y-8">
+        <section id="viewDashboard" class="space-y-3.5 sm:space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="min-w-0">
-                    <h2 data-i18n="nav_dashboard" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Dashboard</h2>
-                    <p data-i18n="dash_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Pilih layanan yang ingin Anda akses di bawah ini</p>
+                    <h2 data-i18n="nav_dashboard" class="text-lg sm:text-2xl font-bold text-white tracking-tight">Dashboard</h2>
+                    <p data-i18n="dash_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-0.5">Pilih layanan yang ingin Anda akses di bawah ini</p>
                 </div>
             </div>
 
@@ -1077,8 +1077,8 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <!-- Kartu 1: Katalog Layanan Digital -->
                 <button type="button" onclick="switchAppView('catalog')"
-                    class="dash-tile-red product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] cursor-pointer group shadow-sm">
-                    <svg class="w-11 h-11 sm:w-12 sm:h-12 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
+                    class="dash-tile-red product-card-interactive rounded-[22px] p-3 sm:p-6 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 min-h-[104px] sm:min-h-[156px] cursor-pointer group shadow-sm">
+                    <svg class="w-9 h-9 sm:w-12 sm:h-12 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
                     </svg>
                     <h3 data-i18n="nav_catalog" class="text-xs sm:text-base font-bold text-white leading-snug">Katalog Layanan Digital</h3>
@@ -1086,8 +1086,8 @@
 
                 <!-- Kartu 2: Ketentuan Umum -->
                 <button type="button" onclick="switchAppView('terms')"
-                    class="dash-tile-amber product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] cursor-pointer group shadow-sm">
-                    <svg class="w-11 h-11 sm:w-12 sm:h-12 text-amber-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
+                    class="dash-tile-amber product-card-interactive rounded-[22px] p-3 sm:p-6 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 min-h-[104px] sm:min-h-[156px] cursor-pointer group shadow-sm">
+                    <svg class="w-9 h-9 sm:w-12 sm:h-12 text-amber-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
                     <h3 data-i18n="nav_terms" class="text-xs sm:text-base font-bold text-white leading-snug">Ketentuan Umum</h3>
@@ -1095,8 +1095,8 @@
 
                 <!-- Kartu 3: Refund Dana -->
                 <button type="button" onclick="switchAppView('refund')"
-                    class="dash-tile-emerald product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] cursor-pointer group shadow-sm">
-                    <svg class="w-11 h-11 sm:w-12 sm:h-12 text-emerald-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
+                    class="dash-tile-emerald product-card-interactive rounded-[22px] p-3 sm:p-6 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 min-h-[104px] sm:min-h-[156px] cursor-pointer group shadow-sm">
+                    <svg class="w-9 h-9 sm:w-12 sm:h-12 text-emerald-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                     </svg>
                     <h3 data-i18n="nav_refund" class="text-xs sm:text-base font-bold text-white leading-snug">Refund Dana</h3>
@@ -1104,8 +1104,8 @@
 
                 <!-- Kartu 4: Kontak Admin -->
                 <button type="button" onclick="switchAppView('contact')"
-                    class="dash-tile-sky product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] cursor-pointer group shadow-sm">
-                    <svg class="w-11 h-11 sm:w-12 sm:h-12 text-sky-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
+                    class="dash-tile-sky product-card-interactive rounded-[22px] p-3 sm:p-6 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 min-h-[104px] sm:min-h-[156px] cursor-pointer group shadow-sm">
+                    <svg class="w-9 h-9 sm:w-12 sm:h-12 text-sky-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                     </svg>
                     <h3 data-i18n="nav_contact" class="text-xs sm:text-base font-bold text-white leading-snug">Kontak Admin</h3>
@@ -1113,7 +1113,7 @@
             </div>
 
         <!-- Tutorial Menambahkan Aplikasi (Klik Logo Android / iPhone untuk Membuka Pop-Up Besar) -->
-        <section id="installTutorialSection" class="mt-10 sm:mt-12 pt-7 border-t border-neutral-800/80">
+        <section id="installTutorialSection" class="mt-4 sm:mt-12 pt-4 sm:pt-7 border-t border-neutral-800/80">
             <div class="flex items-center justify-between gap-3 sm:gap-4">
                 <div class="min-w-0 flex-1">
                     <h3 data-i18n="install_title" class="text-base sm:text-lg font-bold text-white tracking-tight">Tambahkan Aplikasi</h3>
@@ -1599,7 +1599,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 border-t border-neutral-800 py-6 px-4 text-center text-xs text-neutral-500 space-y-1">
+    <footer class="relative z-10 shrink-0 border-t border-neutral-800 pt-3 pb-3 sm:py-6 px-4 text-center text-xs text-neutral-500 space-y-0.5 sm:space-y-1" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));">
         <div>&copy; 2026 <span id="footerBrandName">Netplikun Premium</span></div>
         <div class="text-[11px] text-neutral-500/80">v2.2.1</div>
     </footer>
@@ -5610,7 +5610,7 @@
             const serviceOffline = isStoreServiceOffline();
             if (serviceOffline) {
                 btnOrder.disabled = true;
-                btnOrder.textContent = currentLang === 'en' ? 'Service Offline' : 'Layanan Offline';
+                btnOrder.textContent = currentLang === 'en' ? 'Currently Offline' : 'Sedang Offline';
                 btnOrder.className = 'flex-1 bg-neutral-800 text-neutral-500 text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl cursor-not-allowed';
             } else if (isReady) {
                 btnOrder.disabled = false;
