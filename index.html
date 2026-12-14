@@ -2486,33 +2486,6 @@
         </div>
     </div>
 
-    <!-- Modal Konfirmasi Keluar Aplikasi (Saat Tekan Back di Dashboard Android) -->
-    <div id="exitAppConfirmModal" onclick="if(event.target === this) closeExitAppConfirmModal()" class="ios-modal fixed inset-0 z-[75] hidden flex items-center justify-center p-4">
-        <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden space-y-4">
-            <div class="flex items-start gap-3">
-                <span class="w-10 h-10 rounded-2xl bg-red-500/15 border border-red-500/35 text-red-400 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/>
-                    </svg>
-                </span>
-                <div class="min-w-0">
-                    <h3 id="exitAppConfirmTitle" class="text-base font-bold text-white leading-snug">Keluar dari Aplikasi?</h3>
-                    <p id="exitAppConfirmMessage" class="text-xs sm:text-sm text-neutral-300 leading-relaxed mt-1">Apakah Anda yakin ingin keluar dari aplikasi?</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <button type="button" id="btnExitAppCancel" onclick="closeExitAppConfirmModal()"
-                    class="py-2.5 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 transition active:scale-95 cursor-pointer">
-                    Batal
-                </button>
-                <button type="button" id="btnExitAppConfirm" onclick="confirmExitApp()"
-                    class="py-2.5 px-4 rounded-xl brand-red brand-red-hover text-xs sm:text-sm font-semibold text-white transition active:scale-95 shadow-sm cursor-pointer">
-                    Keluar
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Modal Pilih Metode Pembayaran USD (USDT Address BEP-20 / UID Binance -> USDT / USDC) -->
     <div id="usdMethodModal" onclick="if(event.target === this) closeUsdMethodModal()" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden">
@@ -8450,16 +8423,17 @@
 
         renderGeneralTermsList();
         renderRefundDestinationUI();
-        let allowAppExit = false;
         let userActivatedGuardReady = false;
         let exitHintToastTimer = null;
 
-        function showExitHintToast(message) {
+        function showExitHintToast(message, durationMs = 2200) {
             let toast = document.getElementById('exitAppHintToast');
             if (!toast) {
                 toast = document.createElement('div');
                 toast.id = 'exitAppHintToast';
-                toast.className = 'fixed left-1/2 -translate-x-1/2 bottom-6 z-[90] px-4 py-2.5 rounded-full bg-neutral-900/95 border border-neutral-700 text-white text-xs font-medium shadow-xl backdrop-blur-md transition-opacity duration-200 pointer-events-none whitespace-nowrap';
+                toast.className = 'fixed left-1/2 -translate-x-1/2 z-[90] px-4 py-2.5 rounded-full bg-neutral-900/95 border border-neutral-700/80 text-white text-xs font-medium shadow-xl backdrop-blur-md transition-opacity duration-200 pointer-events-none whitespace-nowrap';
+                toast.style.bottom = 'calc(1.25rem + env(safe-area-inset-bottom, 0px))';
+                toast.style.opacity = '0';
                 document.body.appendChild(toast);
             }
             toast.textContent = message;
@@ -8467,52 +8441,17 @@
             if (exitHintToastTimer) clearTimeout(exitHintToastTimer);
             exitHintToastTimer = setTimeout(() => {
                 toast.style.opacity = '0';
-            }, 2600);
-        }
-
-        window.openExitAppConfirmModal = function() {
-            const isEn = currentLang === 'en';
-            const titleEl = document.getElementById('exitAppConfirmTitle');
-            const msgEl = document.getElementById('exitAppConfirmMessage');
-            const btnCancel = document.getElementById('btnExitAppCancel');
-            const btnConfirm = document.getElementById('btnExitAppConfirm');
-            if (titleEl) titleEl.textContent = isEn ? 'Exit App?' : 'Keluar dari Aplikasi?';
-            if (msgEl) msgEl.textContent = isEn
-                ? 'Are you sure you want to exit the app?'
-                : 'Apakah Anda yakin ingin keluar dari aplikasi?';
-            if (btnCancel) btnCancel.textContent = isEn ? 'Cancel' : 'Batal';
-            if (btnConfirm) btnConfirm.textContent = isEn ? 'Exit' : 'Keluar';
-            showModal('exitAppConfirmModal');
-        };
-
-        window.closeExitAppConfirmModal = function() {
-            hideModal('exitAppConfirmModal');
-            // Saat klik Batal (ada interaksi user), pasang lagi guard Dashboard agar Back berikutnya kembali bertanya
-            if (window.history && typeof window.history.pushState === 'function') {
-                try {
-                    if (!window.history.state || window.history.state.netplikunGuard === 'exit-sentinel') {
-                        window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
-                        userActivatedGuardReady = true;
-                    }
-                } catch (_) {}
-            }
-        };
-
-        window.confirmExitApp = function() {
-            allowAppExit = true;
-            hideModal('exitAppConfirmModal');
-            // Posisi history sudah di index 0 (exit-sentinel), jadi langsung tutup PWA / kembali keluar secara sinkron dalam klik user
-            try { window.close(); } catch (_) {}
-            try { window.history.back(); } catch (_) {}
-            // Fallback jika dibuka di tab root browser yang memblokir window.close() secara keamanan:
-            // posisi history sudah di dasar, sehingga 1x tekan tombol Back HP langsung keluar aplikasi
-            setTimeout(() => {
-                if (!document.hidden) {
-                    const isEn = currentLang === 'en';
-                    showExitHintToast(isEn ? 'Press Back once more to exit' : 'Tekan tombol Back sekali lagi untuk keluar');
+                // Jika user tidak jadi tekan Back dalam 2.2 detik, pasang lagi guard Dashboard saat interaksi berikutnya
+                userActivatedGuardReady = false;
+                if (activeAppView === 'dashboard' && window.history && typeof window.history.pushState === 'function') {
+                    try {
+                        if (!window.history.state || window.history.state.netplikunGuard === 'exit-sentinel') {
+                            window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
+                        }
+                    } catch (_) {}
                 }
-            }, 280);
-        };
+            }, durationMs);
+        }
 
         (function initViewAndAndroidBackNavigation() {
             let savedView = 'dashboard';
@@ -8541,9 +8480,8 @@
                 } catch (_) {}
             }
 
-            // Chrome/Android menandai pushState sebelum sentuhan user sebagai skippable;
-            // pasang guard ber-aktivasi user tepat pada sentuhan pertama di layar
-            const seedUserActivatedGuard = () => {
+            // Pasang guard ber-aktivasi user setiap kali guard belum siap dan layar disentuh
+            const ensureUserActivatedGuard = () => {
                 if (userActivatedGuardReady) return;
                 userActivatedGuardReady = true;
                 if (window.history && typeof window.history.pushState === 'function') {
@@ -8556,13 +8494,11 @@
                     } catch (_) {}
                 }
             };
-            window.addEventListener('pointerdown', seedUserActivatedGuard, { capture: true, once: true, passive: true });
-            window.addEventListener('touchstart', seedUserActivatedGuard, { capture: true, once: true, passive: true });
-            window.addEventListener('keydown', seedUserActivatedGuard, { capture: true, once: true, passive: true });
+            window.addEventListener('pointerdown', ensureUserActivatedGuard, { capture: true, passive: true });
+            window.addEventListener('touchstart', ensureUserActivatedGuard, { capture: true, passive: true });
+            window.addEventListener('keydown', ensureUserActivatedGuard, { capture: true, passive: true });
 
             window.addEventListener('popstate', () => {
-                if (allowAppExit) return;
-
                 // Tutup side drawer jika sedang terbuka
                 const sideNav = document.getElementById('sideNavOverlay');
                 if (sideNav && sideNav.classList.contains('is-open')) {
@@ -8591,10 +8527,13 @@
                     return;
                 }
 
-                // Sedang di Dashboard -> JANGAN pushState dulu (biarkan di posisi exit-sentinel)
-                // sehingga klik Keluar atau tekan Back 1x lagi langsung keluar aplikasi,
-                // sementara klik Batal akan memasang kembali guard Dashboard.
-                window.openExitAppConfirmModal();
+                // Sedang di Dashboard -> tampilkan toast "Tekan kembali 1x lagi untuk keluar".
+                // History dibiarkan di dasar (exit-sentinel), sehingga tekan Back 1x lagi langsung keluar aplikasi secara native!
+                const isEn = currentLang === 'en';
+                showExitHintToast(
+                    isEn ? 'Press back once more to exit' : 'Tekan kembali 1x lagi untuk keluar',
+                    2200
+                );
             });
         })();
 
