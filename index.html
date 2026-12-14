@@ -401,6 +401,18 @@
         .ios-view-enter {
             animation: iosViewEnter 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
         }
+        #initialLoadOverlay {
+            background-color: #121212;
+            transition: opacity 0.36s cubic-bezier(0.32, 0.72, 0, 1), transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        html.light-mode #initialLoadOverlay {
+            background-color: #F5F5F7;
+        }
+        #initialLoadOverlay.is-done {
+            opacity: 0;
+            transform: scale(1.02);
+            pointer-events: none;
+        }
 
         /* ========================
            LOADING QRIS ALA IPHONE (BLUR + iOS ACTIVITY INDICATOR 3 DETIK)
@@ -701,11 +713,27 @@
             background-color: #FFFFFF !important;
             border-color: #E5E5EA !important;
         }
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
         html.light-mode input[type="date"] {
             color-scheme: light;
         }
         input[type="date"] {
             color-scheme: dark;
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 42px;
+        }
+        input[type="date"]::-webkit-date-and-time-value {
+            text-align: left;
+            margin: 0;
         }
 
         html.light-mode #adminActiveDot {
@@ -735,38 +763,72 @@
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
+    <!-- Efek Loading Awal Saat Pertama Kali Membuka Link -->
+    <div id="initialLoadOverlay" class="fixed inset-0 z-[90] flex flex-col items-center justify-center p-6 gap-4" aria-live="polite" aria-busy="true">
+        <div class="w-16 h-16 aspect-square rounded-2xl bg-[#222222] border border-neutral-700/80 flex items-center justify-center shadow-2xl overflow-hidden">
+            <img src="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg" alt="Netplikun Premium" class="w-full h-full object-cover">
+        </div>
+        <div class="text-center">
+            <p class="text-base sm:text-lg font-bold tracking-tight text-white">NETPLIKUN<span class="text-brand-red"> PREMIUM</span></p>
+        </div>
+        <div class="w-7 h-7 rounded-full border-[3px] border-neutral-700/60 border-t-[#E50914] animate-spin"></div>
+    </div>
+    <script>
+        (function() {
+            const hideInitialLoader = () => {
+                const el = document.getElementById('initialLoadOverlay');
+                if (!el || el.dataset.dismissed) return;
+                el.dataset.dismissed = '1';
+                el.classList.add('is-done');
+                const dash = document.getElementById('viewDashboard');
+                if (dash && !dash.classList.contains('hidden')) {
+                    dash.classList.remove('ios-view-enter');
+                    void dash.offsetWidth;
+                    dash.classList.add('ios-view-enter');
+                }
+                setTimeout(() => { el.classList.add('hidden'); }, 380);
+            };
+            if (document.readyState === 'complete') {
+                setTimeout(hideInitialLoader, 800);
+            } else {
+                window.addEventListener('load', () => setTimeout(hideInitialLoader, 800), { once: true });
+                setTimeout(hideInitialLoader, 1400);
+            }
+        })();
+    </script>
+
     <!-- Navbar -->
     <header class="site-header sticky top-0 z-40 border-b border-neutral-800">
-        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-                <!-- Tombol Menu Garis Tiga (Pojok Kiri Atas) -->
+        <div class="max-w-6xl mx-auto px-2 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 overflow-hidden">
+                <!-- Tombol Menu Garis Tiga (Kecil di Paling Pojok Kiri) -->
                 <button id="btnNavMenu" type="button" onclick="openSideNav()" title="Menu Navigasi" aria-label="Buka Menu"
-                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm shrink-0 cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-transparent sm:bg-neutral-800 hover:bg-neutral-800/80 sm:hover:bg-neutral-700 sm:border sm:border-neutral-700 text-neutral-300 hover:text-white transition-all duration-200 active:scale-90 flex items-center justify-center shrink-0 cursor-pointer -ml-0.5 sm:ml-0">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
                 <!-- Logo Toko 1:1 (Langsung tampil sesuai logo utama tanpa berkedip) -->
-                <div class="w-10 h-10 sm:w-11 sm:h-11 aspect-square rounded-xl bg-[#222222] border border-neutral-700 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+                <div class="w-8 h-8 sm:w-11 sm:h-11 aspect-square rounded-lg sm:rounded-xl bg-[#222222] border border-neutral-700 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
                     <img id="navLogoImg" src="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg" alt="Logo Toko" class="w-full h-full object-cover">
                 </div>
-                <div class="min-w-0">
-                    <h1 class="text-base sm:text-xl font-bold tracking-tight text-white leading-tight break-words">
+                <div class="min-w-0 flex-1 overflow-hidden">
+                    <h1 class="text-[13px] min-[390px]:text-sm sm:text-xl font-bold tracking-tight text-white leading-tight truncate">
                         <span id="navTitleMain">NETPLIKUN</span><span id="navTitleAccent" class="text-brand-red"> PREMIUM</span>
                     </h1>
-                    <p id="navSubtitle" class="text-[11px] sm:text-xs text-neutral-400 truncate">Layanan Digital Aplikasi Premium</p>
+                    <p id="navSubtitle" class="text-[10px] sm:text-xs text-neutral-400 truncate leading-tight mt-0.5">Layanan Digital Aplikasi Premium</p>
                 </div>
             </div>
 
             <!-- Kontrol Kanan: Bahasa EN/ID + Mode Dark/Light + Ikon Gembok Admin -->
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
                 <button id="btnLangToggle" type="button" onclick="toggleLanguage()" title="Switch to English / Bahasa Indonesia" aria-label="Ganti Bahasa"
-                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-xs font-bold tracking-wide transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm cursor-pointer">
+                    class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm cursor-pointer">
                     <span id="langToggleLabel">ID</span>
                 </button>
 
                 <button id="btnThemeToggle" type="button" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" aria-label="Ganti Tema"
-                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
+                    class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
                     <!-- Matahari (saat Dark Mode) -->
                     <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="hidden h-4 w-4 sm:h-[18px] sm:w-[18px] text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -778,7 +840,7 @@
                 </button>
 
                 <button id="btnAdminToggle" type="button" onclick="handleAdminAuth()" title="Masuk ke Administrasi" aria-label="Admin"
-                    class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
+                    class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
                     <svg id="iconLockClosed" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-[18px] sm:w-[18px] text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
@@ -817,86 +879,50 @@
                 </div>
             </div>
 
-            <!-- 4 Kartu Menu Dashboard -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            <!-- 4 Kartu Menu Dashboard (Grid 2x2 di HP, Simpel Tanpa Keterangan) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <!-- Kartu 1: Katalog Layanan Digital -->
                 <button type="button" onclick="switchAppView('catalog')"
-                    class="card-dark product-card-interactive rounded-[22px] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 cursor-pointer group">
-                    <div class="space-y-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 text-brand-red flex items-center justify-center shadow-sm">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 data-i18n="nav_catalog" class="text-base sm:text-lg font-bold text-white leading-snug">Katalog Layanan Digital</h3>
-                            <p data-i18n="dash_card_catalog_desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Lihat daftar produk, harga, stok, dan lakukan pemesanan instan.</p>
-                        </div>
+                    class="card-dark product-card-interactive rounded-[20px] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[124px] sm:min-h-[144px] cursor-pointer group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-red-500/15 border border-red-500/30 text-brand-red flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                        </svg>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-neutral-800/80 text-xs font-semibold text-brand-red">
-                        <span data-i18n="dash_open_btn">Buka Menu</span>
-                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </div>
+                    <h3 data-i18n="nav_catalog" class="text-xs sm:text-base font-bold text-white leading-snug">Katalog Layanan Digital</h3>
                 </button>
 
                 <!-- Kartu 2: Ketentuan Umum -->
                 <button type="button" onclick="switchAppView('terms')"
-                    class="card-dark product-card-interactive rounded-[22px] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 cursor-pointer group">
-                    <div class="space-y-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shadow-sm">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 data-i18n="nav_terms" class="text-base sm:text-lg font-bold text-white leading-snug">Ketentuan Umum</h3>
-                            <p data-i18n="dash_card_terms_desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Baca aturan transaksi, klaim garansi, dan S&amp;K layanan resmi.</p>
-                        </div>
+                    class="card-dark product-card-interactive rounded-[20px] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[124px] sm:min-h-[144px] cursor-pointer group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-neutral-800/80 text-xs font-semibold text-amber-400">
-                        <span data-i18n="dash_open_btn">Buka Menu</span>
-                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </div>
+                    <h3 data-i18n="nav_terms" class="text-xs sm:text-base font-bold text-white leading-snug">Ketentuan Umum</h3>
                 </button>
 
                 <!-- Kartu 3: Refund Dana -->
                 <button type="button" onclick="switchAppView('refund')"
-                    class="card-dark product-card-interactive rounded-[22px] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 cursor-pointer group">
-                    <div class="space-y-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shadow-sm">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 data-i18n="nav_refund" class="text-base sm:text-lg font-bold text-white leading-snug">Refund Dana</h3>
-                            <p data-i18n="dash_card_refund_desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Hitung estimasi pengembalian dana sesuai sisa garansi &amp; kirim ke admin.</p>
-                        </div>
+                    class="card-dark product-card-interactive rounded-[20px] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[124px] sm:min-h-[144px] cursor-pointer group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-neutral-800/80 text-xs font-semibold text-emerald-400">
-                        <span data-i18n="dash_open_btn">Buka Menu</span>
-                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </div>
+                    <h3 data-i18n="nav_refund" class="text-xs sm:text-base font-bold text-white leading-snug">Refund Dana</h3>
                 </button>
 
                 <!-- Kartu 4: Kontak Admin -->
                 <button type="button" onclick="switchAppView('contact')"
-                    class="card-dark product-card-interactive rounded-[22px] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 cursor-pointer group">
-                    <div class="space-y-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shadow-sm">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 data-i18n="nav_contact" class="text-base sm:text-lg font-bold text-white leading-snug">Kontak Admin</h3>
-                            <p data-i18n="dash_card_contact_desc" class="text-xs text-neutral-400 mt-1 leading-relaxed">Hubungi admin via WhatsApp, bergabung ke grup resmi, atau ikuti Instagram kami.</p>
-                        </div>
+                    class="card-dark product-card-interactive rounded-[20px] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[124px] sm:min-h-[144px] cursor-pointer group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-neutral-800/80 text-xs font-semibold text-sky-400">
-                        <span data-i18n="dash_open_btn">Buka Menu</span>
-                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </div>
+                    <h3 data-i18n="nav_contact" class="text-xs sm:text-base font-bold text-white leading-snug">Kontak Admin</h3>
                 </button>
             </div>
 
@@ -1110,10 +1136,10 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
                 <!-- Form Kalkulator Refund Dana -->
-                <div class="lg:col-span-7 card-dark rounded-[22px] p-4 sm:p-6 space-y-4">
+                <div class="lg:col-span-7 min-w-0 w-full card-dark rounded-[22px] p-3.5 sm:p-6 space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <!-- Custom Dropdown Produk -->
-                        <div>
+                        <div class="min-w-0">
                             <label data-i18n="refund_product_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Produk</label>
                             <div id="refundProductDropdownWrap" class="relative">
                                 <button type="button" id="refundProductTrigger" onclick="toggleRefundDropdown('product', event)" aria-haspopup="listbox" aria-expanded="false"
@@ -1128,7 +1154,7 @@
                         </div>
 
                         <!-- Custom Dropdown Subproduk -->
-                        <div>
+                        <div class="min-w-0">
                             <label data-i18n="refund_subproduct_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Subproduk</label>
                             <div id="refundVariantDropdownWrap" class="relative">
                                 <button type="button" id="refundVariantTrigger" onclick="toggleRefundDropdown('variant', event)" aria-haspopup="listbox" aria-expanded="false" disabled
@@ -1144,15 +1170,15 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
+                        <div class="min-w-0 overflow-hidden">
                             <label data-i18n="refund_buy_date" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Tanggal Beli</label>
                             <input type="date" id="refundBuyDate" onchange="calculateRefundResult()"
-                                class="w-full bg-[#141414] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
+                                class="block w-full max-w-full min-w-0 box-border bg-[#141414] border border-neutral-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
                         </div>
-                        <div>
+                        <div class="min-w-0 overflow-hidden">
                             <label data-i18n="refund_issue_date" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Tanggal Bermasalah</label>
                             <input type="date" id="refundIssueDate" onchange="calculateRefundResult()"
-                                class="w-full bg-[#141414] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
+                                class="block w-full max-w-full min-w-0 box-border bg-[#141414] border border-neutral-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
                         </div>
                     </div>
 
@@ -1188,9 +1214,9 @@
                             <span data-i18n="refund_rate_label" class="text-neutral-400 font-medium">Rate Refund</span>
                             <span id="refundRateDisplay" class="font-bold text-amber-400">-</span>
                         </div>
-                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-neutral-800">
-                            <span data-i18n="refund_result_label" class="text-xs sm:text-sm font-semibold text-neutral-200">Hasil Refund</span>
-                            <span id="refundResultDisplay" class="text-xl sm:text-2xl font-bold text-brand-red">-</span>
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-neutral-800 min-w-0">
+                            <span data-i18n="refund_result_label" class="text-xs sm:text-sm font-semibold text-neutral-200 shrink-0">Hasil Refund</span>
+                            <span id="refundResultDisplay" class="text-xl sm:text-2xl font-bold text-brand-red break-words min-w-0 text-right">-</span>
                         </div>
                         <p id="refundBreakdownNote" class="text-[11px] text-neutral-400 leading-relaxed pt-1"></p>
                     </div>
@@ -1205,7 +1231,7 @@
                 </div>
 
                 <!-- Keterangan Rate Refund -->
-                <div class="lg:col-span-5 card-dark rounded-[22px] p-4 sm:p-6 space-y-3.5">
+                <div class="lg:col-span-5 min-w-0 w-full card-dark rounded-[22px] p-3.5 sm:p-6 space-y-3.5">
                     <h3 data-i18n="refund_info_title" class="text-sm sm:text-base font-bold text-white">Keterangan Rate Refund</h3>
                     <div class="space-y-2.5 text-xs sm:text-sm">
                         <div class="bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-1">
@@ -1245,75 +1271,45 @@
                 <p data-i18n="contact_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Pilih kontak admin, grup resmi, atau media sosial kami di bawah ini</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
                 <a href="https://wa.me/6288287606169" target="_blank" rel="noopener noreferrer"
-                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                        </span>
-                        <div class="min-w-0">
-                            <p data-i18n="wa_opt_main" class="text-sm sm:text-base font-bold text-white truncate">WhatsApp Utama</p>
-                            <p data-i18n="contact_wa_main_desc" class="text-xs text-neutral-400 truncate mt-0.5">Chat langsung dengan admin utama</p>
-                        </div>
-                    </div>
-                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    class="card-dark product-card-interactive rounded-[20px] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[116px] sm:min-h-[132px] group">
+                    <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+                    </span>
+                    <p data-i18n="wa_opt_main" class="text-xs sm:text-base font-bold text-white leading-snug">WhatsApp Utama</p>
                 </a>
 
                 <a href="https://wa.me/6287882523536" target="_blank" rel="noopener noreferrer"
-                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                        </span>
-                        <div class="min-w-0">
-                            <p data-i18n="wa_opt_backup" class="text-sm sm:text-base font-bold text-white truncate">WhatsApp Cadangan</p>
-                            <p data-i18n="contact_wa_backup_desc" class="text-xs text-neutral-400 truncate mt-0.5">Alternatif jika WhatsApp utama sibuk</p>
-                        </div>
-                    </div>
-                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    class="card-dark product-card-interactive rounded-[20px] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[116px] sm:min-h-[132px] group">
+                    <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+                    </span>
+                    <p data-i18n="wa_opt_backup" class="text-xs sm:text-base font-bold text-white leading-snug">WhatsApp Cadangan</p>
                 </a>
 
                 <a href="https://chat.whatsapp.com/J5eVKrL5oR9I3UwfaRbNhh" target="_blank" rel="noopener noreferrer"
-                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
-                        </span>
-                        <div class="min-w-0">
-                            <p data-i18n="wa_opt_group_main" class="text-sm sm:text-base font-bold text-white truncate">Grup Utama</p>
-                            <p data-i18n="contact_group_main_desc" class="text-xs text-neutral-400 truncate mt-0.5">Bergabung ke grup resmi utama</p>
-                        </div>
-                    </div>
-                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    class="card-dark product-card-interactive rounded-[20px] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[116px] sm:min-h-[132px] group">
+                    <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+                    </span>
+                    <p data-i18n="wa_opt_group_main" class="text-xs sm:text-base font-bold text-white leading-snug">Grup Utama</p>
                 </a>
 
                 <a href="https://chat.whatsapp.com/CaqCgkp8JpZFdkXiveXKgF?s=cl&p=a&mlu=4" target="_blank" rel="noopener noreferrer"
-                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
-                        </span>
-                        <div class="min-w-0">
-                            <p data-i18n="wa_opt_group_backup" class="text-sm sm:text-base font-bold text-white truncate">Grup Cadangan</p>
-                            <p data-i18n="contact_group_backup_desc" class="text-xs text-neutral-400 truncate mt-0.5">Bergabung ke grup resmi cadangan</p>
-                        </div>
-                    </div>
-                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    class="card-dark product-card-interactive rounded-[20px] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[116px] sm:min-h-[132px] group">
+                    <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+                    </span>
+                    <p data-i18n="wa_opt_group_backup" class="text-xs sm:text-base font-bold text-white leading-snug">Grup Cadangan</p>
                 </a>
 
                 <a href="https://www.instagram.com/apkprem_netplikun" target="_blank" rel="noopener noreferrer"
-                    class="card-dark product-card-interactive rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 group sm:col-span-2">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <span class="w-11 h-11 rounded-2xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324Zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
-                        </span>
-                        <div class="min-w-0">
-                            <p class="text-sm sm:text-base font-bold text-white truncate"><span data-i18n="contact_ig_label">Instagram</span> <span class="text-xs font-medium text-neutral-400">@apkprem_netplikun</span></p>
-                            <p data-i18n="contact_ig_desc" class="text-xs text-neutral-400 truncate mt-0.5">Ikuti info &amp; promo terbaru</p>
-                        </div>
-                    </div>
-                    <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    class="card-dark product-card-interactive rounded-[20px] p-4 sm:p-5 flex items-center justify-center gap-3 col-span-2 group">
+                    <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324Zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+                    </span>
+                    <p data-i18n="contact_ig_label" class="text-xs sm:text-base font-bold text-white leading-snug">Instagram</p>
                 </a>
             </div>
         </section>
@@ -1336,7 +1332,7 @@
             </a>
         </div>
         <div>&copy; 2026 <span id="footerBrandName">Netplikun Premium</span></div>
-        <div class="text-[11px] text-neutral-500/80">v2.0.0</div>
+        <div class="text-[11px] text-neutral-500/80">v2.0.1</div>
     </footer>
 
     <!-- Modal Pop-Up Besar: Tutorial Menambahkan Aplikasi Netplikun (Android & iPhone) -->
@@ -2036,7 +2032,7 @@
 
             <div class="pt-3 border-t border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
                 <span>Netplikun Premium</span>
-                <span>v2.0.0</span>
+                <span>v2.0.1</span>
             </div>
         </aside>
     </div>
