@@ -634,8 +634,28 @@
             background-color: #F5F5F7 !important;
         }
         html.light-mode .bg-\[\#1E1E1E\],
-        html.light-mode .bg-\[\#222222\] {
+        html.light-mode .bg-\[\#222222\],
+        html.light-mode .bg-\[\#1A1A1A\],
+        html.light-mode .bg-\[\#1B1B1B\] {
             background-color: #FFFFFF !important;
+        }
+        html.light-mode #btnNavMenu {
+            background-color: transparent !important;
+            color: #424245 !important;
+        }
+        html.light-mode #btnNavMenu:hover {
+            background-color: #E8E8ED !important;
+            color: #1D1D1F !important;
+        }
+        @media (min-width: 640px) {
+            html.light-mode #btnNavMenu {
+                background-color: #E8E8ED !important;
+                border-color: #D2D2D7 !important;
+                color: #1D1D1F !important;
+            }
+            html.light-mode #btnNavMenu:hover {
+                background-color: #DCDCE2 !important;
+            }
         }
         html.light-mode .bg-neutral-900,
         html.light-mode .bg-neutral-900\/70 {
@@ -774,6 +794,39 @@
         }
         html.light-mode input[type="date"] {
             color-scheme: light;
+        }
+        .refund-label-buy {
+            color: #34D399 !important;
+        }
+        html.light-mode .refund-label-buy {
+            color: #059669 !important;
+        }
+        .refund-label-issue {
+            color: #F87171 !important;
+        }
+        html.light-mode .refund-label-issue {
+            color: #DC2626 !important;
+        }
+        .refund-edit-active {
+            border-color: #E50914 !important;
+            background-color: rgba(229, 9, 20, 0.06) !important;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.18) !important;
+        }
+        html.light-mode .refund-edit-active {
+            border-color: #E50914 !important;
+            background-color: #FFFFFF !important;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.14) !important;
+        }
+        .refund-pencil-active {
+            background-color: rgba(229, 9, 20, 0.16) !important;
+            color: #E50914 !important;
+            box-shadow: 0 0 0 1px rgba(229, 9, 20, 0.4);
+            transform: scale(1.06);
+        }
+        html.light-mode .refund-pencil-active {
+            background-color: rgba(229, 9, 20, 0.12) !important;
+            color: #DC2626 !important;
+            box-shadow: 0 0 0 1px rgba(229, 9, 20, 0.35);
         }
         input[type="date"] {
             color-scheme: dark;
@@ -1214,25 +1267,53 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div class="min-w-0 overflow-hidden">
-                            <label data-i18n="refund_buy_date" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Tanggal Beli</label>
+                            <label class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase mb-1.5 refund-label-buy">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                                <span data-i18n="refund_buy_date">Tanggal Beli</span>
+                            </label>
                             <input type="date" id="refundBuyDate" onchange="calculateRefundResult()"
-                                class="block w-full max-w-full min-w-0 box-border bg-[#141414] border border-neutral-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
+                                class="block w-full max-w-full min-w-0 box-border bg-[#141414] border border-neutral-700 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#E50914]">
                         </div>
                         <div class="min-w-0 overflow-hidden">
-                            <label data-i18n="refund_issue_date" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Tanggal Bermasalah</label>
+                            <label class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase mb-1.5 refund-label-issue">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>
+                                <span data-i18n="refund_issue_date">Tanggal Bermasalah</span>
+                            </label>
                             <input type="date" id="refundIssueDate" onchange="calculateRefundResult()"
-                                class="block w-full max-w-full min-w-0 box-border bg-[#141414] border border-neutral-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914]">
+                                class="block w-full max-w-full min-w-0 box-border bg-[#141414] border border-neutral-700 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#E50914]">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div class="bg-[#141414] border border-neutral-800 rounded-xl px-3.5 py-2.5">
-                            <p data-i18n="refund_warranty_label" class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Durasi Garansi</p>
-                            <p id="refundWarrantyDisplay" class="text-sm sm:text-base font-bold text-white mt-0.5">-</p>
+                        <div class="min-w-0">
+                            <label for="refundWarrantyInput" data-i18n="refund_warranty_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Durasi Garansi</label>
+                            <div id="refundWarrantyBox" class="flex items-center gap-2 bg-[#141414] border border-neutral-700 focus-within:border-[#E50914] rounded-xl px-3.5 py-2 transition opacity-55 cursor-not-allowed">
+                                <input type="text" id="refundWarrantyInput" inputmode="numeric" autocomplete="off" spellcheck="false" disabled readonly
+                                    oninput="onRefundManualEdit('warranty')" onblur="finishRefundManualEdit('warranty')" onkeydown="if(event.key==='Enter'){this.blur();}" placeholder="-"
+                                    class="w-full min-w-0 bg-transparent text-sm sm:text-base font-bold text-white placeholder-neutral-500 focus:outline-none disabled:cursor-not-allowed">
+                                <span id="refundWarrantyUnitLabel" class="text-xs font-semibold text-neutral-400 shrink-0">Hari</span>
+                                <button type="button" id="btnEditRefundWarranty" onmousedown="event.preventDefault()" onclick="toggleRefundManualEdit('warranty')" disabled title="Edit Durasi Garansi" aria-label="Edit Durasi Garansi"
+                                    class="w-7 h-7 rounded-lg flex items-center justify-center text-neutral-400 hover:text-white hover:bg-neutral-800/80 transition active:scale-90 shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
-                        <div class="bg-[#141414] border border-neutral-800 rounded-xl px-3.5 py-2.5">
-                            <p data-i18n="refund_price_label" class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Harga Beli</p>
-                            <p id="refundPriceDisplay" class="text-sm sm:text-base font-bold text-white mt-0.5">-</p>
+                        <div class="min-w-0">
+                            <label for="refundPriceInput" data-i18n="refund_price_label" class="block text-xs font-semibold text-neutral-300 uppercase mb-1.5">Harga Beli</label>
+                            <div id="refundPriceBox" class="flex items-center gap-1.5 bg-[#141414] border border-neutral-700 focus-within:border-[#E50914] rounded-xl px-3.5 py-2 transition opacity-55 cursor-not-allowed">
+                                <span id="refundPricePrefix" class="text-sm sm:text-base font-bold text-neutral-400 shrink-0">Rp</span>
+                                <input type="text" id="refundPriceInput" inputmode="decimal" autocomplete="off" spellcheck="false" disabled readonly
+                                    oninput="onRefundManualEdit('price')" onblur="finishRefundManualEdit('price')" onkeydown="if(event.key==='Enter'){this.blur();}" placeholder="-"
+                                    class="w-full min-w-0 bg-transparent text-sm sm:text-base font-bold text-white placeholder-neutral-500 focus:outline-none disabled:cursor-not-allowed">
+                                <button type="button" id="btnEditRefundPrice" onmousedown="event.preventDefault()" onclick="toggleRefundManualEdit('price')" disabled title="Edit Harga Beli" aria-label="Edit Harga Beli"
+                                    class="w-7 h-7 rounded-lg flex items-center justify-center text-neutral-400 hover:text-white hover:bg-neutral-800/80 transition active:scale-90 shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -1416,30 +1497,12 @@
                 <p data-i18n="contact_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Pilih kontak admin, grup resmi, atau media sosial kami di bawah ini</p>
             </div>
 
-            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-                <a href="https://wa.me/6288287606169" target="_blank" rel="noopener noreferrer"
-                    class="dash-tile-emerald product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] group shadow-sm">
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-xl">
+                <button type="button" onclick="openWaContactModal()"
+                    class="dash-tile-emerald product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] group shadow-sm cursor-pointer">
                     <svg class="w-11 h-11 sm:w-12 sm:h-12 text-emerald-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                    <p data-i18n="wa_opt_main" class="text-xs sm:text-base font-bold text-white leading-snug">WhatsApp Utama</p>
-                </a>
-
-                <a href="https://wa.me/6287882523536" target="_blank" rel="noopener noreferrer"
-                    class="dash-tile-emerald product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] group shadow-sm">
-                    <svg class="w-11 h-11 sm:w-12 sm:h-12 text-emerald-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                    <p data-i18n="wa_opt_backup" class="text-xs sm:text-base font-bold text-white leading-snug">WhatsApp Cadangan</p>
-                </a>
-
-                <a href="https://chat.whatsapp.com/J5eVKrL5oR9I3UwfaRbNhh" target="_blank" rel="noopener noreferrer"
-                    class="dash-tile-emerald product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] group shadow-sm">
-                    <svg class="w-11 h-11 sm:w-12 sm:h-12 text-emerald-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
-                    <p data-i18n="wa_opt_group_main" class="text-xs sm:text-base font-bold text-white leading-snug">Grup Utama</p>
-                </a>
-
-                <a href="https://chat.whatsapp.com/CaqCgkp8JpZFdkXiveXKgF?s=cl&p=a&mlu=4" target="_blank" rel="noopener noreferrer"
-                    class="dash-tile-emerald product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] group shadow-sm">
-                    <svg class="w-11 h-11 sm:w-12 sm:h-12 text-emerald-400 shrink-0 transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
-                    <p data-i18n="wa_opt_group_backup" class="text-xs sm:text-base font-bold text-white leading-snug">Grup Cadangan</p>
-                </a>
+                    <p class="text-xs sm:text-base font-bold text-white leading-snug">WhatsApp</p>
+                </button>
 
                 <a href="https://www.instagram.com/apkprem_netplikun" target="_blank" rel="noopener noreferrer"
                     class="dash-tile-pink product-card-interactive rounded-[22px] p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[132px] sm:min-h-[156px] group shadow-sm">
@@ -1452,22 +1515,8 @@
 
     <!-- Footer -->
     <footer class="relative z-10 border-t border-neutral-800 py-6 px-4 text-center text-xs text-neutral-500 space-y-1">
-        <div class="flex items-center justify-center gap-3 pb-2.5">
-            <button type="button" onclick="openWaContactModal()" aria-label="WhatsApp Netplikun" title="WhatsApp"
-                class="w-10 h-10 rounded-full bg-[#1E1E1E] border border-neutral-700/80 hover:border-emerald-500/60 hover:bg-emerald-500/10 text-emerald-400 flex items-center justify-center transition-all duration-200 active:scale-90 shadow-sm cursor-pointer">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
-                </svg>
-            </button>
-            <a href="https://www.instagram.com/apkprem_netplikun" target="_blank" rel="noopener noreferrer" aria-label="Instagram @apkprem_netplikun" title="Instagram"
-                class="w-10 h-10 rounded-full bg-[#1E1E1E] border border-neutral-700/80 hover:border-pink-500/60 hover:bg-pink-500/10 text-pink-400 flex items-center justify-center transition-all duration-200 active:scale-90 shadow-sm">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324Zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/>
-                </svg>
-            </a>
-        </div>
         <div>&copy; 2026 <span id="footerBrandName">Netplikun Premium</span></div>
-        <div class="text-[11px] text-neutral-500/80">v2.0.4</div>
+        <div class="text-[11px] text-neutral-500/80">v2.1.0</div>
     </footer>
 
     <!-- Modal Pop-Up Besar: Tutorial Menambahkan Aplikasi Netplikun (Android & iPhone) -->
@@ -2167,7 +2216,7 @@
 
             <div class="pt-3 border-t border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
                 <span>Netplikun Premium</span>
-                <span>v2.0.4</span>
+                <span>v2.1.0</span>
             </div>
         </aside>
     </div>
@@ -6975,17 +7024,92 @@
             window.calculateRefundResult();
         };
 
+        let refundWarrantyEdited = false;
+        let refundPriceEdited = false;
+        let lastRefundVariantKey = '';
+        let lastRefundCurrency = currentCurrency || 'IDR';
+
+        window.toggleRefundManualEdit = function(field) {
+            const product = products.find(p => p.id === selectedRefundProductId);
+            const variant = (product && Array.isArray(product.variants) && selectedRefundVariantIdx !== null)
+                ? product.variants[selectedRefundVariantIdx]
+                : null;
+            if (!product || !variant) return;
+
+            const input = document.getElementById(field === 'warranty' ? 'refundWarrantyInput' : 'refundPriceInput');
+            const box = document.getElementById(field === 'warranty' ? 'refundWarrantyBox' : 'refundPriceBox');
+            const btn = document.getElementById(field === 'warranty' ? 'btnEditRefundWarranty' : 'btnEditRefundPrice');
+            if (!input || input.disabled) return;
+
+            if (!input.readOnly) {
+                input.blur();
+                window.finishRefundManualEdit(field);
+                return;
+            }
+
+            input.readOnly = false;
+            if (box) box.classList.add('refund-edit-active');
+            if (btn) btn.classList.add('refund-pencil-active');
+            input.focus();
+            input.select();
+        };
+
+        window.finishRefundManualEdit = function(field) {
+            const input = document.getElementById(field === 'warranty' ? 'refundWarrantyInput' : 'refundPriceInput');
+            const box = document.getElementById(field === 'warranty' ? 'refundWarrantyBox' : 'refundPriceBox');
+            const btn = document.getElementById(field === 'warranty' ? 'btnEditRefundWarranty' : 'btnEditRefundPrice');
+            if (input) input.readOnly = true;
+            if (box) box.classList.remove('refund-edit-active');
+            if (btn) btn.classList.remove('refund-pencil-active');
+        };
+
+        window.onRefundManualEdit = function(field) {
+            if (field === 'warranty') {
+                const input = document.getElementById('refundWarrantyInput');
+                if (input) {
+                    const cleaned = input.value.replace(/\D/g, '');
+                    if (input.value !== cleaned) input.value = cleaned;
+                }
+                refundWarrantyEdited = true;
+            }
+            if (field === 'price') {
+                const input = document.getElementById('refundPriceInput');
+                if (input) {
+                    let cleaned = input.value;
+                    if (currentCurrency === 'USD') {
+                        cleaned = cleaned.replace(/,/g, '.').replace(/[^0-9.]/g, '');
+                        const parts = cleaned.split('.');
+                        if (parts.length > 2) cleaned = parts[0] + '.' + parts.slice(1).join('');
+                    } else {
+                        cleaned = cleaned.replace(/\D/g, '');
+                    }
+                    if (input.value !== cleaned) input.value = cleaned;
+                }
+                refundPriceEdited = true;
+            }
+            window.calculateRefundResult();
+        };
+
         window.calculateRefundResult = function() {
             const buyInput = document.getElementById('refundBuyDate');
             const issueInput = document.getElementById('refundIssueDate');
-            const warrantyEl = document.getElementById('refundWarrantyDisplay');
-            const priceEl = document.getElementById('refundPriceDisplay');
+            const warrantyBox = document.getElementById('refundWarrantyBox');
+            const warrantyInput = document.getElementById('refundWarrantyInput');
+            const warrantyUnitEl = document.getElementById('refundWarrantyUnitLabel');
+            const btnEditWarranty = document.getElementById('btnEditRefundWarranty');
+            const priceBox = document.getElementById('refundPriceBox');
+            const priceInput = document.getElementById('refundPriceInput');
+            const pricePrefixEl = document.getElementById('refundPricePrefix');
+            const btnEditPrice = document.getElementById('btnEditRefundPrice');
             const rateEl = document.getElementById('refundRateDisplay');
             const resultEl = document.getElementById('refundResultDisplay');
             const noteEl = document.getElementById('refundBreakdownNote');
             const btnWa = document.getElementById('btnSendRefundWa');
 
             const isEn = currentLang === 'en';
+            if (warrantyUnitEl) warrantyUnitEl.textContent = isEn ? 'Days' : 'Hari';
+            if (pricePrefixEl) pricePrefixEl.textContent = currentCurrency === 'USD' ? '$' : 'Rp';
+
             const product = products.find(p => p.id === selectedRefundProductId);
             const variant = (product && Array.isArray(product.variants) && selectedRefundVariantIdx !== null)
                 ? product.variants[selectedRefundVariantIdx]
@@ -7000,8 +7124,31 @@
             };
 
             if (!product || !variant) {
-                if (warrantyEl) warrantyEl.textContent = '-';
-                if (priceEl) priceEl.textContent = '-';
+                lastRefundVariantKey = '';
+                refundWarrantyEdited = false;
+                refundPriceEdited = false;
+                if (warrantyInput) {
+                    warrantyInput.value = '';
+                    warrantyInput.disabled = true;
+                    warrantyInput.readOnly = true;
+                }
+                if (priceInput) {
+                    priceInput.value = '';
+                    priceInput.disabled = true;
+                    priceInput.readOnly = true;
+                }
+                if (btnEditWarranty) {
+                    btnEditWarranty.disabled = true;
+                    btnEditWarranty.classList.remove('refund-pencil-active');
+                    if (warrantyBox) warrantyBox.classList.remove('refund-edit-active');
+                }
+                if (btnEditPrice) {
+                    btnEditPrice.disabled = true;
+                    btnEditPrice.classList.remove('refund-pencil-active');
+                    if (priceBox) priceBox.classList.remove('refund-edit-active');
+                }
+                if (warrantyBox) warrantyBox.classList.add('opacity-55', 'cursor-not-allowed');
+                if (priceBox) priceBox.classList.add('opacity-55', 'cursor-not-allowed');
                 if (rateEl) rateEl.textContent = '-';
                 setRefundResultText('-', false);
                 if (noteEl) {
@@ -7014,16 +7161,55 @@
                 return;
             }
 
-            const warrantyDays = inferVariantWarrantyDays(variant);
-            const priceIdr = Math.max(0, Number(variant.price) || 0);
-            const priceFormatted = currentCurrency === 'USD'
-                ? formatUsdPrice(priceIdr)
-                : 'Rp' + priceIdr.toLocaleString('id-ID');
+            if (warrantyInput) warrantyInput.disabled = false;
+            if (priceInput) priceInput.disabled = false;
+            if (btnEditWarranty) btnEditWarranty.disabled = false;
+            if (btnEditPrice) btnEditPrice.disabled = false;
+            if (warrantyBox) warrantyBox.classList.remove('opacity-55', 'cursor-not-allowed');
+            if (priceBox) priceBox.classList.remove('opacity-55', 'cursor-not-allowed');
 
-            if (warrantyEl) {
-                warrantyEl.textContent = isEn ? `${warrantyDays} Days` : `${warrantyDays} Hari`;
+            const variantKey = `${product.id}::${selectedRefundVariantIdx}`;
+            const baseWarrantyDays = inferVariantWarrantyDays(variant);
+            const basePriceIdr = Math.max(0, Number(variant.price) || 0);
+            const basePriceUsdStr = (getUsdCents(basePriceIdr) / 100).toFixed(2);
+
+            if (variantKey !== lastRefundVariantKey) {
+                lastRefundVariantKey = variantKey;
+                lastRefundCurrency = currentCurrency;
+                refundWarrantyEdited = false;
+                refundPriceEdited = false;
+                if (warrantyInput) {
+                    warrantyInput.value = String(baseWarrantyDays);
+                    warrantyInput.readOnly = true;
+                }
+                if (priceInput) {
+                    priceInput.value = currentCurrency === 'USD' ? basePriceUsdStr : String(basePriceIdr);
+                    priceInput.readOnly = true;
+                }
+                if (btnEditWarranty) btnEditWarranty.classList.remove('refund-pencil-active');
+                    if (warrantyBox) warrantyBox.classList.remove('refund-edit-active');
+                if (btnEditPrice) btnEditPrice.classList.remove('refund-pencil-active');
+                    if (priceBox) priceBox.classList.remove('refund-edit-active');
+            } else if (lastRefundCurrency !== currentCurrency) {
+                lastRefundCurrency = currentCurrency;
+                refundPriceEdited = false;
+                if (priceInput) {
+                    priceInput.value = currentCurrency === 'USD' ? basePriceUsdStr : String(basePriceIdr);
+                    priceInput.readOnly = true;
+                }
+                if (btnEditPrice) btnEditPrice.classList.remove('refund-pencil-active');
+                    if (priceBox) priceBox.classList.remove('refund-edit-active');
             }
-            if (priceEl) priceEl.textContent = priceFormatted;
+
+            const rawWarranty = warrantyInput ? warrantyInput.value.trim() : '';
+            const warrantyDays = rawWarranty === '' ? 0 : Math.max(0, Math.floor(Number(rawWarranty) || 0));
+            const rawPrice = priceInput ? priceInput.value.trim() : '';
+            const enteredPrice = rawPrice === '' ? 0 : Math.max(0, Number(rawPrice) || 0);
+            const priceIdr = Math.round(enteredPrice);
+            const priceUsdCents = Math.round(enteredPrice * 100);
+            const priceFormatted = currentCurrency === 'USD'
+                ? formatUsdFromCents(priceUsdCents)
+                : 'Rp' + priceIdr.toLocaleString('id-ID');
 
             const buyStr = buyInput ? buyInput.value : '';
             const issueStr = issueInput ? issueInput.value : '';
@@ -7077,8 +7263,7 @@
             const remainingDays = Math.max(0, warrantyDays - diffDays);
             let refundFormatted = '';
             if (currentCurrency === 'USD') {
-                const usdCents = getUsdCents(priceIdr);
-                const refundCents = remainingDays > 0 ? Math.round(usdCents * (remainingDays / warrantyDays) * rate) : 0;
+                const refundCents = remainingDays > 0 ? Math.round(priceUsdCents * (remainingDays / warrantyDays) * rate) : 0;
                 refundFormatted = formatUsdFromCents(refundCents);
             } else {
                 const refundIdr = remainingDays > 0 ? Math.round(priceIdr * (remainingDays / warrantyDays) * rate) : 0;
