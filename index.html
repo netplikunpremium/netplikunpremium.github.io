@@ -7048,12 +7048,22 @@
             if (!instant && !fromPopState && window.history && typeof window.history.pushState === 'function') {
                 try {
                     if (nextView !== 'dashboard') {
-                        if (prevView === 'dashboard') {
+                        if (!userActivatedGuardReady) {
+                            window.history.replaceState({ netplikunGuard: 'exit-sentinel' }, '', window.location.href);
+                            window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
+                            window.history.pushState({ netplikunView: nextView }, '', window.location.href);
+                            userActivatedGuardReady = true;
+                        } else if (prevView === 'dashboard') {
                             window.history.pushState({ netplikunView: nextView }, '', window.location.href);
                         } else {
                             window.history.replaceState({ netplikunView: nextView }, '', window.location.href);
                         }
                     } else if (prevView !== 'dashboard') {
+                        // Jika klik tombol "Kembali ke Dashboard" di UI, pop 1 entri sub-halaman agar stack tetap bersih
+                        if (window.history.state && window.history.state.netplikunView === prevView) {
+                            window.history.back();
+                            return;
+                        }
                         window.history.replaceState({ netplikunView: 'dashboard' }, '', window.location.href);
                     }
                 } catch (_) {}
@@ -8441,6 +8451,24 @@
         renderGeneralTermsList();
         renderRefundDestinationUI();
         let allowAppExit = false;
+        let userActivatedGuardReady = false;
+        let exitHintToastTimer = null;
+
+        function showExitHintToast(message) {
+            let toast = document.getElementById('exitAppHintToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'exitAppHintToast';
+                toast.className = 'fixed left-1/2 -translate-x-1/2 bottom-6 z-[90] px-4 py-2.5 rounded-full bg-neutral-900/95 border border-neutral-700 text-white text-xs font-medium shadow-xl backdrop-blur-md transition-opacity duration-200 pointer-events-none whitespace-nowrap';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            if (exitHintToastTimer) clearTimeout(exitHintToastTimer);
+            exitHintToastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2600);
+        }
 
         window.openExitAppConfirmModal = function() {
             const isEn = currentLang === 'en';
@@ -8459,19 +8487,31 @@
 
         window.closeExitAppConfirmModal = function() {
             hideModal('exitAppConfirmModal');
+            // Saat klik Batal (ada interaksi user), pasang lagi guard Dashboard agar Back berikutnya kembali bertanya
+            if (window.history && typeof window.history.pushState === 'function') {
+                try {
+                    if (!window.history.state || window.history.state.netplikunGuard === 'exit-sentinel') {
+                        window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
+                        userActivatedGuardReady = true;
+                    }
+                } catch (_) {}
+            }
         };
 
         window.confirmExitApp = function() {
             allowAppExit = true;
             hideModal('exitAppConfirmModal');
-            try {
-                window.history.go(-2);
-            } catch (_) {
-                window.history.back();
-            }
+            // Posisi history sudah di index 0 (exit-sentinel), jadi langsung tutup PWA / kembali keluar secara sinkron dalam klik user
+            try { window.close(); } catch (_) {}
+            try { window.history.back(); } catch (_) {}
+            // Fallback jika dibuka di tab root browser yang memblokir window.close() secara keamanan:
+            // posisi history sudah di dasar, sehingga 1x tekan tombol Back HP langsung keluar aplikasi
             setTimeout(() => {
-                try { window.close(); } catch (_) {}
-            }, 120);
+                if (!document.hidden) {
+                    const isEn = currentLang === 'en';
+                    showExitHintToast(isEn ? 'Press Back once more to exit' : 'Tekan tombol Back sekali lagi untuk keluar');
+                }
+            }, 280);
         };
 
         (function initViewAndAndroidBackNavigation() {
@@ -8501,16 +8541,27 @@
                 } catch (_) {}
             }
 
+            // Chrome/Android menandai pushState sebelum sentuhan user sebagai skippable;
+            // pasang guard ber-aktivasi user tepat pada sentuhan pertama di layar
+            const seedUserActivatedGuard = () => {
+                if (userActivatedGuardReady) return;
+                userActivatedGuardReady = true;
+                if (window.history && typeof window.history.pushState === 'function') {
+                    try {
+                        window.history.replaceState({ netplikunGuard: 'exit-sentinel' }, '', window.location.href);
+                        window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
+                        if (activeAppView !== 'dashboard') {
+                            window.history.pushState({ netplikunView: activeAppView }, '', window.location.href);
+                        }
+                    } catch (_) {}
+                }
+            };
+            window.addEventListener('pointerdown', seedUserActivatedGuard, { capture: true, once: true, passive: true });
+            window.addEventListener('touchstart', seedUserActivatedGuard, { capture: true, once: true, passive: true });
+            window.addEventListener('keydown', seedUserActivatedGuard, { capture: true, once: true, passive: true });
+
             window.addEventListener('popstate', () => {
                 if (allowAppExit) return;
-
-                // Jika modal konfirmasi keluar sedang terbuka, tombol Back menutupnya (batal keluar)
-                const exitModal = document.getElementById('exitAppConfirmModal');
-                if (exitModal && !exitModal.classList.contains('hidden')) {
-                    window.closeExitAppConfirmModal();
-                    try { window.history.pushState({ netplikunView: activeAppView }, '', window.location.href); } catch (_) {}
-                    return;
-                }
 
                 // Tutup side drawer jika sedang terbuka
                 const sideNav = document.getElementById('sideNavOverlay');
@@ -8537,19 +8588,12 @@
                 // Dari Katalog / Ketentuan / Refund / Kontak -> kembali ke Dashboard
                 if (activeAppView !== 'dashboard') {
                     window.switchAppView('dashboard', { fromPopState: true });
-                    // Pastikan guard Dashboard tetap aktif agar Back berikutnya memunculkan konfirmasi keluar
-                    try {
-                        if (!window.history.state || window.history.state.netplikunGuard === 'exit-sentinel') {
-                            window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
-                        }
-                    } catch (_) {}
                     return;
                 }
 
-                // Sedang di Dashboard -> tahan di aplikasi & tampilkan konfirmasi keluar
-                try {
-                    window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
-                } catch (_) {}
+                // Sedang di Dashboard -> JANGAN pushState dulu (biarkan di posisi exit-sentinel)
+                // sehingga klik Keluar atau tekan Back 1x lagi langsung keluar aplikasi,
+                // sementara klik Batal akan memasang kembali guard Dashboard.
                 window.openExitAppConfirmModal();
             });
         })();
