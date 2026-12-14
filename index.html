@@ -143,7 +143,46 @@
             background-color: var(--bg-header);
             -webkit-backdrop-filter: saturate(180%) blur(18px);
             backdrop-filter: saturate(180%) blur(18px);
-            transition: background-color 0.3s ease, border-color 0.3s ease;
+            transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        backdrop-filter 0.28s ease;
+        }
+        .site-header.is-scrolled {
+            background-color: rgba(22, 22, 24, 0.58) !important;
+            -webkit-backdrop-filter: saturate(200%) blur(28px);
+            backdrop-filter: saturate(200%) blur(28px);
+            border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), inset 0 -0.5px 0 rgba(255, 255, 255, 0.12);
+        }
+        html.light-mode .site-header.is-scrolled {
+            background-color: rgba(255, 255, 255, 0.62) !important;
+            -webkit-backdrop-filter: saturate(200%) blur(28px);
+            backdrop-filter: saturate(200%) blur(28px);
+            border-bottom-color: rgba(0, 0, 0, 0.09) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07), inset 0 -0.5px 0 rgba(255, 255, 255, 0.75);
+        }
+        /* Efek Glass Blur Progresif ala iPhone mulai dari area Badge Online/Sibuk/Offline ke Header */
+        #topScrollGlassVeil {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 58px;
+            z-index: 36;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(to bottom, rgba(20, 20, 22, 0.56) 0%, rgba(20, 20, 22, 0.28) 52%, rgba(20, 20, 22, 0) 100%);
+            -webkit-backdrop-filter: saturate(190%) blur(20px);
+            backdrop-filter: saturate(190%) blur(20px);
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.82) 48%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.82) 48%, transparent 100%);
+            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #topScrollGlassVeil.is-scrolled {
+            opacity: 1;
+        }
+        html.light-mode #topScrollGlassVeil {
+            background: linear-gradient(to bottom, rgba(245, 245, 247, 0.68) 0%, rgba(245, 245, 247, 0.34) 52%, rgba(245, 245, 247, 0) 100%);
         }
 
         .brand-red { background-color: #E50914; }
@@ -918,7 +957,7 @@
     </script>
 
     <!-- Navbar -->
-    <header class="site-header sticky top-0 z-40 border-b border-neutral-800">
+    <header class="site-header fixed top-0 left-0 right-0 z-40 border-b border-neutral-800">
         <div class="max-w-6xl mx-auto px-2 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-2">
             <div class="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 overflow-hidden">
                 <!-- Tombol Menu Garis Tiga (Kecil di Paling Pojok Kiri) -->
@@ -929,44 +968,38 @@
                     </svg>
                 </button>
                 <!-- Logo Toko 1:1 (Langsung tampil sesuai logo utama tanpa berkedip) -->
-                <div class="w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 sm:w-11 sm:h-11 aspect-square rounded-lg sm:rounded-xl bg-[#222222] border border-neutral-700 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+                <div class="w-8 h-8 sm:w-11 sm:h-11 aspect-square rounded-lg sm:rounded-xl bg-[#222222] border border-neutral-700 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
                     <img id="navLogoImg" src="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg" alt="Logo Toko" class="w-full h-full object-cover">
                 </div>
                 <div class="min-w-0 flex-1 overflow-hidden">
-                    <div class="flex items-center gap-1 min-[390px]:gap-1.5 sm:gap-2 min-w-0">
-                        <h1 class="text-[11px] min-[390px]:text-[12.5px] sm:text-xl font-bold tracking-tight text-white leading-tight truncate min-w-0">
-                            <span id="navTitleMain">NETPLIKUN</span><span id="navTitleAccent" class="text-brand-red"> PREMIUM</span>
-                        </h1>
-                        <span id="navStatusBadge" class="hidden inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-[1px] sm:py-0.5 rounded-full border text-[9px] min-[390px]:text-[10px] sm:text-xs font-semibold tracking-tight leading-none shrink-0">
-                            <span id="navStatusDot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0"></span>
-                            <span id="navStatusLabel">Online</span>
-                        </span>
-                    </div>
-                    <p id="navSubtitle" class="text-[9.5px] min-[390px]:text-[10px] sm:text-xs text-neutral-400 truncate leading-tight mt-0.5">Layanan Digital Aplikasi Premium</p>
+                    <h1 class="text-[13px] min-[390px]:text-sm sm:text-xl font-bold tracking-tight text-white leading-tight truncate">
+                        <span id="navTitleMain">NETPLIKUN</span><span id="navTitleAccent" class="text-brand-red"> PREMIUM</span>
+                    </h1>
+                    <p id="navSubtitle" class="text-[10px] sm:text-xs text-neutral-400 truncate leading-tight mt-0.5">Layanan Digital Aplikasi Premium</p>
                 </div>
             </div>
 
             <!-- Kontrol Kanan: Bahasa EN/ID + Mode Dark/Light + Ikon Gembok Admin -->
             <div class="flex items-center gap-1 sm:gap-2 shrink-0">
                 <button id="btnLangToggle" type="button" onclick="toggleLanguage()" title="Switch to English / Bahasa Indonesia" aria-label="Ganti Bahasa"
-                    class="w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-[10px] min-[390px]:text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm cursor-pointer">
+                    class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm cursor-pointer">
                     <span id="langToggleLabel">ID</span>
                 </button>
 
                 <button id="btnThemeToggle" type="button" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" aria-label="Ganti Tema"
-                    class="w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
+                    class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
                     <!-- Matahari (saat Dark Mode) -->
-                    <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="hidden h-3.5 w-3.5 min-[390px]:h-4 min-[390px]:w-4 sm:h-[18px] sm:w-[18px] text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="hidden h-4 w-4 sm:h-[18px] sm:w-[18px] text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                     <!-- Bulan (saat Light Mode) -->
-                    <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 min-[390px]:h-4 min-[390px]:w-4 sm:h-[18px] sm:w-[18px] text-neutral-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-[18px] sm:w-[18px] text-neutral-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
                     </svg>
                 </button>
 
                 <button id="btnAdminToggle" type="button" onclick="handleAdminAuth()" title="Masuk ke Administrasi" aria-label="Admin"
-                    class="relative w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
+                    class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm">
                     <svg id="iconLockClosed" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-[18px] sm:w-[18px] text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
@@ -987,6 +1020,20 @@
             </div>
         </div>
     </header>
+    <div id="headerSpacer" class="shrink-0 w-full" style="height: 56px;" aria-hidden="true"></div>
+
+    <!-- Lapisan Glass Blur Progresif Mulai Saat Menyentuh Area Online/Sibuk/Offline -->
+    <div id="topScrollGlassVeil" style="top: 56px;" aria-hidden="true"></div>
+
+    <!-- Badge Status Layanan Terpisah & Terkunci di Bawah Ikon Kunci/Admin (Tidak Ikut Ter-scroll) -->
+    <div id="floatingStatusWrap" class="hidden fixed left-0 right-0 z-[38] pointer-events-none" style="top: 62px;">
+        <div class="max-w-6xl mx-auto px-2 sm:px-4 flex justify-end">
+            <span id="navStatusBadge" class="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] sm:text-xs font-semibold tracking-tight leading-none shadow-md backdrop-blur-md shrink-0">
+                <span id="navStatusDot" class="w-2 h-2 rounded-full shrink-0"></span>
+                <span id="navStatusLabel">Online</span>
+            </span>
+        </div>
+    </div>
 
     <!-- Konten Utama -->
     <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-8">
@@ -4773,38 +4820,71 @@
                 banner.classList.add('hidden');
                 textEl.textContent = '';
             }
+            if (typeof positionFloatingStatusBadge === 'function') {
+                requestAnimationFrame(positionFloatingStatusBadge);
+            }
         }
 
+        function positionFloatingStatusBadge() {
+            const wrap = document.getElementById('floatingStatusWrap');
+            const veil = document.getElementById('topScrollGlassVeil');
+            const header = document.querySelector('header.site-header');
+            const spacer = document.getElementById('headerSpacer');
+            if (!header) return;
+            const h = header.offsetHeight || 56;
+            if (spacer) spacer.style.height = `${h}px`;
+            if (wrap) wrap.style.top = `${h + 8}px`;
+            if (veil) veil.style.top = `${h}px`;
+        }
+        function updateHeaderScrollGlass() {
+            const header = document.querySelector('header.site-header');
+            const veil = document.getElementById('topScrollGlassVeil');
+            const scrolled = (window.scrollY || document.documentElement.scrollTop || 0) > 6;
+            if (header) header.classList.toggle('is-scrolled', scrolled);
+            if (veil) veil.classList.toggle('is-scrolled', scrolled);
+        }
+        window.addEventListener('scroll', updateHeaderScrollGlass, { passive: true });
+        window.addEventListener('resize', positionFloatingStatusBadge);
+        window.addEventListener('load', () => {
+            positionFloatingStatusBadge();
+            updateHeaderScrollGlass();
+        });
+        positionFloatingStatusBadge();
+        updateHeaderScrollGlass();
+
         function renderStoreStatusBadge() {
-            const targets = [
-                { badge: document.getElementById('navStatusBadge'), dot: document.getElementById('navStatusDot'), label: document.getElementById('navStatusLabel') }
-            ];
+            const wrap = document.getElementById('floatingStatusWrap');
+            const badge = document.getElementById('navStatusBadge');
+            const dot = document.getElementById('navStatusDot');
+            const label = document.getElementById('navStatusLabel');
+            if (!wrap || !badge || !dot || !label) return;
+
             const enabled = Boolean(storeSettings && storeSettings.statusEnabled);
             const status = ['online', 'busy', 'offline'].includes(storeSettings && storeSettings.storeStatus)
                 ? storeSettings.storeStatus
                 : 'online';
 
-            const basePill = 'inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-[2px] sm:py-0.5 rounded-full border text-[9px] min-[390px]:text-[10px] sm:text-xs font-semibold tracking-tight leading-none shrink-0';
-            targets.forEach(({ badge, dot, label }) => {
-                if (!badge || !dot || !label) return;
-                if (!enabled) {
-                    badge.classList.add('hidden');
-                    return;
-                }
-                if (status === 'online') {
-                    badge.className = `status-pill-online ${basePill} bg-emerald-500/15 border-emerald-500/35 text-emerald-400`;
-                    dot.className = 'w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
-                    label.textContent = t('status_badge_online');
-                } else if (status === 'busy') {
-                    badge.className = `status-pill-busy ${basePill} bg-amber-500/15 border-amber-500/35 text-amber-400`;
-                    dot.className = 'w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 shrink-0';
-                    label.textContent = t('status_badge_busy');
-                } else {
-                    badge.className = `status-pill-offline ${basePill} bg-red-500/15 border-red-500/35 text-red-400`;
-                    dot.className = 'w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-red-500 shrink-0';
-                    label.textContent = t('status_badge_offline');
-                }
-            });
+            if (!enabled) {
+                wrap.classList.add('hidden');
+                return;
+            }
+
+            wrap.classList.remove('hidden');
+            const basePill = 'pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] sm:text-xs font-semibold tracking-tight leading-none shadow-md backdrop-blur-md shrink-0';
+            if (status === 'online') {
+                badge.className = `status-pill-online ${basePill} bg-[#14291E]/90 border-emerald-500/45 text-emerald-400`;
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
+                label.textContent = t('status_badge_online');
+            } else if (status === 'busy') {
+                badge.className = `status-pill-busy ${basePill} bg-[#2B2112]/90 border-amber-500/45 text-amber-400`;
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                label.textContent = t('status_badge_busy');
+            } else {
+                badge.className = `status-pill-offline ${basePill} bg-[#2C1416]/90 border-red-500/45 text-red-400`;
+                dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
+                label.textContent = t('status_badge_offline');
+            }
+            requestAnimationFrame(positionFloatingStatusBadge);
         }
 
         function applyStoreSettings() {
