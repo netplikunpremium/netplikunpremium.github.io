@@ -50,7 +50,7 @@
     <meta property="og:site_name" content="Netplikun Premium">
     <meta property="og:url" content="https://netplikunpremium.github.io/">
     <meta property="og:title" content="Netplikun Premium - Layanan Digital Aplikasi Premium">
-    <meta property="og:description" content="Layanan Digital Aplikasi Premium">
+    <meta property="og:description" content="Netplikun Premium adalah layanan digital aplikasi premium terpercaya dengan harga terjangkau, proses cepat, stok real-time, dan garansi penuh.">
     <meta property="og:image" content="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
     <meta property="og:image:secure_url" content="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -60,7 +60,7 @@
     <!-- Preview Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Netplikun Premium - Layanan Digital Aplikasi Premium">
-    <meta name="twitter:description" content="Layanan Digital Aplikasi Premium">
+    <meta name="twitter:description" content="Netplikun Premium adalah layanan digital aplikasi premium terpercaya dengan harga terjangkau, proses cepat, stok real-time, dan garansi penuh.">
     <meta name="twitter:image" content="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
 
     <!-- Default Mode Tema & Bahasa Mengikuti Pengaturan Perangkat Masing-Masing -->
@@ -1041,6 +1041,11 @@
     </div>
     <script>
         (function() {
+            if (/Googlebot|Google-InspectionTool|Storebot-Google|bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot/i.test(navigator.userAgent || '')) {
+                const elBot = document.getElementById('initialLoadOverlay');
+                if (elBot) elBot.classList.add('hidden');
+                return;
+            }
             const hideInitialLoader = () => {
                 const el = document.getElementById('initialLoadOverlay');
                 if (!el || el.dataset.dismissed) return;
@@ -1252,6 +1257,11 @@
                 </div>
             </div>
         </section>
+
+        <!-- Ringkasan SEO Singkat di Bagian Bawah Dashboard -->
+        <p data-i18n="dash_seo_desc" class="text-[11px] sm:text-xs text-neutral-500 leading-relaxed pt-3 border-t border-neutral-800/60">
+            Netplikun Premium menyediakan layanan digital aplikasi premium terpercaya seperti streaming, musik, desain, dan produktivitas dengan stok real-time, harga terjangkau, pembayaran QRIS/USDT, serta garansi penuh.
+        </p>
         </section>
 
         <!-- VIEW 1: KATALOG LAYANAN DIGITAL -->
@@ -2833,6 +2843,7 @@
                 product_details: 'Keterangan Produk',
                 install_title: 'Tambahkan Aplikasi',
                 install_subtitle: 'Pasang aplikasi untuk mempermudah akses dan dapat dibuka kapan saja',
+                dash_seo_desc: 'Netplikun Premium menyediakan layanan digital aplikasi premium terpercaya seperti streaming, musik, desain, dan produktivitas dengan stok real-time, harga terjangkau, pembayaran QRIS/USDT, serta garansi penuh.',
                 install_android_title: 'Cara Pemasangan di Android',
                 install_android_sub: 'Menggunakan Google Chrome',
                 install_iphone_title: 'Cara Pemasangan di iPhone (iOS)',
@@ -3115,6 +3126,7 @@
                 product_details: 'Product Details',
                 install_title: 'Add App',
                 install_subtitle: 'Install the app for easier access and open it anytime',
+                dash_seo_desc: 'Netplikun Premium provides trusted premium digital app services including streaming, music, design, and productivity with real-time stock, affordable prices, QRIS/USDT payments, and full warranty.',
                 install_android_title: 'How to Install on Android',
                 install_android_sub: 'Using Google Chrome',
                 install_iphone_title: 'How to Install on iPhone (iOS)',
