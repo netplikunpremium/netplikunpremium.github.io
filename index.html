@@ -1215,6 +1215,10 @@
             background-color: #E5E5EA !important;
             border-color: #D1D1D6 !important;
         }
+        html.light-mode #refundEwalletPrefix {
+            color: #1D1D1F !important;
+            border-color: #D1D1D6 !important;
+        }
 
         /* Floating Back & Status Pill - Solid iOS 18 Capsules */
         .floating-back-pill {
@@ -1841,12 +1845,13 @@
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                <div class="min-w-0">
-                                    <input type="text" id="refundAccountNumber" inputmode="numeric" oninput="clearRefundAccountError()" placeholder="Nomor Rekening"
+                                <div class="min-w-0 relative flex items-center">
+                                    <span id="refundEwalletPrefix" class="hidden absolute left-0 inset-y-0 px-3 flex items-center text-sm font-bold text-neutral-300 border-r border-neutral-700/80 select-none pointer-events-none">+62</span>
+                                    <input type="text" id="refundAccountNumber" inputmode="numeric" pattern="[0-9]*" autocomplete="off" oninput="handleRefundAccountNumberInput(this)" placeholder="Nomor Rekening"
                                         class="w-full bg-[#1A1A1A] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#E50914]">
                                 </div>
                                 <div class="min-w-0">
-                                    <input type="text" id="refundAccountHolder" oninput="clearRefundAccountError()" placeholder="Atas Nama"
+                                    <input type="text" id="refundAccountHolder" oninput="clearRefundAccountError()" placeholder="Atas Nama (Opsional)"
                                         class="w-full bg-[#1A1A1A] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#E50914]">
                                 </div>
                             </div>
@@ -1868,7 +1873,7 @@
                             <!-- Input UID Binance -->
                             <div id="refundUsdUidFields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                 <div class="min-w-0">
-                                    <input type="text" id="refundBinanceUid" inputmode="numeric" oninput="clearRefundAccountError()" placeholder="Masukkan UID Binance"
+                                    <input type="text" id="refundBinanceUid" inputmode="numeric" pattern="[0-9]*" autocomplete="off" oninput="handleRefundUidInput(this)" placeholder="Masukkan UID Binance"
                                         class="w-full bg-[#1A1A1A] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#E50914]">
                                 </div>
                                 <div class="min-w-0">
@@ -1903,6 +1908,11 @@
                                 </div>
                                 <input type="text" id="refundUsdtAddress" oninput="clearRefundAccountError()" placeholder="Masukkan Address USDT"
                                     class="w-full bg-[#1A1A1A] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#E50914]">
+                                <div id="refundUsdtMemoWrap" class="hidden space-y-1">
+                                    <input type="text" id="refundUsdtMemo" oninput="clearRefundAccountError()" placeholder="Memo / Tag (Opsional — wajib untuk Exchange)"
+                                        class="w-full bg-[#1A1A1A] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#E50914]">
+                                    <p id="refundUsdtMemoHint" class="text-[11px] text-neutral-400 leading-snug px-0.5">Isi Memo/Tag jika tujuan adalah exchange (Bybit, OKX, Indodax, dll). Kosongkan jika wallet pribadi.</p>
+                                </div>
                             </div>
                         </div>
 
@@ -2753,7 +2763,7 @@
             <div class="pt-2.5 border-t border-neutral-800 flex items-center justify-between gap-2">
                 <div class="flex flex-col leading-tight min-w-0">
                     <span class="text-[11px] font-medium text-neutral-400 truncate">Netplikun Premium</span>
-                    <span class="text-[10px] text-neutral-500 mt-0.5">v4.1.0</span>
+                    <span class="text-[10px] text-neutral-500 mt-0.5">v4.1.1</span>
                 </div>
                 <button id="btnAdminToggle" type="button" onclick="closeSideNav(); handleAdminAuth();" title="Masuk ke Administrasi" aria-label="Admin"
                     class="relative w-8 h-8 rounded-lg border border-neutral-800 bg-[#1C1C1E] hover:bg-neutral-800/80 text-neutral-300 flex items-center justify-center transition active:scale-90 cursor-pointer shrink-0">
@@ -5166,12 +5176,12 @@
             const brand = (storeSettings && storeSettings.storeName) ? storeSettings.storeName : 'Netplikun Premium';
             const lines = isEn
                 ? [
-                    `*ISSUE REPORT - ${brand} (v4.1.0)*`,
+                    `*ISSUE REPORT - ${brand} (v4.1.1)*`,
                     `Category: ${selectedReportCategory}`,
                     `Details: ${detail}`
                   ]
                 : [
-                    `*LAPORAN MASALAH - ${brand} (v4.1.0)*`,
+                    `*LAPORAN MASALAH - ${brand} (v4.1.1)*`,
                     `Jenis: ${selectedReportCategory}`,
                     `Detail: ${detail}`
                   ];
@@ -7965,7 +7975,7 @@
             { id: 'APT', code: 'APT', full: 'Aptos', fee: 0.1, min: 3, bg: '#111827', fg: '#FFFFFF', icon: '<path fill="currentColor" d="M16.5 6h-9L6 8h12l-1.5-2zm-2 4.2H5L3.5 12.2h12.2l1.8-2h-3zm3 4.2H4.5L3 16.4h13l1.5-2z"/>' },
             { id: 'POL', code: 'POL', full: 'Polygon POS', fee: 0.03, min: 3, bg: '#8247E5', fg: '#FFFFFF', icon: '<path fill="currentColor" d="M15.8 7.5l-3.3-1.9a1.4 1.4 0 00-1.4 0L7.8 7.5a1.4 1.4 0 00-.7 1.2v3.8c0 .5.3.9.7 1.2l3.3 1.9c.4.2 1 .2 1.4 0l3.3-1.9c.4-.2.7-.7.7-1.2V8.7c0-.5-.3-.9-.7-1.2zm-1.4 4.3l-2.6 1.5-2.6-1.5V9l2.6-1.5L14.4 9v2.8z"/>' },
             { id: 'ARB', code: 'ARB', full: 'Arbitrum One', fee: 0.3, min: 3, bg: '#28A0F0', fg: '#FFFFFF', icon: '<path fill="currentColor" d="M12 3L4.5 7.3v9.4L12 21l7.5-4.3V7.3L12 3zm-1.1 12.8l-2-1.2 3.2-7.6h2.1l-3.3 8.8zm3.8 0h-2l1.8-4.7 1.2 2.9-1 1.8z"/>' },
-            { id: 'TON', code: 'TON', full: 'Toncoin', fee: 0.3, min: 3, bg: '#0098EA', fg: '#FFFFFF', icon: '<path fill="currentColor" d="M6.4 6.5h11.2c1 0 1.6 1.1 1.1 2l-5.8 9.9c-.4.7-1.4.7-1.8 0L5.3 8.5c-.5-.9.1-2 1.1-2zm5.6 2H7.6l4.4 7.5V8.5zm1.5 0V16l4.4-7.5h-4.4z"/>' },
+            { id: 'TON', code: 'TON', full: 'Toncoin', fee: 0.3, min: 3, supportsMemo: true, bg: '#0098EA', fg: '#FFFFFF', icon: '<path fill="currentColor" d="M6.4 6.5h11.2c1 0 1.6 1.1 1.1 2l-5.8 9.9c-.4.7-1.4.7-1.8 0L5.3 8.5c-.5-.9.1-2 1.1-2zm5.6 2H7.6l4.4 7.5V8.5zm1.5 0V16l4.4-7.5h-4.4z"/>' },
             { id: 'AVAXC', code: 'AVAXC', full: 'AVAX C-Chain', fee: 0.04, min: 3, bg: '#E84142', fg: '#FFFFFF', icon: '<path fill="currentColor" d="M12 4.2L4.2 18h4.2l3.6-6.5L15.6 18h4.2L12 4.2zm4.8 9.2L14.6 18h4.6l-2.4-4.6z"/>' },
             { id: 'CELO', code: 'CELO', full: 'Celo', fee: 0.05, min: 5, bg: '#FCFF52', fg: '#111827', icon: '<path fill="currentColor" d="M5 5h14v14H5V5zm3.2 3.2v7.6h7.6v-2.4h-2.2a3.2 3.2 0 110-2.8h2.2V8.2H8.2z"/>' },
             { id: 'KAIA', code: 'KAIA', full: 'Kaia', fee: 0.02, min: 5, bg: '#BFF009', fg: '#111827', icon: '<path fill="currentColor" d="M7 5h3v6.2L15.4 5H19l-5.6 6.6L19.2 19h-3.6L11 13.3 10 14.5V19H7V5z"/>' },
@@ -8134,6 +8144,54 @@
             return `<span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm border border-white/10" style="background:${net.bg};color:${net.fg};"><svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">${net.icon}</svg></span>`;
         }
 
+        window.handleRefundAccountNumberInput = function(el) {
+            if (!el) return;
+            let digits = String(el.value || '').replace(/\D/g, '');
+            if (refundIdrType === 'ewallet') {
+                if (digits.startsWith('62')) digits = digits.slice(2);
+                else if (digits.startsWith('0')) digits = digits.replace(/^0+/, '');
+            }
+            if (el.value !== digits) el.value = digits;
+            window.clearRefundAccountError();
+        };
+
+        window.handleRefundUidInput = function(el) {
+            if (!el) return;
+            const digits = String(el.value || '').replace(/\D/g, '');
+            if (el.value !== digits) el.value = digits;
+            window.clearRefundAccountError();
+        };
+
+        function validateUsdtAddressForNetwork(netId, addr, isEn) {
+            const clean = String(addr || '').trim();
+            const errMsg = isEn ? 'Invalid address' : 'Address salah';
+            const evmIds = new Set(['BSC', 'OPBNB', 'ETH', 'PLASMA', 'POL', 'ARB', 'AVAXC', 'CELO', 'KAIA', 'OPTIMISM', 'KAVAEVM', 'SCROLL']);
+            if (evmIds.has(netId)) {
+                return /^0x[a-fA-F0-9]{40}$/.test(clean) ? '' : errMsg;
+            }
+            if (netId === 'TRX') {
+                return /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(clean) ? '' : errMsg;
+            }
+            if (netId === 'SOL') {
+                return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(clean) ? '' : errMsg;
+            }
+            if (netId === 'APT') {
+                return /^0x[a-fA-F0-9]{60,64}$/.test(clean) ? '' : errMsg;
+            }
+            if (netId === 'TON') {
+                return /^(?:(?:EQ|UQ|kQ|0Q)[A-Za-z0-9_-]{46}|-?0:[a-fA-F0-9]{64})$/.test(clean) ? '' : errMsg;
+            }
+            if (netId === 'DOT') {
+                return /^1[1-9A-HJ-NP-Za-km-z]{46,47}$/.test(clean) ? '' : errMsg;
+            }
+            if (netId === 'NEAR') {
+                const isImplicit = /^[0-9a-f]{64}$/.test(clean);
+                const isNamed = clean.length >= 2 && clean.length <= 64 && /^(?:[a-z0-9]+[-_])*[a-z0-9]+\.(?:near|tg)$/.test(clean);
+                return (isImplicit || isNamed) ? '' : errMsg;
+            }
+            return clean.length >= 20 ? '' : errMsg;
+        }
+
         window.clearRefundAccountError = function() {
             const errEl = document.getElementById('refundAccountError');
             if (errEl) {
@@ -8299,13 +8357,21 @@
                     ? (isEn ? 'Enter e-wallet name...' : 'Masukkan nama E-Wallet...')
                     : (isEn ? 'Enter bank name...' : 'Masukkan nama Bank...');
             }
+            const ewPrefix = document.getElementById('refundEwalletPrefix');
+            if (ewPrefix) ewPrefix.classList.toggle('hidden', refundIdrType !== 'ewallet');
             if (accNumInput) {
+                accNumInput.classList.toggle('pl-14', refundIdrType === 'ewallet');
+                accNumInput.classList.toggle('px-3.5', refundIdrType !== 'ewallet');
+                accNumInput.classList.toggle('pr-3.5', refundIdrType === 'ewallet');
                 accNumInput.placeholder = refundIdrType === 'ewallet'
-                    ? (isEn ? 'E-Wallet Number' : 'Nomor E-Wallet')
+                    ? (isEn ? '81234567890' : '81234567890')
                     : (isEn ? 'Account Number' : 'Nomor Rekening');
+                if (accNumInput.value) {
+                    handleRefundAccountNumberInput(accNumInput);
+                }
             }
             if (accHolderInput) {
-                accHolderInput.placeholder = isEn ? 'Account Holder Name' : 'Atas Nama';
+                accHolderInput.placeholder = isEn ? 'Account Holder Name (Optional)' : 'Atas Nama (Opsional)';
             }
 
             // USD Sub-type buttons & Binance Deposit-style Network Picker
@@ -8324,6 +8390,23 @@
             if (uidInput) uidInput.placeholder = isEn ? 'Enter Binance UID' : 'Masukkan UID Binance';
             if (userInput) userInput.placeholder = isEn ? 'Binance Username (optional)' : 'Username Binance (opsional)';
             if (addrInput) addrInput.placeholder = isEn ? 'Enter USDT Address' : 'Masukkan Address USDT';
+            const memoWrap = document.getElementById('refundUsdtMemoWrap');
+            const memoInput = document.getElementById('refundUsdtMemo');
+            const memoHint = document.getElementById('refundUsdtMemoHint');
+            const selectedNetObj = REFUND_USDT_NETWORKS.find(n => n.id === selectedRefundNetwork);
+            const showMemo = Boolean(selectedNetObj && selectedNetObj.supportsMemo);
+            if (memoWrap) memoWrap.classList.toggle('hidden', !showMemo);
+            if (!showMemo && memoInput) memoInput.value = '';
+            if (memoInput) {
+                memoInput.placeholder = isEn
+                    ? 'Memo / Tag (Optional — required for Exchanges)'
+                    : 'Memo / Tag (Opsional — wajib untuk Exchange)';
+            }
+            if (memoHint) {
+                memoHint.textContent = isEn
+                    ? 'Enter Memo/Tag if sending to an exchange (Bybit, OKX, etc.). Leave blank for personal wallets.'
+                    : 'Isi Memo/Tag jika tujuan adalah exchange (Bybit, OKX, Indodax, dll). Kosongkan jika wallet pribadi.';
+            }
 
             let activeNet = REFUND_USDT_NETWORKS.find(n => n.id === selectedRefundNetwork) || null;
             if (activeNet && isUsdtNetworkDisrupted(activeNet)) {
@@ -8985,28 +9068,63 @@
                     showRefundAccountError(isEn ? 'Please enter the bank / e-wallet name.' : 'Silakan masukkan nama Bank / E-Wallet.');
                     return;
                 }
-                if (!accNum || !accHolder) {
-                    showRefundAccountError(isEn ? 'Please enter the account number and account holder name.' : 'Silakan lengkapi Nomor Rekening / E-Wallet dan Atas Nama.');
+                if (!accNum) {
+                    showRefundAccountError(isEn
+                        ? (isEw ? 'Please enter your E-Wallet number.' : 'Please enter your account number.')
+                        : (isEw ? 'Silakan masukkan Nomor E-Wallet.' : 'Silakan masukkan Nomor Rekening.'));
                     return;
                 }
-                const methodText = isEw ? 'E-Wallet' : (isEn ? 'Bank Transfer' : 'Transfer Bank');
-                destLines = isEn
-                    ? [
-                        `Refund Method (IDR): ${methodText} - ${providerName}`,
-                        `Account Number: ${accNum}`,
-                        `Account Holder: ${accHolder}`
-                    ]
-                    : [
-                        `Metode Refund (IDR): ${methodText} - ${providerName}`,
-                        `No. Rekening / E-Wallet: ${accNum}`,
-                        `Atas Nama: ${accHolder}`
-                    ];
+                if (isEw) {
+                    const ewDigits = accNum.replace(/\D/g, '').replace(/^62/, '').replace(/^0+/, '');
+                    if (!/^\d{8,14}$/.test(ewDigits)) {
+                        showRefundAccountError(isEn
+                            ? 'E-Wallet number must contain 8–14 digits after +62.'
+                            : 'Nomor E-Wallet wajib angka (8–14 digit setelah +62).');
+                        return;
+                    }
+                    const formattedEw = `+62${ewDigits}`;
+                    const methodText = 'E-Wallet';
+                    destLines = isEn
+                        ? [
+                            `Refund Method (IDR): ${methodText} - ${providerName}`,
+                            `E-Wallet Number: ${formattedEw}`,
+                            ...(accHolder ? [`Account Holder: ${accHolder}`] : [])
+                        ]
+                        : [
+                            `Metode Refund (IDR): ${methodText} - ${providerName}`,
+                            `No. E-Wallet: ${formattedEw}`,
+                            ...(accHolder ? [`Atas Nama: ${accHolder}`] : [])
+                        ];
+                } else {
+                    if (!/^\d{5,25}$/.test(accNum)) {
+                        showRefundAccountError(isEn
+                            ? 'Bank account number must contain digits only (min. 5 digits).'
+                            : 'Nomor rekening bank wajib berupa angka (minimal 5 digit).');
+                        return;
+                    }
+                    const methodText = isEn ? 'Bank Transfer' : 'Transfer Bank';
+                    destLines = isEn
+                        ? [
+                            `Refund Method (IDR): ${methodText} - ${providerName}`,
+                            `Account Number: ${accNum}`,
+                            ...(accHolder ? [`Account Holder: ${accHolder}`] : [])
+                        ]
+                        : [
+                            `Metode Refund (IDR): ${methodText} - ${providerName}`,
+                            `No. Rekening: ${accNum}`,
+                            ...(accHolder ? [`Atas Nama: ${accHolder}`] : [])
+                        ];
+                }
             } else {
                 if (refundUsdType === 'uid') {
                     const uid = (document.getElementById('refundBinanceUid')?.value || '').trim();
                     const uname = (document.getElementById('refundBinanceUsername')?.value || '').trim();
                     if (!uid) {
                         showRefundAccountError(isEn ? 'Please enter your Binance UID.' : 'Silakan masukkan UID Binance Anda.');
+                        return;
+                    }
+                    if (!/^\d{5,20}$/.test(uid)) {
+                        showRefundAccountError(isEn ? 'Binance UID must contain digits only (min. 5 digits).' : 'UID Binance wajib berupa angka (minimal 5 digit).');
                         return;
                     }
                     destLines = isEn
@@ -9031,6 +9149,11 @@
                         showRefundAccountError(isEn ? 'Please enter your USDT wallet address.' : 'Silakan masukkan Address USDT Anda.');
                         return;
                     }
+                    const addrErr = validateUsdtAddressForNetwork(netObj.id, addr, isEn);
+                    if (addrErr) {
+                        showRefundAccountError(addrErr);
+                        return;
+                    }
                     if (isUsdtNetworkDisrupted(netObj)) {
                         showRefundAccountError(isEn
                             ? `${netObj.code} network is currently suspended. Please choose another network or use Binance UID.`
@@ -9046,19 +9169,22 @@
                             : `Belum memenuhi syarat minimal ${netObj.code} (${netMinStr}). Silakan gunakan UID Binance.`);
                         return;
                     }
+                    const memoVal = netObj.supportsMemo ? (document.getElementById('refundUsdtMemo')?.value || '').trim() : '';
                     const feeStr = formatUsdtFeeValue(netFee);
                     destLines = isEn
                         ? [
                             `Refund Method (USD): USDT Address`,
                             `Network: ${netObj.code} (${netObj.full})`,
                             `Network Fee: ${feeStr} (Min. ${netMinStr})`,
-                            `Address: ${addr}`
+                            `Address: ${addr}`,
+                            ...(memoVal ? [`Memo / Tag: ${memoVal}`] : [])
                         ]
                         : [
                             `Metode Refund (USD): Address USDT`,
                             `Jaringan: ${netObj.code} (${netObj.full})`,
                             `Fee Jaringan: ${feeStr} (Min. ${netMinStr})`,
-                            `Address: ${addr}`
+                            `Address: ${addr}`,
+                            ...(memoVal ? [`Memo / Tag: ${memoVal}`] : [])
                         ];
                 }
             }
