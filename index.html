@@ -1360,21 +1360,21 @@
 
         <!-- VIEW 3: REFUND DANA -->
         <section id="viewRefund" class="hidden space-y-4 sm:space-y-5">
-            <div>
-                <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center justify-between gap-3 sm:gap-4">
+                <div class="min-w-0 flex-1">
                     <h2 data-i18n="nav_refund" class="text-xl sm:text-2xl font-bold text-white">Refund Dana</h2>
-                    <div role="group" aria-label="Pilihan Mata Uang Refund" class="inline-flex items-center h-[28px] sm:h-[32px] rounded-full border border-neutral-700 bg-[#1E1E1E] overflow-hidden shrink-0 shadow-sm">
-                        <button type="button" id="btnRefundDestIDR" onclick="setRefundDestCurrency('IDR')" title="Rupiah (Rp)" aria-label="Mata Uang Rupiah" aria-pressed="true"
-                            class="h-full flex items-center justify-center px-2.5 sm:px-3 border-r border-neutral-700 text-[11px] sm:text-xs font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer brand-red text-white shadow-inner">
-                            Rp
-                        </button>
-                        <button type="button" id="btnRefundDestUSD" onclick="setRefundDestCurrency('USD')" title="US Dollar ($)" aria-label="Mata Uang Dollar" aria-pressed="false"
-                            class="h-full flex items-center justify-center px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer bg-transparent text-neutral-400 hover:text-white hover:bg-neutral-800/80">
-                            $
-                        </button>
-                    </div>
+                    <p data-i18n="refund_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1 leading-snug">Hitung estimasi nominal refund berdasarkan produk, durasi garansi, dan riwayat klaim</p>
                 </div>
-                <p data-i18n="refund_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Hitung estimasi nominal refund berdasarkan produk, durasi garansi, dan riwayat klaim</p>
+                <div role="group" aria-label="Pilihan Mata Uang Refund" class="inline-flex items-center h-[28px] sm:h-[32px] rounded-full border border-neutral-700 bg-[#1E1E1E] overflow-hidden shrink-0 shadow-sm">
+                    <button type="button" id="btnRefundDestIDR" onclick="setRefundDestCurrency('IDR')" title="Rupiah (Rp)" aria-label="Mata Uang Rupiah" aria-pressed="true"
+                        class="h-full flex items-center justify-center px-2.5 sm:px-3 border-r border-neutral-700 text-[11px] sm:text-xs font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer brand-red text-white shadow-inner">
+                        Rp
+                    </button>
+                    <button type="button" id="btnRefundDestUSD" onclick="setRefundDestCurrency('USD')" title="US Dollar ($)" aria-label="Mata Uang Dollar" aria-pressed="false"
+                        class="h-full flex items-center justify-center px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer bg-transparent text-neutral-400 hover:text-white hover:bg-neutral-800/80">
+                        $
+                    </button>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
