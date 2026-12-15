@@ -91,31 +91,31 @@
         :root {
             --sf-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
             --sf-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-            --bg-page: #0D0E12;
-            --bg-header: rgba(24, 24, 28, 0.56);
-            --bg-card: rgba(30, 31, 37, 0.54);
-            --bg-card-hover: rgba(44, 45, 53, 0.66);
-            --bg-toolbar: rgba(26, 27, 32, 0.58);
-            --border-card: rgba(255, 255, 255, 0.14);
-            --text-main: #ffffff;
-            --toolbar-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.68), 0 4px 12px -2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-            --card-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.62), 0 2px 8px -2px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-            --card-shadow-hover: 0 18px 38px -10px rgba(0, 0, 0, 0.76), 0 4px 16px -2px rgba(229, 9, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-            --modal-shadow: 0 30px 72px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.12);
+            --bg-page: #0B0B0D;
+            --bg-header: #111113;
+            --bg-card: #1C1C1E;
+            --bg-card-hover: #252528;
+            --bg-toolbar: #1C1C1E;
+            --border-card: #2C2C2E;
+            --text-main: #F5F5F7;
+            --toolbar-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.45);
+            --card-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+            --card-shadow-hover: 0 8px 22px -6px rgba(0, 0, 0, 0.52);
+            --modal-shadow: 0 24px 60px -14px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
         }
 
         html.light-mode {
-            --bg-page: #EDF0F6;
-            --bg-header: rgba(255, 255, 255, 0.58);
-            --bg-card: rgba(255, 255, 255, 0.58);
-            --bg-card-hover: rgba(255, 255, 255, 0.76);
-            --bg-toolbar: rgba(255, 255, 255, 0.64);
-            --border-card: rgba(255, 255, 255, 0.82);
+            --bg-page: #F2F2F7;
+            --bg-header: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #FAFAFC;
+            --bg-toolbar: #FFFFFF;
+            --border-card: #E5E5EA;
             --text-main: #1D1D1F;
-            --toolbar-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.13), 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-            --card-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-            --card-shadow-hover: 0 16px 34px -8px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(229, 9, 20, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-            --modal-shadow: 0 30px 70px -16px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 0 0 1px rgba(255, 255, 255, 0.72);
+            --toolbar-shadow: 0 2px 12px -4px rgba(15, 23, 42, 0.07);
+            --card-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+            --card-shadow-hover: 0 8px 20px -6px rgba(15, 23, 42, 0.11);
+            --modal-shadow: 0 24px 56px -14px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(15, 23, 42, 0.05);
         }
 
         html {
@@ -133,20 +133,9 @@
             min-height: var(--app-height, 100svh);
             font-family: var(--sf-font);
             background-color: var(--bg-page);
-            background-image:
-                radial-gradient(62% 46% at 14% 8%, rgba(229, 9, 20, 0.14) 0%, transparent 70%),
-                radial-gradient(54% 44% at 88% 18%, rgba(56, 189, 248, 0.11) 0%, transparent 70%),
-                radial-gradient(58% 48% at 50% 94%, rgba(168, 85, 247, 0.09) 0%, transparent 72%);
-            background-attachment: fixed;
             color: var(--text-main);
             letter-spacing: -0.011em;
-            transition: background-color 0.3s cubic-bezier(0.32, 0.72, 0, 1), color 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-        }
-        html.light-mode body {
-            background-image:
-                radial-gradient(62% 48% at 12% 8%, rgba(229, 9, 20, 0.085) 0%, transparent 68%),
-                radial-gradient(56% 46% at 88% 16%, rgba(56, 189, 248, 0.13) 0%, transparent 70%),
-                radial-gradient(60% 48% at 52% 96%, rgba(139, 92, 246, 0.09) 0%, transparent 72%);
+            transition: background-color 0.28s cubic-bezier(0.32, 0.72, 0, 1), color 0.28s cubic-bezier(0.32, 0.72, 0, 1);
         }
 
         /* Efek Kontur Topografi Tipis di Latar Belakang (Tidak Mengganggu Tulisan) */
@@ -225,11 +214,11 @@
         /* Efek Geser Serentak & Cepat (Tanpa Bounce) untuk Tombol Kembali & Badge Status */
         #floatingBackBtn {
             box-sizing: border-box;
-            height: 20px;
-            min-height: 20px;
-            max-height: 20px;
-            min-width: 20px;
-            padding: 0 7px 0 4px;
+            height: 32px;
+            min-height: 32px;
+            max-height: 32px;
+            min-width: 32px;
+            padding: 0 12px 0 9px;
             border-radius: 9999px;
             justify-content: center;
             overflow: hidden;
@@ -249,7 +238,7 @@
             display: inline-grid;
             grid-template-columns: 1fr;
             align-items: center;
-            margin-left: 3.5px;
+            margin-left: 5px;
             opacity: 1;
             transition:
                 grid-template-columns 0.26s cubic-bezier(0.22, 1, 0.36, 1),
@@ -266,7 +255,7 @@
         #floatingBackBtn.is-scrolled,
         #floatingBackBtn.back-pre-enter,
         #floatingBackBtn.back-leaving {
-            padding: 0 4px;
+            padding: 0 8px;
             border-radius: 9999px;
         }
         #floatingBackBtn.is-scrolled .back-label-wrap,
@@ -292,11 +281,11 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            height: 20px;
-            min-height: 20px;
-            max-height: 20px;
-            min-width: 20px;
-            padding: 0 7px;
+            height: 32px;
+            min-height: 32px;
+            max-height: 32px;
+            min-width: 32px;
+            padding: 0 12px;
             border-radius: 9999px;
             overflow: hidden;
             line-height: 1;
@@ -308,13 +297,16 @@
         }
         #navStatusBadge.di-collapsed,
         html.light-mode #navStatusBadge.di-collapsed {
-            padding: 0 6px;
+            padding: 0 11px;
+            background-color: transparent !important;
+            border-color: transparent !important;
+            box-shadow: 0 0 0 rgba(0, 0, 0, 0) !important;
         }
         .di-label-wrap {
             display: inline-grid;
             grid-template-columns: 1fr;
             align-items: center;
-            margin-left: 5px;
+            margin-left: 6px;
             opacity: 1;
             transition:
                 grid-template-columns 0.26s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1052,254 +1044,254 @@
         }
 
         /* ========================
-           LIQUID GLASS SYSTEM (DARK & LIGHT MODE)
+           APPLE iOS 18 SOLID & MINIMAL DESIGN SYSTEM
            ======================== */
         .card-dark {
-            background: linear-gradient(155deg, rgba(44, 46, 56, 0.56) 0%, rgba(22, 23, 28, 0.48) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-card);
             box-shadow: var(--card-shadow);
-            -webkit-backdrop-filter: saturate(190%) blur(22px);
-            backdrop-filter: saturate(190%) blur(22px);
-        }
-        html.light-mode .card-dark {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.48) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.84);
-            box-shadow: var(--card-shadow);
-            -webkit-backdrop-filter: saturate(190%) blur(22px);
-            backdrop-filter: saturate(190%) blur(22px);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
         }
         .product-card-interactive:hover {
-            background: linear-gradient(155deg, rgba(56, 58, 70, 0.68) 0%, rgba(30, 31, 38, 0.58) 100%);
-            border-color: rgba(229, 9, 20, 0.55);
+            background-color: var(--bg-card-hover);
+            border-color: #3A3A3C;
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-1px);
         }
         html.light-mode .product-card-interactive:hover {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.66) 100%);
-            border-color: rgba(229, 9, 20, 0.45);
+            background-color: #FFFFFF;
+            border-color: #D1D1D6;
+            box-shadow: var(--card-shadow-hover);
         }
 
-        /* Dashboard & Contact Tiles - Liquid Glass */
+        /* Dashboard & Contact Tiles: Solid iOS 18 Grouped Cards + Minimal Monochrome Icons */
         .dash-tile-red,
         .dash-tile-amber,
         .dash-tile-emerald,
         .dash-tile-sky,
         .dash-tile-pink {
-            background: linear-gradient(155deg, rgba(46, 48, 58, 0.56) 0%, rgba(22, 23, 28, 0.46) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.15) !important;
-            box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
-            -webkit-backdrop-filter: saturate(195%) blur(22px);
-            backdrop-filter: saturate(195%) blur(22px);
+            background: #1C1C1E !important;
+            border: 1px solid #2C2C2E !important;
+            box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.34) !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
         }
         .dash-tile-red:hover,
         .dash-tile-amber:hover,
         .dash-tile-emerald:hover,
         .dash-tile-sky:hover,
         .dash-tile-pink:hover {
-            background: linear-gradient(155deg, rgba(60, 62, 74, 0.68) 0%, rgba(30, 31, 38, 0.58) 100%) !important;
-            border-color: rgba(255, 255, 255, 0.26) !important;
-            box-shadow: 0 16px 34px -10px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+            background: #252528 !important;
+            border-color: #3A3A3C !important;
+            box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.48) !important;
+        }
+        .dash-tile-red svg,
+        .dash-tile-amber svg,
+        .dash-tile-emerald svg,
+        .dash-tile-sky svg,
+        .dash-tile-pink svg {
+            color: #F5F5F7 !important;
         }
         html.light-mode .dash-tile-red,
         html.light-mode .dash-tile-amber,
         html.light-mode .dash-tile-emerald,
         html.light-mode .dash-tile-sky,
         html.light-mode .dash-tile-pink {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.46) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.86) !important;
-            box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 23, 42, 0.04) !important;
-            -webkit-backdrop-filter: saturate(195%) blur(22px);
-            backdrop-filter: saturate(195%) blur(22px);
+            background: #FFFFFF !important;
+            border: 1px solid #E5E5EA !important;
+            box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.06) !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
         }
         html.light-mode .dash-tile-red:hover,
         html.light-mode .dash-tile-amber:hover,
         html.light-mode .dash-tile-emerald:hover,
         html.light-mode .dash-tile-sky:hover,
         html.light-mode .dash-tile-pink:hover {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.66) 100%) !important;
-            border-color: rgba(255, 255, 255, 0.96) !important;
-            box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            background: #F9F9FB !important;
+            border-color: #D1D1D6 !important;
+            box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.10) !important;
+        }
+        html.light-mode .dash-tile-red svg,
+        html.light-mode .dash-tile-amber svg,
+        html.light-mode .dash-tile-emerald svg,
+        html.light-mode .dash-tile-sky svg,
+        html.light-mode .dash-tile-pink svg {
+            color: #1D1D1F !important;
         }
 
-        /* Floating Pills (Kembali ke Dashboard & Status Badge) - Liquid Glass Specular Rim */
-        .floating-back-pill {
-            background: linear-gradient(160deg, rgba(46, 48, 56, 0.66) 0%, rgba(24, 25, 30, 0.56) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.18) !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
-            -webkit-backdrop-filter: saturate(200%) blur(18px);
-            backdrop-filter: saturate(200%) blur(18px);
-        }
-        html.light-mode .floating-back-pill {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.54) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.88) !important;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
-            -webkit-backdrop-filter: saturate(200%) blur(18px);
-            backdrop-filter: saturate(200%) blur(18px);
-        }
-        #navStatusBadge {
-            -webkit-backdrop-filter: saturate(200%) blur(18px);
-            backdrop-filter: saturate(200%) blur(18px);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-        }
-        html.light-mode #navStatusBadge {
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-        }
-
-        /* Header & Tombol Header (Garis Tiga, ID/EN, Gelap/Terang, Admin) - Liquid Glass Seragam */
+        /* Header & Tombol Header (iOS 18 Solid & Clean - Tanpa Abu-abu di Light Mode) */
         .site-header {
-            background: linear-gradient(180deg, rgba(28, 29, 36, 0.52) 0%, rgba(18, 19, 24, 0.42) 100%);
-            border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+            background-color: #111113 !important;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            border-bottom-color: #242426 !important;
+        }
+        .site-header.is-scrolled {
+            background-color: rgba(17, 17, 19, 0.84) !important;
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom-color: #2C2C2E !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
         }
         html.light-mode .site-header {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.54) 100%) !important;
-            border-bottom-color: rgba(255, 255, 255, 0.85) !important;
-            box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.92);
+            background-color: #FFFFFF !important;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            border-bottom-color: #E5E5EA !important;
+            box-shadow: none;
+        }
+        html.light-mode .site-header.is-scrolled {
+            background-color: rgba(255, 255, 255, 0.86) !important;
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom-color: #E5E5EA !important;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
         }
         #btnNavMenu,
         #btnLangToggle,
         #btnThemeToggle,
         #btnAdminToggle {
-            background: linear-gradient(155deg, rgba(48, 50, 60, 0.58) 0%, rgba(26, 27, 33, 0.48) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.15) !important;
-            box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-            -webkit-backdrop-filter: saturate(190%) blur(18px);
-            backdrop-filter: saturate(190%) blur(18px);
+            background-color: #1C1C1E !important;
+            border: 1px solid #2C2C2E !important;
+            color: #F5F5F7 !important;
+            box-shadow: none !important;
         }
         #btnNavMenu:hover,
         #btnLangToggle:hover,
         #btnThemeToggle:hover,
         #btnAdminToggle:hover {
-            background: linear-gradient(155deg, rgba(64, 66, 78, 0.70) 0%, rgba(36, 37, 45, 0.58) 100%) !important;
-            border-color: rgba(255, 255, 255, 0.26) !important;
+            background-color: #2C2C2E !important;
+            border-color: #3A3A3C !important;
         }
         html.light-mode #btnNavMenu,
         html.light-mode #btnLangToggle,
         html.light-mode #btnThemeToggle,
         html.light-mode #btnAdminToggle {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.54) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.90) !important;
+            background-color: #FFFFFF !important;
+            border: 1px solid #E5E5EA !important;
             color: #1D1D1F !important;
-            box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
-            -webkit-backdrop-filter: saturate(190%) blur(18px);
-            backdrop-filter: saturate(190%) blur(18px);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
         }
         html.light-mode #btnNavMenu:hover,
         html.light-mode #btnLangToggle:hover,
         html.light-mode #btnThemeToggle:hover,
         html.light-mode #btnAdminToggle:hover {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.72) 100%) !important;
-            border-color: rgba(255, 255, 255, 1) !important;
-            box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            background-color: #F2F2F7 !important;
+            border-color: #D1D1D6 !important;
         }
 
-        /* Header Liquid Glass (hanya aktif blur saat scroll) */
-        .site-header.is-scrolled {
-            background: linear-gradient(180deg, rgba(30, 31, 38, 0.62) 0%, rgba(20, 21, 26, 0.50) 100%) !important;
-            -webkit-backdrop-filter: saturate(210%) blur(28px);
-            backdrop-filter: saturate(210%) blur(28px);
-            border-bottom-color: rgba(255, 255, 255, 0.16) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38), inset 0 -0.5px 0 rgba(255, 255, 255, 0.18);
+        /* Floating Back & Status Pill - Solid iOS 18 Capsules */
+        .floating-back-pill {
+            background-color: #1C1C1E !important;
+            border: 1px solid #2C2C2E !important;
+            color: #E5E5EA !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
         }
-        html.light-mode .site-header.is-scrolled {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.52) 100%) !important;
-            -webkit-backdrop-filter: saturate(210%) blur(28px);
-            backdrop-filter: saturate(210%) blur(28px);
-            border-bottom-color: rgba(255, 255, 255, 0.82) !important;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 -0.5px 0 rgba(255, 255, 255, 0.92);
+        .floating-back-pill:hover {
+            background-color: #2C2C2E !important;
+            border-color: #3A3A3C !important;
+            color: #FFFFFF !important;
+        }
+        html.light-mode .floating-back-pill {
+            background-color: #FFFFFF !important;
+            border: 1px solid #E5E5EA !important;
+            color: #1D1D1F !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07) !important;
+        }
+        html.light-mode .floating-back-pill:hover {
+            background-color: #F2F2F7 !important;
+            border-color: #D1D1D6 !important;
+        }
+        #navStatusBadge {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+        }
+        html.light-mode #navStatusBadge {
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
         }
 
-        /* Toolbar, Modals, Side Drawer, Dropdowns, Inputs & Footer - Liquid Glass */
+        /* Modals, Side Drawer, Dropdowns, Toolbar & Footer - Solid iOS 18 */
         .catalog-toolbar {
-            background: linear-gradient(160deg, rgba(40, 42, 50, 0.60) 0%, rgba(22, 23, 28, 0.50) 100%);
-            -webkit-backdrop-filter: saturate(195%) blur(22px);
-            backdrop-filter: saturate(195%) blur(22px);
-        }
-        html.light-mode .catalog-toolbar {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.50) 100%);
+            background-color: var(--bg-toolbar);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--toolbar-shadow);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
         }
         .ios-modal .ios-modal-card {
-            background: linear-gradient(160deg, rgba(38, 40, 48, 0.78) 0%, rgba(20, 21, 26, 0.72) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.16) !important;
-            -webkit-backdrop-filter: saturate(200%) blur(28px);
-            backdrop-filter: saturate(200%) blur(28px);
+            background-color: #1C1C1E !important;
+            border: 1px solid #2C2C2E !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
         }
         html.light-mode .ios-modal .ios-modal-card {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 255, 0.72) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.90) !important;
+            background-color: #FFFFFF !important;
+            border: 1px solid #E5E5EA !important;
         }
         #sideNavPanel {
-            background: linear-gradient(165deg, rgba(32, 34, 42, 0.78) 0%, rgba(16, 17, 22, 0.74) 100%) !important;
-            border-right: 1px solid rgba(255, 255, 255, 0.15) !important;
-            box-shadow: 16px 0 42px rgba(0, 0, 0, 0.55), inset -1px 0 0 rgba(255, 255, 255, 0.08);
-            -webkit-backdrop-filter: saturate(200%) blur(28px);
-            backdrop-filter: saturate(200%) blur(28px);
+            background-color: #141416 !important;
+            border-right: 1px solid #2C2C2E !important;
+            box-shadow: 12px 0 36px rgba(0, 0, 0, 0.50);
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
         }
         html.light-mode #sideNavPanel {
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.84) 0%, rgba(246, 248, 253, 0.72) 100%) !important;
-            border-right: 1px solid rgba(255, 255, 255, 0.88) !important;
-            box-shadow: 16px 0 40px rgba(15, 23, 42, 0.14), inset -1px 0 0 rgba(255, 255, 255, 0.95);
+            background-color: #FFFFFF !important;
+            border-right: 1px solid #E5E5EA !important;
+            box-shadow: 12px 0 32px rgba(15, 23, 42, 0.12);
         }
         .custom-dd-menu {
-            background: rgba(28, 30, 36, 0.78) !important;
-            border: 1px solid rgba(255, 255, 255, 0.16) !important;
-            box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
-            -webkit-backdrop-filter: saturate(200%) blur(24px);
-            backdrop-filter: saturate(200%) blur(24px);
+            background-color: #1C1C1E !important;
+            border: 1px solid #2C2C2E !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
         }
         html.light-mode .custom-dd-menu {
-            background: rgba(255, 255, 255, 0.82) !important;
-            border: 1px solid rgba(255, 255, 255, 0.90) !important;
-            box-shadow: 0 18px 40px -8px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
-        }
-        .figma-field {
-            background-color: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-        }
-        html.light-mode .figma-field {
-            background-color: rgba(255, 255, 255, 0.65);
-            border: 1px solid rgba(15, 23, 42, 0.08);
-        }
-        .bg-\[\#141414\],
-        .bg-\[\#1E1E1E\],
-        .bg-\[\#222222\],
-        .bg-\[\#1A1A1A\],
-        .bg-\[\#1B1B1B\],
-        .bg-neutral-900,
-        .bg-neutral-900\/70 {
-            background-color: rgba(28, 30, 36, 0.56) !important;
-            -webkit-backdrop-filter: saturate(175%) blur(16px);
-            backdrop-filter: saturate(175%) blur(16px);
-        }
-        html.light-mode .bg-\[\#141414\],
-        html.light-mode .bg-\[\#121212\],
-        html.light-mode .bg-neutral-900,
-        html.light-mode .bg-neutral-900\/70 {
-            background-color: rgba(255, 255, 255, 0.56) !important;
-            -webkit-backdrop-filter: saturate(175%) blur(16px);
-            backdrop-filter: saturate(175%) blur(16px);
-        }
-        html.light-mode .bg-\[\#1E1E1E\],
-        html.light-mode .bg-\[\#222222\],
-        html.light-mode .bg-\[\#1A1A1A\],
-        html.light-mode .bg-\[\#1B1B1B\] {
-            background-color: rgba(255, 255, 255, 0.66) !important;
-            -webkit-backdrop-filter: saturate(185%) blur(18px);
-            backdrop-filter: saturate(185%) blur(18px);
-        }
-        html.light-mode .bg-neutral-800 {
-            background-color: rgba(255, 255, 255, 0.62) !important;
-            border-color: rgba(255, 255, 255, 0.82) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            background-color: #FFFFFF !important;
+            border: 1px solid #E5E5EA !important;
         }
         footer {
-            background: rgba(18, 19, 24, 0.42);
-            border-top-color: rgba(255, 255, 255, 0.10) !important;
-            -webkit-backdrop-filter: saturate(175%) blur(18px);
-            backdrop-filter: saturate(175%) blur(18px);
+            background-color: #111113;
+            border-top-color: #242426 !important;
         }
         html.light-mode footer {
-            background: rgba(255, 255, 255, 0.46);
-            border-top-color: rgba(255, 255, 255, 0.78) !important;
+            background-color: #FFFFFF;
+            border-top-color: #E5E5EA !important;
+        }
+
+        /* Pilihan Kategori Laporan Masalah (Monokrom iOS 18) */
+        .report-cat-btn {
+            background-color: #141416;
+            border-color: #2C2C2E;
+            color: #A1A1AA;
+        }
+        .report-cat-btn:hover {
+            border-color: #3A3A3C;
+            color: #F5F5F7;
+        }
+        .report-cat-btn.is-active {
+            background-color: #F5F5F7 !important;
+            border-color: #F5F5F7 !important;
+            color: #111113 !important;
+        }
+        html.light-mode .report-cat-btn {
+            background-color: #F2F2F7;
+            border-color: #E5E5EA;
+            color: #6E6E73;
+        }
+        html.light-mode .report-cat-btn:hover {
+            border-color: #D1D1D6;
+            color: #1D1D1F;
+        }
+        html.light-mode .report-cat-btn.is-active {
+            background-color: #1D1D1F !important;
+            border-color: #1D1D1F !important;
+            color: #FFFFFF !important;
         }
     </style>
 </head>
@@ -1411,22 +1403,22 @@
     <div id="headerSpacer" class="shrink-0 w-full" style="height: 56px;" aria-hidden="true"></div>
 
     <!-- Baris Terkunci Terpisah: Kembali ke Dashboard (Kiri) & Status Layanan (Kanan, sejajar Kunci/Admin) -->
-    <div id="floatingStatusWrap" class="hidden fixed left-0 right-0 z-[38] pointer-events-none" style="top: 64px;">
+    <div id="floatingStatusWrap" class="hidden fixed left-0 right-0 z-[38] pointer-events-none" style="top: 70px;">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2">
             <button id="floatingBackBtn" type="button" onclick="switchAppView('dashboard')" aria-label="Kembali ke Dashboard"
-                class="hidden pointer-events-auto floating-back-pill inline-flex items-center text-[9.5px] sm:text-[10.5px] font-semibold tracking-tight leading-none transition active:scale-95 cursor-pointer shrink-0">
-                <svg class="w-2.5 h-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                class="hidden pointer-events-auto floating-back-pill inline-flex items-center text-xs sm:text-[12.5px] font-semibold tracking-tight leading-none transition active:scale-95 cursor-pointer shrink-0">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 <span class="back-label-wrap"><span data-i18n="back_to_dashboard">Kembali ke Dashboard</span></span>
             </button>
-            <span id="navStatusBadge" onclick="peekDynamicIslandStatus()" class="hidden ml-auto pointer-events-auto inline-flex items-center border text-[9.5px] sm:text-[10.5px] font-semibold tracking-tight leading-none shadow-sm backdrop-blur-md shrink-0 cursor-pointer select-none">
-                <span id="navStatusDot" class="w-1.5 h-1.5 rounded-full shrink-0"></span>
+            <span id="navStatusBadge" onclick="peekDynamicIslandStatus()" class="hidden ml-auto pointer-events-auto inline-flex items-center border text-xs sm:text-[12.5px] font-semibold tracking-tight leading-none shadow-sm shrink-0 cursor-pointer select-none">
+                <span id="navStatusDot" class="w-2 h-2 rounded-full shrink-0"></span>
                 <span class="di-label-wrap"><span id="navStatusLabel">Online</span></span>
             </span>
         </div>
     </div>
 
     <!-- Konten Utama -->
-    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-3.5 sm:pb-8">
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 pt-14 sm:pt-16 pb-3.5 sm:pb-8">
         <!-- Panel Kontrol Admin (Selalu Tampil di Semua Halaman Saat Mode Admin Aktif) -->
         <div id="adminBanner" class="hidden mb-5 p-3.5 sm:p-4 rounded-2xl bg-red-950/30 border border-red-800/60 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
             <div class="flex items-center gap-2 min-w-0">
@@ -1534,8 +1526,8 @@
         <!-- Tombol Laporkan Masalah (Kanan Atas Footer, Khusus Dashboard) -->
         <div class="flex justify-end pt-1">
             <button type="button" id="btnReportIssue" onclick="openReportIssueModal()"
-                class="card-dark inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-neutral-300 hover:text-white hover:border-amber-500/50 transition active:scale-95 cursor-pointer">
-                <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                class="card-dark inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-neutral-300 hover:text-white transition active:scale-95 cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008ZM10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
                 </svg>
                 <span data-i18n="report_issue_btn">Laporkan Masalah</span>
@@ -2007,61 +1999,48 @@
     <!-- Footer -->
     <footer class="relative z-10 shrink-0 border-t border-neutral-800 pt-3 pb-3 sm:py-6 px-4 text-center text-xs text-neutral-500 space-y-0.5 sm:space-y-1" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));">
         <div>&copy; 2026 <span id="footerBrandName">Netplikun Premium</span></div>
-        <div class="text-[11px] text-neutral-500/80">v3.1.0</div>
+        <div class="text-[11px] text-neutral-500/80">v2.4.0</div>
     </footer>
 
     <!-- Modal Laporkan Masalah (Kirim Laporan via WhatsApp Admin) -->
     <div id="reportIssueModal" onclick="if(event.target === this) closeReportIssueModal()" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
         <div class="ios-modal-card card-dark modal-box w-full max-w-md rounded-[26px] p-5 sm:p-6 flex flex-col overflow-hidden">
             <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-neutral-800/80 shrink-0">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008ZM10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 data-i18n="report_issue_title" class="text-base sm:text-lg font-bold text-white leading-tight">Laporkan Masalah</h3>
-                        <p data-i18n="report_issue_subtitle" class="text-[11px] sm:text-xs text-neutral-400 mt-0.5">Bantu kami memperbaiki kendala yang Anda temui</p>
-                    </div>
+                <div class="min-w-0">
+                    <h3 data-i18n="report_issue_title" class="text-base sm:text-lg font-bold text-white leading-tight">Laporkan Masalah</h3>
+                    <p data-i18n="report_issue_subtitle" class="text-[11px] sm:text-xs text-neutral-400 mt-0.5">Bantu kami memperbaiki kendala yang Anda temui</p>
                 </div>
                 <button type="button" onclick="closeReportIssueModal()" aria-label="Tutup"
                     class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-lg leading-none transition active:scale-90 cursor-pointer shrink-0">&times;</button>
             </div>
 
-            <form id="reportIssueForm" onsubmit="submitReportIssue(event)" class="pt-4 space-y-3.5 overflow-y-auto no-scrollbar">
+            <form id="reportIssueForm" onsubmit="submitReportIssue(event)" class="pt-4 space-y-4 overflow-y-auto no-scrollbar">
                 <div>
                     <label data-i18n="report_issue_cat_label" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Jenis Masalah</label>
                     <div id="reportCategoryGroup" class="grid grid-cols-2 gap-2">
-                        <button type="button" data-report-cat="Bug / Error Tampilan" onclick="selectReportCategory(this)"
-                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-left transition active:scale-95 cursor-pointer border-amber-500/60 bg-amber-500/15 text-amber-300">
-                            <span data-i18n="report_cat_ui">Bug / Tampilan</span>
+                        <button type="button" data-report-cat="Bug" onclick="selectReportCategory(this)"
+                            class="report-cat-btn is-active px-3 py-2 rounded-xl border text-xs font-semibold text-center transition active:scale-95 cursor-pointer">
+                            <span data-i18n="report_cat_ui">Bug</span>
                         </button>
-                        <button type="button" data-report-cat="Pembayaran / QRIS" onclick="selectReportCategory(this)"
-                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-left transition active:scale-95 cursor-pointer border-neutral-700/80 bg-[#141414] text-neutral-300 hover:border-neutral-500">
-                            <span data-i18n="report_cat_pay">Pembayaran / QRIS</span>
+                        <button type="button" data-report-cat="Pembayaran" onclick="selectReportCategory(this)"
+                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-center transition active:scale-95 cursor-pointer">
+                            <span data-i18n="report_cat_pay">Pembayaran</span>
                         </button>
-                        <button type="button" data-report-cat="Stok / Produk" onclick="selectReportCategory(this)"
-                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-left transition active:scale-95 cursor-pointer border-neutral-700/80 bg-[#141414] text-neutral-300 hover:border-neutral-500">
-                            <span data-i18n="report_cat_stock">Stok / Produk</span>
+                        <button type="button" data-report-cat="Produk" onclick="selectReportCategory(this)"
+                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-center transition active:scale-95 cursor-pointer">
+                            <span data-i18n="report_cat_stock">Produk</span>
                         </button>
                         <button type="button" data-report-cat="Lainnya" onclick="selectReportCategory(this)"
-                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-left transition active:scale-95 cursor-pointer border-neutral-700/80 bg-[#141414] text-neutral-300 hover:border-neutral-500">
+                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-center transition active:scale-95 cursor-pointer">
                             <span data-i18n="report_cat_other">Lainnya</span>
                         </button>
                     </div>
                 </div>
 
                 <div>
-                    <label for="reportIssuePage" data-i18n="report_issue_page_label" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">Halaman / Bagian (Opsional)</label>
-                    <input type="text" id="reportIssuePage" data-i18n-placeholder="report_issue_page_ph" placeholder="Contoh: Katalog, Refund Dana, Pembayaran..."
-                        class="w-full bg-[#141414] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500 transition">
-                </div>
-
-                <div>
                     <label for="reportIssueDetail" data-i18n="report_issue_detail_label" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">Detail Masalah</label>
-                    <textarea id="reportIssueDetail" rows="3" data-i18n-placeholder="report_issue_detail_ph" placeholder="Jelaskan kendala yang Anda alami agar segera kami perbaiki..."
-                        class="w-full bg-[#141414] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500 transition resize-none"></textarea>
+                    <textarea id="reportIssueDetail" rows="4" data-i18n-placeholder="report_issue_detail_ph" placeholder="Jelaskan kendala yang Anda alami agar segera kami perbaiki..."
+                        class="w-full bg-[#141414] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-400 transition resize-none"></textarea>
                     <p id="reportIssueError" class="hidden text-[11px] font-medium text-red-400 mt-1.5"></p>
                 </div>
 
@@ -2071,8 +2050,7 @@
                         Tutup
                     </button>
                     <button type="submit"
-                        class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl brand-red brand-red-hover text-white text-xs sm:text-sm font-bold shadow-lg transition active:scale-[0.98] cursor-pointer">
-                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Z"/></svg>
+                        class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl brand-red brand-red-hover text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-[0.98] cursor-pointer">
                         <span data-i18n="report_issue_submit">Kirim via WhatsApp</span>
                     </button>
                 </div>
@@ -2725,7 +2703,7 @@
 
             <div class="pt-2.5 border-t border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
                 <span>Netplikun Premium</span>
-                <span>v3.1.0</span>
+                <span>v2.4.0</span>
             </div>
         </aside>
     </div>
@@ -3195,9 +3173,9 @@
                 report_issue_title: 'Laporkan Masalah',
                 report_issue_subtitle: 'Bantu kami memperbaiki kendala yang Anda temui',
                 report_issue_cat_label: 'Jenis Masalah',
-                report_cat_ui: 'Bug / Tampilan',
-                report_cat_pay: 'Pembayaran / QRIS',
-                report_cat_stock: 'Stok / Produk',
+                report_cat_ui: 'Bug',
+                report_cat_pay: 'Pembayaran',
+                report_cat_stock: 'Produk',
                 report_cat_other: 'Lainnya',
                 report_issue_page_label: 'Halaman / Bagian (Opsional)',
                 report_issue_page_ph: 'Contoh: Katalog, Refund Dana, Pembayaran...',
@@ -3493,9 +3471,9 @@
                 report_issue_title: 'Report an Issue',
                 report_issue_subtitle: 'Help us fix any issue you encountered',
                 report_issue_cat_label: 'Issue Type',
-                report_cat_ui: 'Bug / Display',
-                report_cat_pay: 'Payment / QRIS',
-                report_cat_stock: 'Stock / Product',
+                report_cat_ui: 'Bug',
+                report_cat_pay: 'Payment',
+                report_cat_stock: 'Product',
                 report_cat_other: 'Other',
                 report_issue_page_label: 'Page / Section (Optional)',
                 report_issue_page_ph: 'Example: Catalog, Refund, Payment...',
@@ -5069,19 +5047,13 @@
         // ========================
         // FITUR LAPORKAN MASALAH (DASHBOARD)
         // ========================
-        let selectedReportCategory = 'Bug / Error Tampilan';
+        let selectedReportCategory = 'Bug';
 
         window.selectReportCategory = function(btn) {
             if (!btn) return;
             selectedReportCategory = btn.getAttribute('data-report-cat') || 'Lainnya';
             document.querySelectorAll('#reportCategoryGroup .report-cat-btn').forEach(el => {
-                const isActive = el === btn;
-                el.classList.toggle('border-amber-500/60', isActive);
-                el.classList.toggle('bg-amber-500/15', isActive);
-                el.classList.toggle('text-amber-300', isActive);
-                el.classList.toggle('border-neutral-700/80', !isActive);
-                el.classList.toggle('bg-[#141414]', !isActive);
-                el.classList.toggle('text-neutral-300', !isActive);
+                el.classList.toggle('is-active', el === btn);
             });
         };
 
@@ -5111,11 +5083,9 @@
 
         window.submitReportIssue = function(e) {
             if (e) e.preventDefault();
-            const pageInput = document.getElementById('reportIssuePage');
             const detailInput = document.getElementById('reportIssueDetail');
             const errEl = document.getElementById('reportIssueError');
             const detail = detailInput ? detailInput.value.trim() : '';
-            const pageText = pageInput ? pageInput.value.trim() : '';
 
             if (!detail) {
                 if (errEl) {
@@ -5134,24 +5104,21 @@
             const brand = (storeSettings && storeSettings.storeName) ? storeSettings.storeName : 'Netplikun Premium';
             const lines = isEn
                 ? [
-                    `*ISSUE REPORT - ${brand} (v3.1.0)*`,
+                    `*ISSUE REPORT - ${brand} (v2.4.0)*`,
                     `Category: ${selectedReportCategory}`,
-                    pageText ? `Page/Section: ${pageText}` : null,
                     `Details: ${detail}`
                   ]
                 : [
-                    `*LAPORAN MASALAH - ${brand} (v3.1.0)*`,
+                    `*LAPORAN MASALAH - ${brand} (v2.4.0)*`,
                     `Jenis: ${selectedReportCategory}`,
-                    pageText ? `Halaman/Bagian: ${pageText}` : null,
                     `Detail: ${detail}`
                   ];
-            const msg = lines.filter(Boolean).join('\n');
+            const msg = lines.join('\n');
             const baseUrl = resolveReportWaBaseUrl();
             const sep = baseUrl.includes('?') ? '&' : '?';
             const targetUrl = `${baseUrl}${sep}text=${encodeURIComponent(msg)}`;
             window.open(targetUrl, '_blank', 'noopener,noreferrer');
 
-            if (pageInput) pageInput.value = '';
             if (detailInput) detailInput.value = '';
             closeReportIssueModal();
         };
@@ -5411,7 +5378,7 @@
             if (!header) return;
             const h = Math.round(header.getBoundingClientRect().height || header.offsetHeight || 56);
             if (spacer) spacer.style.height = `${h}px`;
-            if (wrap) wrap.style.top = `${h + 6}px`;
+            if (wrap) wrap.style.top = `${h + 14}px`;
         }
         let activeAppView = 'dashboard';
         let isProgrammaticBackToDashboard = false;
@@ -5590,18 +5557,18 @@
 
             const isCollapsedNow = isPageScrolled() && !dynamicIslandPeekTimer;
             const collapsedCls = isCollapsedNow ? ' di-collapsed' : '';
-            const basePill = 'ml-auto pointer-events-auto inline-flex items-center border text-[9.5px] sm:text-[10.5px] font-semibold tracking-tight leading-none shadow-sm backdrop-blur-md shrink-0 cursor-pointer select-none';
+            const basePill = 'ml-auto pointer-events-auto inline-flex items-center border text-xs sm:text-[12.5px] font-semibold tracking-tight leading-none shadow-sm shrink-0 cursor-pointer select-none';
             if (status === 'online') {
                 badge.className = `status-pill-online ${basePill} bg-[#14291E]/90 border-emerald-500/45 text-emerald-400${collapsedCls}`;
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
                 label.textContent = t('status_badge_online');
             } else if (status === 'busy') {
                 badge.className = `status-pill-busy ${basePill} bg-[#2B2112]/90 border-amber-500/45 text-amber-400${collapsedCls}`;
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
                 label.textContent = t('status_badge_busy');
             } else {
                 badge.className = `status-pill-offline ${basePill} bg-[#2C1416]/90 border-red-500/45 text-red-400${collapsedCls}`;
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-red-500 shrink-0';
+                dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
                 label.textContent = t('status_badge_offline');
             }
             syncFloatingTopBarVisibility(false);
