@@ -1531,6 +1531,17 @@
             </div>
         </section>
 
+        <!-- Tombol Laporkan Masalah (Kanan Atas Footer, Khusus Dashboard) -->
+        <div class="flex justify-end pt-1">
+            <button type="button" id="btnReportIssue" onclick="openReportIssueModal()"
+                class="card-dark inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-neutral-300 hover:text-white hover:border-amber-500/50 transition active:scale-95 cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008ZM10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+                </svg>
+                <span data-i18n="report_issue_btn">Laporkan Masalah</span>
+            </button>
+        </div>
+
         </section>
 
         <!-- VIEW 1: KATALOG LAYANAN DIGITAL -->
@@ -1996,8 +2007,78 @@
     <!-- Footer -->
     <footer class="relative z-10 shrink-0 border-t border-neutral-800 pt-3 pb-3 sm:py-6 px-4 text-center text-xs text-neutral-500 space-y-0.5 sm:space-y-1" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));">
         <div>&copy; 2026 <span id="footerBrandName">Netplikun Premium</span></div>
-        <div class="text-[11px] text-neutral-500/80">v3.0.0</div>
+        <div class="text-[11px] text-neutral-500/80">v3.1.0</div>
     </footer>
+
+    <!-- Modal Laporkan Masalah (Kirim Laporan via WhatsApp Admin) -->
+    <div id="reportIssueModal" onclick="if(event.target === this) closeReportIssueModal()" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
+        <div class="ios-modal-card card-dark modal-box w-full max-w-md rounded-[26px] p-5 sm:p-6 flex flex-col overflow-hidden">
+            <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-neutral-800/80 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008ZM10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 data-i18n="report_issue_title" class="text-base sm:text-lg font-bold text-white leading-tight">Laporkan Masalah</h3>
+                        <p data-i18n="report_issue_subtitle" class="text-[11px] sm:text-xs text-neutral-400 mt-0.5">Bantu kami memperbaiki kendala yang Anda temui</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeReportIssueModal()" aria-label="Tutup"
+                    class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-lg leading-none transition active:scale-90 cursor-pointer shrink-0">&times;</button>
+            </div>
+
+            <form id="reportIssueForm" onsubmit="submitReportIssue(event)" class="pt-4 space-y-3.5 overflow-y-auto no-scrollbar">
+                <div>
+                    <label data-i18n="report_issue_cat_label" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Jenis Masalah</label>
+                    <div id="reportCategoryGroup" class="grid grid-cols-2 gap-2">
+                        <button type="button" data-report-cat="Bug / Error Tampilan" onclick="selectReportCategory(this)"
+                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-left transition active:scale-95 cursor-pointer border-amber-500/60 bg-amber-500/15 text-amber-300">
+                            <span data-i18n="report_cat_ui">Bug / Tampilan</span>
+                        </button>
+                        <button type="button" data-report-cat="Pembayaran / QRIS" onclick="selectReportCategory(this)"
+                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-left transition active:scale-95 cursor-pointer border-neutral-700/80 bg-[#141414] text-neutral-300 hover:border-neutral-500">
+                            <span data-i18n="report_cat_pay">Pembayaran / QRIS</span>
+                        </button>
+                        <button type="button" data-report-cat="Stok / Produk" onclick="selectReportCategory(this)"
+                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-left transition active:scale-95 cursor-pointer border-neutral-700/80 bg-[#141414] text-neutral-300 hover:border-neutral-500">
+                            <span data-i18n="report_cat_stock">Stok / Produk</span>
+                        </button>
+                        <button type="button" data-report-cat="Lainnya" onclick="selectReportCategory(this)"
+                            class="report-cat-btn px-3 py-2 rounded-xl border text-xs font-semibold text-left transition active:scale-95 cursor-pointer border-neutral-700/80 bg-[#141414] text-neutral-300 hover:border-neutral-500">
+                            <span data-i18n="report_cat_other">Lainnya</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="reportIssuePage" data-i18n="report_issue_page_label" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">Halaman / Bagian (Opsional)</label>
+                    <input type="text" id="reportIssuePage" data-i18n-placeholder="report_issue_page_ph" placeholder="Contoh: Katalog, Refund Dana, Pembayaran..."
+                        class="w-full bg-[#141414] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500 transition">
+                </div>
+
+                <div>
+                    <label for="reportIssueDetail" data-i18n="report_issue_detail_label" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">Detail Masalah</label>
+                    <textarea id="reportIssueDetail" rows="3" data-i18n-placeholder="report_issue_detail_ph" placeholder="Jelaskan kendala yang Anda alami agar segera kami perbaiki..."
+                        class="w-full bg-[#141414] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500 transition resize-none"></textarea>
+                    <p id="reportIssueError" class="hidden text-[11px] font-medium text-red-400 mt-1.5"></p>
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <button type="button" onclick="closeReportIssueModal()" data-i18n="btn_close"
+                        class="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-xs sm:text-sm font-semibold text-neutral-300 transition active:scale-95 cursor-pointer">
+                        Tutup
+                    </button>
+                    <button type="submit"
+                        class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl brand-red brand-red-hover text-white text-xs sm:text-sm font-bold shadow-lg transition active:scale-[0.98] cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Z"/></svg>
+                        <span data-i18n="report_issue_submit">Kirim via WhatsApp</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Modal Pop-Up Besar: Tutorial Menambahkan Aplikasi Netplikun (Android & iPhone) -->
     <div id="installTutorialModal" onclick="if(event.target === this) closeInstallTutorialModal()" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
@@ -2644,7 +2725,7 @@
 
             <div class="pt-2.5 border-t border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
                 <span>Netplikun Premium</span>
-                <span>v3.0.0</span>
+                <span>v3.1.0</span>
             </div>
         </aside>
     </div>
@@ -3110,6 +3191,21 @@
                 product_details: 'Keterangan Produk',
                 install_title: 'Tambahkan Aplikasi',
                 install_subtitle: 'Pasang aplikasi untuk mempermudah akses dan dapat dibuka kapan saja',
+                report_issue_btn: 'Laporkan Masalah',
+                report_issue_title: 'Laporkan Masalah',
+                report_issue_subtitle: 'Bantu kami memperbaiki kendala yang Anda temui',
+                report_issue_cat_label: 'Jenis Masalah',
+                report_cat_ui: 'Bug / Tampilan',
+                report_cat_pay: 'Pembayaran / QRIS',
+                report_cat_stock: 'Stok / Produk',
+                report_cat_other: 'Lainnya',
+                report_issue_page_label: 'Halaman / Bagian (Opsional)',
+                report_issue_page_ph: 'Contoh: Katalog, Refund Dana, Pembayaran...',
+                report_issue_detail_label: 'Detail Masalah',
+                report_issue_detail_ph: 'Jelaskan kendala yang Anda alami agar segera kami perbaiki...',
+                report_issue_submit: 'Kirim via WhatsApp',
+                report_issue_err_empty: 'Mohon isi detail masalah terlebih dahulu.',
+                btn_close: 'Tutup',
                 dash_seo_desc: 'Netplikun Premium menyediakan layanan digital aplikasi premium terpercaya seperti streaming, musik, desain, dan produktivitas dengan stok real-time, harga terjangkau, pembayaran QRIS/USDT, serta garansi penuh.',
                 install_android_title: 'Cara Pemasangan di Android',
                 install_android_sub: 'Menggunakan Google Chrome',
@@ -3393,6 +3489,21 @@
                 product_details: 'Product Details',
                 install_title: 'Add App',
                 install_subtitle: 'Install the app for easier access and open it anytime',
+                report_issue_btn: 'Report an Issue',
+                report_issue_title: 'Report an Issue',
+                report_issue_subtitle: 'Help us fix any issue you encountered',
+                report_issue_cat_label: 'Issue Type',
+                report_cat_ui: 'Bug / Display',
+                report_cat_pay: 'Payment / QRIS',
+                report_cat_stock: 'Stock / Product',
+                report_cat_other: 'Other',
+                report_issue_page_label: 'Page / Section (Optional)',
+                report_issue_page_ph: 'Example: Catalog, Refund, Payment...',
+                report_issue_detail_label: 'Issue Details',
+                report_issue_detail_ph: 'Describe the issue you encountered so we can fix it quickly...',
+                report_issue_submit: 'Send via WhatsApp',
+                report_issue_err_empty: 'Please describe the issue first.',
+                btn_close: 'Close',
                 dash_seo_desc: 'Netplikun Premium provides trusted premium digital app services including streaming, music, design, and productivity with real-time stock, affordable prices, QRIS/USDT payments, and full warranty.',
                 install_android_title: 'How to Install on Android',
                 install_android_sub: 'Using Google Chrome',
@@ -4954,6 +5065,97 @@
             refreshAllProductsFromServer(true);
         });
 
+
+        // ========================
+        // FITUR LAPORKAN MASALAH (DASHBOARD)
+        // ========================
+        let selectedReportCategory = 'Bug / Error Tampilan';
+
+        window.selectReportCategory = function(btn) {
+            if (!btn) return;
+            selectedReportCategory = btn.getAttribute('data-report-cat') || 'Lainnya';
+            document.querySelectorAll('#reportCategoryGroup .report-cat-btn').forEach(el => {
+                const isActive = el === btn;
+                el.classList.toggle('border-amber-500/60', isActive);
+                el.classList.toggle('bg-amber-500/15', isActive);
+                el.classList.toggle('text-amber-300', isActive);
+                el.classList.toggle('border-neutral-700/80', !isActive);
+                el.classList.toggle('bg-[#141414]', !isActive);
+                el.classList.toggle('text-neutral-300', !isActive);
+            });
+        };
+
+        window.openReportIssueModal = function() {
+            const errEl = document.getElementById('reportIssueError');
+            if (errEl) {
+                errEl.textContent = '';
+                errEl.classList.add('hidden');
+            }
+            showModal('reportIssueModal');
+        };
+
+        window.closeReportIssueModal = function() {
+            hideModal('reportIssueModal');
+        };
+
+        function resolveReportWaBaseUrl() {
+            const raw = (storeSettings && storeSettings.contactWaMainEnabled && storeSettings.contactWaMain)
+                ? String(storeSettings.contactWaMain).trim()
+                : (storeSettings && storeSettings.contactWaBackupEnabled && storeSettings.contactWaBackup)
+                    ? String(storeSettings.contactWaBackup).trim()
+                    : 'https://wa.me/6288287606169';
+            if (/^https?:\/\//i.test(raw)) return raw;
+            const digits = raw.replace(/\D/g, '');
+            return digits ? `https://wa.me/${digits}` : 'https://wa.me/6288287606169';
+        }
+
+        window.submitReportIssue = function(e) {
+            if (e) e.preventDefault();
+            const pageInput = document.getElementById('reportIssuePage');
+            const detailInput = document.getElementById('reportIssueDetail');
+            const errEl = document.getElementById('reportIssueError');
+            const detail = detailInput ? detailInput.value.trim() : '';
+            const pageText = pageInput ? pageInput.value.trim() : '';
+
+            if (!detail) {
+                if (errEl) {
+                    errEl.textContent = t('report_issue_err_empty');
+                    errEl.classList.remove('hidden');
+                }
+                if (detailInput) detailInput.focus();
+                return;
+            }
+            if (errEl) {
+                errEl.textContent = '';
+                errEl.classList.add('hidden');
+            }
+
+            const isEn = currentLang === 'en';
+            const brand = (storeSettings && storeSettings.storeName) ? storeSettings.storeName : 'Netplikun Premium';
+            const lines = isEn
+                ? [
+                    `*ISSUE REPORT - ${brand} (v3.1.0)*`,
+                    `Category: ${selectedReportCategory}`,
+                    pageText ? `Page/Section: ${pageText}` : null,
+                    `Details: ${detail}`
+                  ]
+                : [
+                    `*LAPORAN MASALAH - ${brand} (v3.1.0)*`,
+                    `Jenis: ${selectedReportCategory}`,
+                    pageText ? `Halaman/Bagian: ${pageText}` : null,
+                    `Detail: ${detail}`
+                  ];
+            const msg = lines.filter(Boolean).join('\n');
+            const baseUrl = resolveReportWaBaseUrl();
+            const sep = baseUrl.includes('?') ? '&' : '?';
+            const targetUrl = `${baseUrl}${sep}text=${encodeURIComponent(msg)}`;
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+
+            if (pageInput) pageInput.value = '';
+            if (detailInput) detailInput.value = '';
+            closeReportIssueModal();
+        };
+
         // ========================
         // MANAJEMEN TUMPUKAN MODAL + ANIMASI IPHONE + TOMBOL BACK + KUNCI TERIMA KASIH
         // ========================
@@ -5022,9 +5224,12 @@
 
             document.body.style.overflow = 'hidden';
 
-            // Kunci riwayat browser agar tombol Back tidak dapat menutup layar terima kasih
+            // Pastikan guard history aktif agar tombol Back tidak dapat menutup layar terima kasih
             try {
-                history.pushState({ thankYouLock: true }, '');
+                const st = window.history.state || {};
+                if (st.netplikunGuard !== 'app-active') {
+                    window.history.pushState({ netplikunGuard: 'app-active', netplikunView: activeAppView }, '', window.location.href);
+                }
             } catch (_) {}
         }
 
@@ -5092,16 +5297,19 @@
 
             if (!modalStack.includes(modalId)) {
                 modalStack.push(modalId);
-                try {
-                    history.pushState({ modalDepth: modalStack.length }, '');
-                } catch (_) {}
             }
+            try {
+                const st = window.history.state || {};
+                if (st.netplikunGuard !== 'app-active') {
+                    window.history.pushState({ netplikunGuard: 'app-active', netplikunView: activeAppView }, '', window.location.href);
+                }
+            } catch (_) {}
             document.body.style.overflow = 'hidden';
         }
 
         function hideModal(modalId, fromPopState = false) {
             const el = document.getElementById(modalId);
-            if (!el || el.classList.contains('hidden')) return;
+            if (!el || el.classList.contains('hidden') || el.classList.contains('is-closing')) return;
 
             const idx = modalStack.lastIndexOf(modalId);
             if (idx !== -1) modalStack.splice(idx, 1);
@@ -5128,33 +5336,7 @@
                     document.body.style.overflow = '';
                 }
             }, 240);
-
-            if (!fromPopState) {
-                pendingHistoryBacks++;
-                try {
-                    history.back();
-                } catch (_) {
-                    pendingHistoryBacks = Math.max(0, pendingHistoryBacks - 1);
-                }
-            }
         }
-
-        window.addEventListener('popstate', () => {
-            if (isThankYouLocked) {
-                try {
-                    history.pushState({ thankYouLock: true }, '');
-                } catch (_) {}
-                return;
-            }
-            if (pendingHistoryBacks > 0) {
-                pendingHistoryBacks--;
-                return;
-            }
-            if (modalStack.length > 0) {
-                const topModalId = modalStack[modalStack.length - 1];
-                hideModal(topModalId, true);
-            }
-        });
 
         // ========================
         // STATE EDITOR LOGO 1:1
@@ -7495,28 +7677,15 @@
                 window.closeSideNav();
             }
 
-            // Sinkronisasi History API agar stack selalu tepat: [0: exit-sentinel] -> [1: dashboard] -> [2: sub-halaman]
+            // Sinkronisasi History API aman: selalu pertahankan [0: exit-sentinel] -> [1: app-active] tanpa mundur riwayat browser
             if (!instant && !fromPopState && window.history && typeof window.history.pushState === 'function') {
                 try {
                     const st = window.history.state || {};
-                    if (nextView !== 'dashboard') {
-                        if (st.netplikunGuard === 'exit-sentinel' || !st.netplikunView) {
-                            window.history.replaceState({ netplikunGuard: 'exit-sentinel' }, '', window.location.href);
-                            window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
-                            window.history.pushState({ netplikunView: nextView }, '', window.location.href);
-                        } else if (st.netplikunView === 'dashboard') {
-                            window.history.pushState({ netplikunView: nextView }, '', window.location.href);
-                        } else {
-                            window.history.replaceState({ netplikunView: nextView }, '', window.location.href);
-                        }
-                    } else if (prevView !== 'dashboard') {
-                        // Klik Dashboard di Menu Utama / "Kembali ke Dashboard" -> pop 1 entri sub-halaman agar kembali tepat ke [1: dashboard]
-                        if (st.netplikunView === prevView) {
-                            isProgrammaticBackToDashboard = true;
-                            window.history.back();
-                            return;
-                        }
-                        window.history.replaceState({ netplikunView: 'dashboard' }, '', window.location.href);
+                    if (st.netplikunGuard !== 'app-active') {
+                        window.history.replaceState({ netplikunGuard: 'exit-sentinel' }, '', window.location.href);
+                        window.history.pushState({ netplikunGuard: 'app-active', netplikunView: nextView }, '', window.location.href);
+                    } else {
+                        window.history.replaceState({ netplikunGuard: 'app-active', netplikunView: nextView }, '', window.location.href);
                     }
                 } catch (_) {}
             }
@@ -8948,17 +9117,14 @@
                 } catch (_) {}
             }
 
-            // Saat layar disentuh dan posisi masih di index 0 (exit-sentinel), dorong TEPAT 1 entri [dashboard]
-            // (dan 1 entri sub-halaman bila sedang di sub-halaman) agar tekan Back di Dashboard selalu pas 2x untuk keluar
+            // Saat layar disentuh dan posisi masih di index 0 (exit-sentinel), dorong TEPAT 1 entri [app-active]
+            // agar tekan Back selalu tertangkap di dalam aplikasi dan tidak pernah langsung mundur ke halaman web sebelumnya
             const ensureUserActivatedGuard = () => {
                 if (!window.history || typeof window.history.pushState !== 'function') return;
                 try {
                     const st = window.history.state || {};
-                    if (st.netplikunGuard === 'exit-sentinel' || !st.netplikunView) {
-                        window.history.pushState({ netplikunView: 'dashboard' }, '', window.location.href);
-                        if (activeAppView !== 'dashboard') {
-                            window.history.pushState({ netplikunView: activeAppView }, '', window.location.href);
-                        }
+                    if (st.netplikunGuard !== 'app-active') {
+                        window.history.pushState({ netplikunGuard: 'app-active', netplikunView: activeAppView }, '', window.location.href);
                     }
                 } catch (_) {}
             };
@@ -8966,11 +9132,16 @@
             window.addEventListener('touchstart', ensureUserActivatedGuard, { capture: true, passive: true });
             window.addEventListener('keydown', ensureUserActivatedGuard, { capture: true, passive: true });
 
+            const rearmAppHistoryGuard = () => {
+                try {
+                    window.history.pushState({ netplikunGuard: 'app-active', netplikunView: activeAppView }, '', window.location.href);
+                } catch (_) {}
+            };
+
             window.addEventListener('popstate', () => {
-                // Jika dipicu oleh klik tombol "Dashboard" / "Kembali ke Dashboard" di UI
-                if (isProgrammaticBackToDashboard) {
-                    isProgrammaticBackToDashboard = false;
-                    window.switchAppView('dashboard', { fromPopState: true });
+                // Layar Terima Kasih terkunci sampai tombol Kembali ke Beranda ditekan
+                if (isThankYouLocked) {
+                    rearmAppHistoryGuard();
                     return;
                 }
 
@@ -8978,13 +9149,20 @@
                 const sideNav = document.getElementById('sideNavOverlay');
                 if (sideNav && sideNav.classList.contains('is-open')) {
                     window.closeSideNav();
-                    try { window.history.pushState({ netplikunView: activeAppView }, '', window.location.href); } catch (_) {}
+                    rearmAppHistoryGuard();
                     return;
                 }
 
-                // Tutup modal yang sedang terbuka (termasuk Pembayaran QRIS #orderModal, USD, Busy, Detail Produk, dll.)
+                // Tutup modal teratas dari modalStack jika ada
+                if (Array.isArray(modalStack) && modalStack.length > 0) {
+                    const topModalId = modalStack[modalStack.length - 1];
+                    hideModal(topModalId, true);
+                    rearmAppHistoryGuard();
+                    return;
+                }
+
+                // Fallback: tutup modal lain yang sedang terbuka di DOM (termasuk QRIS, USD, Busy, Detail Produk, dll.)
                 const modalClosers = [
-                    ['thankYouModal', 'closeThankYouModal'],
                     ['busyConfirmModal', 'closeBusyConfirmModal'],
                     ['usdMethodModal', 'closeUsdMethodModal'],
                     ['waContactModal', 'closeWaContactModal'],
@@ -8993,6 +9171,7 @@
                     ['logoEditorModal', 'closeLogoEditorModal'],
                     ['orderModal', 'closeOrderModal'],
                     ['productDetailModal', 'closeProductDetail'],
+                    ['reportIssueModal', 'closeReportIssueModal'],
                     ['installTutorialModal', 'closeInstallTutorialModal'],
                     ['settingsModal', 'closeSettingsModal'],
                     ['productModal', 'closeProductModal'],
@@ -9001,22 +9180,23 @@
                 ];
                 for (const [modalId, closerFn] of modalClosers) {
                     const modalEl = document.getElementById(modalId);
-                    if (modalEl && !modalEl.classList.contains('hidden')) {
-                        if (typeof window[closerFn] === 'function') {
+                    if (modalEl && !modalEl.classList.contains('hidden') && !modalEl.classList.contains('is-closing')) {
+                        if (typeof hideModal === 'function') {
+                            hideModal(modalId, true);
+                        } else if (typeof window[closerFn] === 'function') {
                             window[closerFn]();
-                        } else if (typeof hideModal === 'function') {
-                            hideModal(modalId);
                         } else {
                             modalEl.classList.add('hidden');
                         }
-                        try { window.history.pushState({ netplikunView: activeAppView }, '', window.location.href); } catch (_) {}
+                        rearmAppHistoryGuard();
                         return;
                     }
                 }
 
-                // Dari Katalog / Ketentuan / Refund / Kontak -> kembali ke Dashboard
+                // Dari Katalog / Ketentuan / Refund / Kontak -> kembali ke Dashboard & tetap jaga guard history
                 if (activeAppView !== 'dashboard') {
                     window.switchAppView('dashboard', { fromPopState: true });
+                    rearmAppHistoryGuard();
                     return;
                 }
 
