@@ -224,8 +224,10 @@
             overflow: hidden;
             line-height: 1;
             gap: 0;
+            opacity: 1;
             transition:
                 padding 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
                 background-color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
@@ -250,14 +252,29 @@
             line-height: 1;
             display: block;
         }
-        #floatingBackBtn.is-scrolled {
+        #floatingBackBtn.is-scrolled,
+        #floatingBackBtn.back-pre-enter,
+        #floatingBackBtn.back-leaving {
             padding: 0 4px;
             border-radius: 9999px;
         }
-        #floatingBackBtn.is-scrolled .back-label-wrap {
+        #floatingBackBtn.is-scrolled .back-label-wrap,
+        #floatingBackBtn.back-pre-enter .back-label-wrap,
+        #floatingBackBtn.back-leaving .back-label-wrap {
             grid-template-columns: 0fr;
             margin-left: 0;
             opacity: 0;
+        }
+        #floatingBackBtn.back-pre-enter {
+            transition: none !important;
+            opacity: 0;
+        }
+        #floatingBackBtn.back-pre-enter .back-label-wrap {
+            transition: none !important;
+        }
+        #floatingBackBtn.back-leaving {
+            opacity: 0;
+            pointer-events: none;
         }
         #navStatusBadge {
             box-sizing: border-box;
@@ -5062,6 +5079,9 @@
             }, 1900);
         };
 
+        let backBtnHideTimer = null;
+        let backBtnEnterRaf = null;
+
         function syncFloatingTopBarVisibility(animateIsland = true) {
             const wrap = document.getElementById('floatingStatusWrap');
             const backBtn = document.getElementById('floatingBackBtn');
@@ -5069,9 +5089,53 @@
             if (!wrap) return;
             const showBack = activeAppView !== 'dashboard';
             const showStatus = Boolean(storeSettings && storeSettings.statusEnabled);
-            if (backBtn) backBtn.classList.toggle('hidden', !showBack);
+
+            if (backBtnHideTimer) {
+                clearTimeout(backBtnHideTimer);
+                backBtnHideTimer = null;
+            }
+            if (backBtnEnterRaf) {
+                cancelAnimationFrame(backBtnEnterRaf);
+                backBtnEnterRaf = null;
+            }
+
             if (badge) badge.classList.toggle('hidden', !showStatus);
-            wrap.classList.toggle('hidden', !showBack && !showStatus);
+
+            if (backBtn) {
+                const wasHidden = backBtn.classList.contains('hidden') || backBtn.classList.contains('back-leaving');
+                if (showBack) {
+                    wrap.classList.remove('hidden');
+                    if (animateIsland && wasHidden) {
+                        backBtn.classList.remove('back-leaving', 'hidden');
+                        backBtn.classList.add('back-pre-enter');
+                        void backBtn.offsetWidth;
+                        backBtnEnterRaf = requestAnimationFrame(() => {
+                            backBtnEnterRaf = null;
+                            backBtn.classList.remove('back-pre-enter');
+                        });
+                    } else {
+                        backBtn.classList.remove('back-pre-enter', 'back-leaving', 'hidden');
+                    }
+                } else {
+                    backBtn.classList.remove('back-pre-enter');
+                    if (animateIsland && !wasHidden) {
+                        backBtn.classList.add('back-leaving');
+                        backBtnHideTimer = setTimeout(() => {
+                            backBtnHideTimer = null;
+                            backBtn.classList.add('hidden');
+                            backBtn.classList.remove('back-leaving');
+                            wrap.classList.toggle('hidden', !showStatus);
+                        }, 260);
+                    } else {
+                        backBtn.classList.add('hidden');
+                        backBtn.classList.remove('back-leaving');
+                        wrap.classList.toggle('hidden', !showStatus);
+                    }
+                }
+            } else {
+                wrap.classList.toggle('hidden', !showBack && !showStatus);
+            }
+
             if (dynamicIslandPeekTimer) {
                 clearTimeout(dynamicIslandPeekTimer);
                 dynamicIslandPeekTimer = null;
