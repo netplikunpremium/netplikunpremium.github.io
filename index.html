@@ -182,6 +182,93 @@
             mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.82) 48%, transparent 100%);
             transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .floating-back-pill {
+            background: transparent !important;
+            border: none !important;
+            color: #A1A1AA;
+        }
+        .floating-back-pill:hover {
+            background: transparent !important;
+            color: #FFFFFF;
+        }
+        html.light-mode .floating-back-pill {
+            background: transparent !important;
+            border: none !important;
+            color: #52525B !important;
+        }
+        html.light-mode .floating-back-pill:hover {
+            background: transparent !important;
+            color: #111827 !important;
+        }
+        /* Efek Animasi Dynamic Island iPhone untuk Badge Status (Online/Sibuk/Offline) */
+        #navStatusBadge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 20px;
+            min-width: 20px;
+            padding: 0 7px;
+            border-radius: 9999px;
+            overflow: hidden;
+            transform-origin: right center;
+            transition:
+                padding 0.42s cubic-bezier(0.34, 1.42, 0.64, 1),
+                min-width 0.42s cubic-bezier(0.34, 1.42, 0.64, 1),
+                transform 0.38s cubic-bezier(0.34, 1.48, 0.64, 1),
+                background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, padding;
+        }
+        #navStatusBadge.di-collapsed,
+        html.light-mode #navStatusBadge.di-collapsed {
+            padding: 0 4px;
+            min-width: 16px;
+            background-color: transparent !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        #navStatusBadge.di-pulse-collapse {
+            animation: dynamicIslandCollapse 0.42s cubic-bezier(0.34, 1.45, 0.64, 1);
+        }
+        #navStatusBadge.di-pulse-expand {
+            animation: dynamicIslandExpand 0.44s cubic-bezier(0.34, 1.45, 0.64, 1);
+        }
+        #navStatusLabel {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            max-width: 84px;
+            margin-left: 5px;
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            transform-origin: left center;
+            transition:
+                max-width 0.38s cubic-bezier(0.32, 1.25, 0.6, 1),
+                margin-left 0.34s cubic-bezier(0.32, 1.25, 0.6, 1),
+                opacity 0.22s ease,
+                transform 0.32s cubic-bezier(0.32, 1.25, 0.6, 1);
+        }
+        #navStatusBadge.di-collapsed #navStatusLabel {
+            max-width: 0 !important;
+            margin-left: 0 !important;
+            opacity: 0 !important;
+            transform: translateX(-4px) scale(0.75) !important;
+        }
+        @keyframes dynamicIslandCollapse {
+            0%   { transform: scaleX(1) scaleY(1); }
+            38%  { transform: scaleX(0.86) scaleY(1.12); }
+            72%  { transform: scaleX(1.06) scaleY(0.95); }
+            100% { transform: scaleX(1) scaleY(1); }
+        }
+        @keyframes dynamicIslandExpand {
+            0%   { transform: scaleX(0.88) scaleY(1.08); }
+            48%  { transform: scaleX(1.07) scaleY(0.95); }
+            78%  { transform: scaleX(0.98) scaleY(1.02); }
+            100% { transform: scaleX(1) scaleY(1); }
+        }
         #topScrollGlassVeil.is-scrolled {
             opacity: 1;
         }
@@ -808,17 +895,17 @@
             color: #92400E !important;
         }
         html.light-mode .status-pill-online {
-            background-color: #ECFDF5 !important;
+            background-color: rgba(236, 253, 245, 0.92) !important;
             border-color: #A7F3D0 !important;
             color: #047857 !important;
         }
         html.light-mode .status-pill-busy {
-            background-color: #FFFBEB !important;
+            background-color: rgba(255, 251, 235, 0.92) !important;
             border-color: #FDE68A !important;
             color: #B45309 !important;
         }
         html.light-mode .status-pill-offline {
-            background-color: #FEF2F2 !important;
+            background-color: rgba(254, 242, 242, 0.92) !important;
             border-color: #FECACA !important;
             color: #B91C1C !important;
         }
@@ -1029,18 +1116,23 @@
     <!-- Lapisan Glass Blur Progresif Mulai Saat Menyentuh Area Online/Sibuk/Offline -->
     <div id="topScrollGlassVeil" style="top: 56px;" aria-hidden="true"></div>
 
-    <!-- Badge Status Layanan Terpisah & Terkunci di Bawah Ikon Kunci/Admin (Tidak Ikut Ter-scroll) -->
-    <div id="floatingStatusWrap" class="hidden fixed left-0 right-0 z-[38] pointer-events-none" style="top: 62px;">
-        <div class="max-w-6xl mx-auto px-2 sm:px-4 flex justify-end">
-            <span id="navStatusBadge" class="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] sm:text-xs font-semibold tracking-tight leading-none shadow-md backdrop-blur-md shrink-0">
-                <span id="navStatusDot" class="w-2 h-2 rounded-full shrink-0"></span>
+    <!-- Baris Terkunci Terpisah: Kembali ke Dashboard (Kiri) & Status Layanan (Kanan, sejajar Kunci/Admin) -->
+    <div id="floatingStatusWrap" class="hidden fixed left-0 right-0 z-[38] pointer-events-none" style="top: 64px;">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-between gap-2">
+            <button id="floatingBackBtn" type="button" onclick="switchAppView('dashboard')"
+                class="hidden pointer-events-auto floating-back-pill inline-flex items-center gap-1 py-0.5 text-[10px] sm:text-[11px] font-semibold tracking-tight leading-none transition active:scale-95 cursor-pointer shrink-0">
+                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
+            </button>
+            <span id="navStatusBadge" onclick="peekDynamicIslandStatus()" class="hidden ml-auto pointer-events-auto inline-flex items-center border text-[10px] sm:text-[11px] font-semibold tracking-tight leading-none shadow-sm backdrop-blur-md shrink-0 cursor-pointer select-none">
+                <span id="navStatusDot" class="w-1.5 h-1.5 rounded-full shrink-0"></span>
                 <span id="navStatusLabel">Online</span>
             </span>
         </div>
     </div>
 
     <!-- Konten Utama -->
-    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-3.5 sm:py-8">
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 pt-10 sm:pt-12 pb-3.5 sm:pb-8">
         <!-- Panel Kontrol Admin (Selalu Tampil di Semua Halaman Saat Mode Admin Aktif) -->
         <div id="adminBanner" class="hidden mb-5 p-3.5 sm:p-4 rounded-2xl bg-red-950/30 border border-red-800/60 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
             <div class="flex items-center gap-2 min-w-0">
@@ -1148,12 +1240,6 @@
 
         <!-- VIEW 1: KATALOG LAYANAN DIGITAL -->
         <div id="viewCatalog" class="hidden">
-        <div class="mb-3">
-            <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
-            </button>
-        </div>
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 sm:mb-6">
             <div class="min-w-0">
                 <div class="flex items-center flex-wrap gap-2.5">
@@ -1258,10 +1344,6 @@
         <!-- VIEW 2: KETENTUAN UMUM -->
         <section id="viewTerms" class="hidden space-y-5">
             <div>
-                <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
-                </button>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h2 data-i18n="nav_terms" class="text-xl sm:text-2xl font-bold text-white">Ketentuan Umum</h2>
@@ -1282,10 +1364,6 @@
         <!-- VIEW 3: REFUND DANA -->
         <section id="viewRefund" class="hidden space-y-5">
             <div>
-                <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
-                </button>
                 <h2 data-i18n="nav_refund" class="text-xl sm:text-2xl font-bold text-white">Refund Dana</h2>
                 <p data-i18n="refund_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Hitung estimasi nominal refund berdasarkan produk, durasi garansi, dan riwayat klaim</p>
             </div>
@@ -1570,10 +1648,6 @@
         <!-- VIEW 4: KONTAK ADMIN -->
         <section id="viewContact" class="hidden space-y-5">
             <div>
-                <button type="button" onclick="switchAppView('dashboard')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition active:scale-95 cursor-pointer mb-2">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    <span data-i18n="back_to_dashboard">Kembali ke Dashboard</span>
-                </button>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h2 data-i18n="nav_contact" class="text-xl sm:text-2xl font-bold text-white">Kontak Admin</h2>
@@ -1617,6 +1691,12 @@
                     var targetEl = document.getElementById(map[savedView]);
                     if (dashEl) dashEl.classList.add('hidden');
                     if (targetEl) targetEl.classList.remove('hidden');
+                    var fWrap = document.getElementById('floatingStatusWrap');
+                    var fBack = document.getElementById('floatingBackBtn');
+                    var fBadge = document.getElementById('navStatusBadge');
+                    if (fWrap) fWrap.classList.remove('hidden');
+                    if (fBack) fBack.classList.remove('hidden');
+                    if (fBadge) fBadge.classList.add('di-collapsed');
                 }
             } catch (_) {}
         })();
@@ -1625,7 +1705,7 @@
     <!-- Footer -->
     <footer class="relative z-10 shrink-0 border-t border-neutral-800 pt-3 pb-3 sm:py-6 px-4 text-center text-xs text-neutral-500 space-y-0.5 sm:space-y-1" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));">
         <div>&copy; 2026 <span id="footerBrandName">Netplikun Premium</span></div>
-        <div class="text-[11px] text-neutral-500/80">v2.2.2</div>
+        <div class="text-[11px] text-neutral-500/80">v2.2.3</div>
     </footer>
 
     <!-- Modal Pop-Up Besar: Tutorial Menambahkan Aplikasi Netplikun (Android & iPhone) -->
@@ -2273,7 +2353,7 @@
 
             <div class="pt-2.5 border-t border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
                 <span>Netplikun Premium</span>
-                <span>v2.2.2</span>
+                <span>v2.2.3</span>
             </div>
         </aside>
     </div>
@@ -4915,6 +4995,55 @@
         positionFloatingStatusBadge();
         updateHeaderScrollGlass();
 
+        let activeAppView = 'dashboard';
+        let isProgrammaticBackToDashboard = false;
+
+        let dynamicIslandPeekTimer = null;
+        let lastDynamicIslandCollapsed = null;
+
+        function setDynamicIslandCollapsed(shouldCollapse, animate = true) {
+            const badge = document.getElementById('navStatusBadge');
+            if (!badge) return;
+            const changed = lastDynamicIslandCollapsed !== null && lastDynamicIslandCollapsed !== shouldCollapse;
+            lastDynamicIslandCollapsed = shouldCollapse;
+            badge.classList.toggle('di-collapsed', shouldCollapse);
+            if (animate && changed) {
+                badge.classList.remove('di-pulse-collapse', 'di-pulse-expand');
+                void badge.offsetWidth;
+                badge.classList.add(shouldCollapse ? 'di-pulse-collapse' : 'di-pulse-expand');
+            }
+        }
+
+        window.peekDynamicIslandStatus = function() {
+            if (activeAppView === 'dashboard') return;
+            if (dynamicIslandPeekTimer) clearTimeout(dynamicIslandPeekTimer);
+            setDynamicIslandCollapsed(false, true);
+            dynamicIslandPeekTimer = setTimeout(() => {
+                dynamicIslandPeekTimer = null;
+                if (activeAppView !== 'dashboard') {
+                    setDynamicIslandCollapsed(true, true);
+                }
+            }, 1900);
+        };
+
+        function syncFloatingTopBarVisibility(animateIsland = true) {
+            const wrap = document.getElementById('floatingStatusWrap');
+            const backBtn = document.getElementById('floatingBackBtn');
+            const badge = document.getElementById('navStatusBadge');
+            if (!wrap) return;
+            const showBack = activeAppView !== 'dashboard';
+            const showStatus = Boolean(storeSettings && storeSettings.statusEnabled);
+            if (backBtn) backBtn.classList.toggle('hidden', !showBack);
+            if (badge) badge.classList.toggle('hidden', !showStatus);
+            wrap.classList.toggle('hidden', !showBack && !showStatus);
+            if (dynamicIslandPeekTimer) {
+                clearTimeout(dynamicIslandPeekTimer);
+                dynamicIslandPeekTimer = null;
+            }
+            setDynamicIslandCollapsed(showBack, animateIsland);
+            requestAnimationFrame(positionFloatingStatusBadge);
+        }
+
         function renderStoreStatusBadge() {
             const wrap = document.getElementById('floatingStatusWrap');
             const badge = document.getElementById('navStatusBadge');
@@ -4928,26 +5057,27 @@
                 : 'online';
 
             if (!enabled) {
-                wrap.classList.add('hidden');
+                syncFloatingTopBarVisibility(false);
                 return;
             }
 
-            wrap.classList.remove('hidden');
-            const basePill = 'pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] sm:text-xs font-semibold tracking-tight leading-none shadow-md backdrop-blur-md shrink-0';
+            const isCollapsedNow = activeAppView !== 'dashboard';
+            const collapsedCls = isCollapsedNow ? ' di-collapsed' : '';
+            const basePill = 'ml-auto pointer-events-auto inline-flex items-center border text-[10px] sm:text-[11px] font-semibold tracking-tight leading-none shadow-sm backdrop-blur-md shrink-0 cursor-pointer select-none';
             if (status === 'online') {
-                badge.className = `status-pill-online ${basePill} bg-[#14291E]/90 border-emerald-500/45 text-emerald-400`;
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
+                badge.className = `status-pill-online ${basePill} bg-[#14291E]/90 border-emerald-500/45 text-emerald-400${collapsedCls}`;
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0';
                 label.textContent = t('status_badge_online');
             } else if (status === 'busy') {
-                badge.className = `status-pill-busy ${basePill} bg-[#2B2112]/90 border-amber-500/45 text-amber-400`;
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                badge.className = `status-pill-busy ${basePill} bg-[#2B2112]/90 border-amber-500/45 text-amber-400${collapsedCls}`;
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
                 label.textContent = t('status_badge_busy');
             } else {
-                badge.className = `status-pill-offline ${basePill} bg-[#2C1416]/90 border-red-500/45 text-red-400`;
-                dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
+                badge.className = `status-pill-offline ${basePill} bg-[#2C1416]/90 border-red-500/45 text-red-400${collapsedCls}`;
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-red-500 shrink-0';
                 label.textContent = t('status_badge_offline');
             }
-            requestAnimationFrame(positionFloatingStatusBadge);
+            syncFloatingTopBarVisibility(false);
         }
 
         function applyStoreSettings() {
@@ -6654,7 +6784,6 @@
         // ========================
         // NAVIGASI DRAWER (DASHBOARD / KATALOG / KETENTUAN UMUM / REFUND DANA)
         // ========================
-        let activeAppView = 'dashboard';
         let lastRefundCalc = null;
         let selectedRefundProductId = '';
         let selectedRefundVariantIdx = null;
@@ -7065,6 +7194,9 @@
             activeAppView = nextView;
 
             updateNavActiveStyles();
+            if (typeof syncFloatingTopBarVisibility === 'function') {
+                syncFloatingTopBarVisibility(!instant);
+            }
             if (!instant) {
                 window.closeSideNav();
             }
@@ -8429,7 +8561,6 @@
         renderGeneralTermsList();
         renderRefundDestinationUI();
         let exitHintToastTimer = null;
-        let isProgrammaticBackToDashboard = false;
 
         function showExitHintToast(message, durationMs = 2200) {
             let toast = document.getElementById('exitAppHintToast');
