@@ -1223,6 +1223,16 @@
         html.light-mode #navStatusBadge {
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
         }
+        .catalog-controls-blur {
+            background: linear-gradient(90deg, rgba(11, 11, 13, 0) 0%, rgba(11, 11, 13, 0.68) 24px, rgba(11, 11, 13, 0.86) 100%);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0px, #000 22px, #000 100%);
+            mask-image: linear-gradient(90deg, transparent 0px, #000 22px, #000 100%);
+        }
+        html.light-mode .catalog-controls-blur {
+            background: linear-gradient(90deg, rgba(242, 242, 247, 0) 0%, rgba(242, 242, 247, 0.68) 24px, rgba(242, 242, 247, 0.86) 100%);
+        }
 
         /* Modals, Side Drawer, Dropdowns, Toolbar & Footer - Solid iOS 18 */
         .catalog-toolbar {
@@ -1565,11 +1575,11 @@
             </div>
         </div>
 
-        <!-- Bar Filter Kategori Produk Atas + Pengalih Mata Uang (Rp / $) & Tampilan List / Grid -->
+        <!-- Bar Filter Kategori Produk Atas + Pengalih Mata Uang (Rp / $) & Tampilan List / Grid (Sejajar 1 Baris + Efek Blur) -->
         <div id="catalogToolbarAnchor" class="mb-4 sm:mb-5">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-                <div id="categoryFilterBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1 w-full md:w-auto md:flex-1 min-w-0"></div>
-                <div class="flex items-center justify-between md:justify-end gap-2 shrink-0">
+            <div class="relative flex items-center">
+                <div id="categoryFilterBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1 w-full min-w-0 pr-[162px] sm:pr-[188px]"></div>
+                <div class="catalog-controls-blur absolute right-0 top-1/2 -translate-y-1/2 z-10 flex items-center gap-1.5 pl-7 py-1 shrink-0">
                     <div role="group" aria-label="Pilihan Mata Uang" class="inline-flex items-center h-[28px] sm:h-[32px] rounded-full border border-neutral-700 bg-[#1E1E1E] overflow-hidden shrink-0 shadow-sm">
                         <button type="button" id="btnCurrencyIDR" onclick="setCurrency('IDR')" title="Rupiah (Rp)" aria-label="Mata Uang Rupiah" aria-pressed="true"
                             class="h-full flex items-center justify-center px-2.5 sm:px-3 border-r border-neutral-700 text-[11px] sm:text-xs font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer brand-red text-white shadow-inner">
