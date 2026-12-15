@@ -207,27 +207,20 @@
             gap: 0;
         }
         .back-label-wrap {
-            display: inline-grid;
-            grid-template-columns: 1fr;
+            display: inline-flex;
             align-items: center;
             margin-left: 4px;
             opacity: 1;
-            transition:
-                grid-template-columns 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-                margin-left 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.15s ease-out;
         }
         .back-label-wrap > span {
-            overflow: hidden;
             white-space: nowrap;
-            min-width: 0;
             line-height: 1;
             display: block;
         }
         #floatingBackBtn.is-scrolled .back-label-wrap {
-            grid-template-columns: 0fr;
-            margin-left: 0;
             opacity: 0;
+            pointer-events: none;
         }
         #navStatusBadge {
             display: inline-flex;
