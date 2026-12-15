@@ -210,8 +210,6 @@
             display: inline-flex;
             align-items: center;
             margin-left: 4px;
-            opacity: 1;
-            transition: opacity 0.15s ease-out;
         }
         .back-label-wrap > span {
             white-space: nowrap;
@@ -219,8 +217,7 @@
             display: block;
         }
         #floatingBackBtn.is-scrolled .back-label-wrap {
-            opacity: 0;
-            pointer-events: none;
+            display: none;
         }
         #navStatusBadge {
             display: inline-flex;
