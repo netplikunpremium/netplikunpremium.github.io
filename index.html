@@ -1481,7 +1481,7 @@
     </div>
 
     <!-- Konten Utama -->
-    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-3.5 sm:pb-8">
+    <main id="mainContent" class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-3.5 sm:pb-8">
         <!-- Panel Kontrol Admin (Selalu Tampil di Semua Halaman Saat Mode Admin Aktif) -->
         <div id="adminBanner" class="hidden mb-5 p-3.5 sm:p-4 rounded-2xl bg-red-950/30 border border-red-800/60 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
             <div class="flex items-center gap-2 min-w-0">
@@ -1600,7 +1600,7 @@
         </section>
 
         <!-- VIEW 1: KATALOG LAYANAN DIGITAL -->
-        <div id="viewCatalog" class="hidden pt-12 sm:pt-14">
+        <div id="viewCatalog" class="hidden">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 sm:mb-6">
             <div class="min-w-0">
                 <div class="flex items-center flex-wrap gap-2.5">
@@ -1680,7 +1680,7 @@
         </div>
 
         <!-- VIEW 2: KETENTUAN UMUM -->
-        <section id="viewTerms" class="hidden pt-12 sm:pt-14 space-y-5">
+        <section id="viewTerms" class="hidden space-y-5">
             <div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -1700,7 +1700,7 @@
         </section>
 
         <!-- VIEW 3: REFUND DANA -->
-        <section id="viewRefund" class="hidden pt-12 sm:pt-14 space-y-4 sm:space-y-5">
+        <section id="viewRefund" class="hidden space-y-4 sm:space-y-5">
             <div class="min-w-0">
                 <h2 data-i18n="nav_refund" class="text-xl sm:text-2xl font-bold text-white">Refund Dana</h2>
                 <p data-i18n="refund_subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1 leading-snug">Hitung estimasi nominal refund berdasarkan produk, durasi garansi, dan riwayat klaim</p>
@@ -1976,7 +1976,7 @@
         </section>
 
         <!-- VIEW 4: KONTAK ADMIN -->
-        <section id="viewContact" class="hidden pt-12 sm:pt-14 space-y-5">
+        <section id="viewContact" class="hidden space-y-5">
             <div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -2023,8 +2023,13 @@
                     if (targetEl) targetEl.classList.remove('hidden');
                     var fWrap = document.getElementById('floatingStatusWrap');
                     var fBack = document.getElementById('floatingBackBtn');
+                    var mEl = document.getElementById('mainContent');
                     if (fWrap) fWrap.classList.remove('hidden');
                     if (fBack) fBack.classList.remove('hidden');
+                    if (mEl) {
+                        mEl.classList.remove('pt-5', 'sm:pt-7');
+                        mEl.classList.add('pt-16', 'sm:pt-[72px]');
+                    }
                 }
             } catch (_) {}
         })();
@@ -2763,7 +2768,7 @@
             <div class="pt-2.5 border-t border-neutral-800 flex items-center justify-between gap-2">
                 <div class="flex flex-col leading-tight min-w-0">
                     <span class="text-[11px] font-medium text-neutral-400 truncate">Netplikun Premium</span>
-                    <span class="text-[10px] text-neutral-500 mt-0.5">v4.1.1</span>
+                    <span class="text-[10px] text-neutral-500 mt-0.5">v4.1.2</span>
                 </div>
                 <button id="btnAdminToggle" type="button" onclick="closeSideNav(); handleAdminAuth();" title="Masuk ke Administrasi" aria-label="Admin"
                     class="relative w-8 h-8 rounded-lg border border-neutral-800 bg-[#1C1C1E] hover:bg-neutral-800/80 text-neutral-300 flex items-center justify-center transition active:scale-90 cursor-pointer shrink-0">
@@ -5176,12 +5181,12 @@
             const brand = (storeSettings && storeSettings.storeName) ? storeSettings.storeName : 'Netplikun Premium';
             const lines = isEn
                 ? [
-                    `*ISSUE REPORT - ${brand} (v4.1.1)*`,
+                    `*ISSUE REPORT - ${brand} (v4.1.2)*`,
                     `Category: ${selectedReportCategory}`,
                     `Details: ${detail}`
                   ]
                 : [
-                    `*LAPORAN MASALAH - ${brand} (v4.1.1)*`,
+                    `*LAPORAN MASALAH - ${brand} (v4.1.2)*`,
                     `Jenis: ${selectedReportCategory}`,
                     `Detail: ${detail}`
                   ];
@@ -5565,6 +5570,13 @@
 
             if (dashBadge) dashBadge.classList.toggle('hidden', !showStatus);
             if (headerDot) headerDot.classList.toggle('hidden', !showStatus);
+            const mainEl = document.getElementById('mainContent');
+            if (mainEl) {
+                mainEl.classList.toggle('pt-5', !showBack);
+                mainEl.classList.toggle('sm:pt-7', !showBack);
+                mainEl.classList.toggle('pt-16', showBack);
+                mainEl.classList.toggle('sm:pt-[72px]', showBack);
+            }
 
             if (backBtn) {
                 const wasHidden = backBtn.classList.contains('hidden') || backBtn.classList.contains('back-leaving');
