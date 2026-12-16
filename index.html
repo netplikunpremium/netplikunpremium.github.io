@@ -14,22 +14,37 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://netplikunpremium.github.io/">
 
-    <!-- Structured Data (JSON-LD) agar Google mengenali Netplikun Premium sebagai Brand -->
+    <!-- Structured Data (JSON-LD) agar Google mengenali Netplikun Premium & Logonya -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Netplikun Premium",
-      "alternateName": ["Netplikun", "NETPLIKUN PREMIUM"],
-      "url": "https://netplikunpremium.github.io/"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Netplikun Premium",
+          "alternateName": ["Netplikun", "NETPLIKUN PREMIUM"],
+          "url": "https://netplikunpremium.github.io/"
+        },
+        {
+          "@type": "Organization",
+          "name": "Netplikun Premium",
+          "url": "https://netplikunpremium.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg",
+            "width": 1280,
+            "height": 1280
+          }
+        }
+      ]
     }
     </script>
 
-    <!-- Ikon Tab Browser (Favicon) -->
+    <!-- Ikon Tab Browser & Google Search (Favicon ICO + Fallback High-Res) -->
+    <link rel="icon" type="image/x-icon" sizes="any" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.ico">
+    <link rel="icon" type="image/x-icon" sizes="48x48" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.ico">
     <link rel="icon" type="image/jpeg" sizes="192x192" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
-    <link rel="icon" type="image/jpeg" sizes="512x512" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
-    <link rel="icon" type="image/jpeg" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
-    <link rel="shortcut icon" type="image/jpeg" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
     <link rel="preload" as="image" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
 
     <!-- Pengaturan Add to Home Screen (iPhone / iOS & Android) -->
