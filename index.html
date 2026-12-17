@@ -5632,7 +5632,7 @@
             const singleWidth = textEl.scrollWidth;
             if (singleWidth > viewport.clientWidth + 4 && plain) {
                 const safeMsg = escapeHtml(plain);
-                const chunk = `<span class="inline-block pr-6">${safeMsg} <span class="opacity-65 px-2">- -</span></span>`;
+                const chunk = `<span class="inline-flex items-center"><span>${safeMsg}</span><span class="opacity-65 px-5 select-none">- -</span></span>`;
                 textEl.innerHTML = chunk + chunk;
                 const dur = Math.max(8, Math.min(34, Math.round((singleWidth + 64) / 42)));
                 textEl.style.setProperty('--marquee-dur', `${dur}s`);
@@ -7569,23 +7569,80 @@
             syncSelectedWarningPresetToInput();
         };
 
-        function createWarningPresetRowEl(text = '', isActive = false) {
+        function setWarningPresetEditing(row, editing) {
+            if (!row) return;
+            const ta = row.querySelector('.warning-preset-input');
+            const iconPencil = row.querySelector('.warning-icon-pencil');
+            const iconDone = row.querySelector('.warning-icon-done');
+            const editBtn = row.querySelector('.warning-preset-edit-btn');
+            if (!ta) return;
+            ta.readOnly = !editing;
+            ta.classList.toggle('cursor-pointer', !editing);
+            ta.classList.toggle('select-none', !editing);
+            ta.classList.toggle('border-transparent', !editing);
+            ta.classList.toggle('bg-transparent', !editing);
+            ta.classList.toggle('border-[#E50914]', editing);
+            ta.classList.toggle('bg-[#141414]', editing);
+            if (iconPencil) iconPencil.classList.toggle('hidden', editing);
+            if (iconDone) iconDone.classList.toggle('hidden', !editing);
+            if (editBtn) {
+                editBtn.title = editing ? 'Selesai edit' : 'Edit pesan';
+                editBtn.classList.toggle('text-emerald-400', editing);
+                editBtn.classList.toggle('text-neutral-400', !editing);
+            }
+            if (editing) {
+                ta.focus();
+                ta.setSelectionRange(ta.value.length, ta.value.length);
+            }
+        }
+
+        window.toggleEditWarningPresetRow = function(btn) {
+            const row = btn.closest('.warning-preset-row');
+            const ta = row?.querySelector('.warning-preset-input');
+            if (!row || !ta) return;
+            const willEdit = ta.readOnly;
+            document.querySelectorAll('#warningPresetsList .warning-preset-row').forEach(r => {
+                if (r !== row) setWarningPresetEditing(r, false);
+            });
+            setWarningPresetEditing(row, willEdit);
+        };
+
+        function createWarningPresetRowEl(text = '', isActive = false, startUnlocked = false) {
             const row = document.createElement('div');
-            row.className = `warning-preset-row flex items-start gap-2 rounded-xl border p-2.5 transition ${isActive ? 'is-active border-[#E50914] bg-red-950/20' : 'border-neutral-800 bg-[#1B1B1B]'}`;
+            row.className = `warning-preset-row flex items-start gap-2 rounded-xl border p-2.5 transition cursor-pointer ${isActive ? 'is-active border-[#E50914] bg-red-950/20' : 'border-neutral-800 bg-[#1B1B1B]'}`;
             row.innerHTML = `
-                <button type="button" onclick="selectWarningPresetRow(this.closest('.warning-preset-row'))" title="Pilih pengumuman ini" aria-label="Pilih pengumuman"
+                <button type="button" onclick="event.stopPropagation(); selectWarningPresetRow(this.closest('.warning-preset-row'))" title="Pilih pengumuman ini" aria-label="Pilih pengumuman"
                     class="${isActive ? 'warning-preset-dot w-4 h-4 rounded-full border-4 border-[#E50914] bg-white shrink-0 mt-1.5 cursor-pointer' : 'warning-preset-dot w-4 h-4 rounded-full border-2 border-neutral-600 bg-transparent shrink-0 mt-1.5 cursor-pointer'}"></button>
-                <textarea rows="2" placeholder="Tulis pesan peringatan / pengumuman..."
-                    class="warning-preset-input flex-1 min-w-0 bg-[#141414] border border-neutral-700/80 rounded-lg px-2.5 py-1.5 text-xs text-white leading-snug focus:outline-none focus:border-[#E50914] resize-y"></textarea>
-                <button type="button" onclick="removeWarningPresetRow(this)" title="Hapus pilihan"
-                    class="w-6 h-6 rounded-md text-neutral-500 hover:text-red-400 hover:bg-red-950/40 flex items-center justify-center text-sm font-bold leading-none transition shrink-0 mt-1 cursor-pointer">&times;</button>
+                <textarea rows="2" readonly placeholder="Tulis pesan peringatan / pengumuman..."
+                    class="warning-preset-input flex-1 min-w-0 bg-transparent border border-transparent rounded-lg px-2 py-1 text-xs text-white leading-snug focus:outline-none resize-none cursor-pointer select-none"></textarea>
+                <div class="flex flex-col gap-1 shrink-0 mt-0.5">
+                    <button type="button" onclick="event.stopPropagation(); toggleEditWarningPresetRow(this)" title="Edit pesan" aria-label="Edit pesan"
+                        class="warning-preset-edit-btn w-6 h-6 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 flex items-center justify-center transition cursor-pointer">
+                        <svg class="warning-icon-pencil w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+                        </svg>
+                        <svg class="warning-icon-done hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </button>
+                    <button type="button" onclick="event.stopPropagation(); removeWarningPresetRow(this)" title="Hapus pilihan" aria-label="Hapus pilihan"
+                        class="w-6 h-6 rounded-md text-neutral-500 hover:text-red-400 hover:bg-red-950/40 flex items-center justify-center text-sm font-bold leading-none transition cursor-pointer">&times;</button>
+                </div>
             `;
             const ta = row.querySelector('.warning-preset-input');
             ta.value = text;
-            ta.addEventListener('focus', () => window.selectWarningPresetRow(row));
+            row.addEventListener('click', () => {
+                if (ta.readOnly) window.selectWarningPresetRow(row);
+            });
+            ta.addEventListener('click', () => {
+                if (ta.readOnly) window.selectWarningPresetRow(row);
+            });
             ta.addEventListener('input', () => {
                 if (row.classList.contains('is-active')) syncSelectedWarningPresetToInput();
             });
+            if (startUnlocked) {
+                setWarningPresetEditing(row, true);
+            }
             return row;
         }
 
@@ -7598,7 +7655,7 @@
             let activeIdx = curText ? presets.indexOf(curText) : 0;
             if (activeIdx < 0) activeIdx = 0;
             presets.forEach((txt, i) => {
-                listEl.appendChild(createWarningPresetRowEl(txt, i === activeIdx));
+                listEl.appendChild(createWarningPresetRowEl(txt, i === activeIdx, false));
             });
             syncSelectedWarningPresetToInput();
         }
@@ -7606,7 +7663,8 @@
         window.addWarningPresetRow = function() {
             const listEl = document.getElementById('warningPresetsList');
             if (!listEl) return;
-            const row = createWarningPresetRowEl('', false);
+            document.querySelectorAll('#warningPresetsList .warning-preset-row').forEach(r => setWarningPresetEditing(r, false));
+            const row = createWarningPresetRowEl('', false, true);
             listEl.appendChild(row);
             window.selectWarningPresetRow(row);
             const ta = row.querySelector('.warning-preset-input');
