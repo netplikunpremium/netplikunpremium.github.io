@@ -1546,10 +1546,10 @@
 
             <!-- Kontrol Kanan: Mode Admin Aktif + Dot Status + Mode Gelap/Terang -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <span id="adminBanner" data-i18n="admin_mode_active"
-                    class="hidden px-2 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide brand-red text-white rounded-lg leading-none shrink-0 shadow-sm">
+                <button type="button" id="adminBanner" onclick="openAdminLogoutConfirmModal()" data-i18n="admin_mode_active" title="Klik untuk keluar dari Mode Admin"
+                    class="hidden px-2 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide brand-red brand-red-hover text-white rounded-lg leading-none shrink-0 shadow-sm transition active:scale-95 cursor-pointer">
                     Mode Admin Aktif
-                </span>
+                </button>
                 <span id="headerStatusDot" title="Online" aria-label="Status Layanan" class="hidden w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
 
                 <button id="btnThemeToggle" type="button" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" aria-label="Ganti Tema"
@@ -2930,7 +2930,7 @@
                         class="hidden w-full px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition active:scale-95 shadow-sm text-center cursor-pointer">
                         Switch to ID to Edit
                     </button>
-                    <button type="button" onclick="closeSideNav(); logoutAdmin();" data-i18n="admin_logout"
+                    <button type="button" onclick="closeSideNav(); openAdminLogoutConfirmModal();" data-i18n="admin_logout"
                         class="w-full px-3 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs font-semibold text-neutral-300 transition active:scale-95 text-center cursor-pointer">
                         Keluar
                     </button>
@@ -3136,6 +3136,33 @@
                     <button type="submit" id="btnSaveAdminContacts" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">Simpan Kontak</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Keluar Mode Admin -->
+    <div id="adminLogoutConfirmModal" class="ios-modal fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
+        <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden space-y-4">
+            <div class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-2xl bg-red-500/15 border border-red-500/35 text-brand-red flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/>
+                    </svg>
+                </span>
+                <div class="min-w-0">
+                    <h3 id="adminLogoutConfirmTitle" class="text-base font-bold text-white leading-snug">Keluar dari Mode Admin?</h3>
+                    <p id="adminLogoutConfirmDesc" class="text-xs sm:text-sm text-neutral-300 leading-relaxed mt-1">Anda perlu login kembali untuk mengubah produk atau pengaturan toko.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="btnAdminLogoutCancel" onclick="closeAdminLogoutConfirmModal()"
+                    class="py-2.5 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 transition active:scale-95 cursor-pointer">
+                    Batal
+                </button>
+                <button type="button" id="btnAdminLogoutConfirm" onclick="confirmAdminLogout()"
+                    class="py-2.5 px-4 rounded-xl brand-red brand-red-hover text-xs sm:text-sm font-semibold text-white transition active:scale-95 shadow-sm cursor-pointer">
+                    Keluar
+                </button>
+            </div>
         </div>
     </div>
 
@@ -5632,7 +5659,7 @@
             const singleWidth = textEl.scrollWidth;
             if (singleWidth > viewport.clientWidth + 4 && plain) {
                 const safeMsg = escapeHtml(plain);
-                const chunk = `<span class="inline-flex items-center"><span>${safeMsg}</span><span class="opacity-65 px-5 select-none">- -</span></span>`;
+                const chunk = `<span class="inline-block pr-12">${safeMsg}</span>`;
                 textEl.innerHTML = chunk + chunk;
                 const dur = Math.max(8, Math.min(34, Math.round((singleWidth + 64) / 42)));
                 textEl.style.setProperty('--marquee-dur', `${dur}s`);
@@ -6875,6 +6902,31 @@
         function isStoreServiceBusy() {
             return Boolean(storeSettings && storeSettings.statusEnabled && storeSettings.storeStatus === 'busy');
         }
+
+        window.openAdminLogoutConfirmModal = function() {
+            if (!isAdmin) return;
+            const isEn = currentLang === 'en';
+            const tEl = document.getElementById('adminLogoutConfirmTitle');
+            const dEl = document.getElementById('adminLogoutConfirmDesc');
+            const cBtn = document.getElementById('btnAdminLogoutCancel');
+            const okBtn = document.getElementById('btnAdminLogoutConfirm');
+            if (tEl) tEl.textContent = isEn ? 'Exit Admin Mode?' : 'Keluar dari Mode Admin?';
+            if (dEl) dEl.textContent = isEn
+                ? 'You will need to sign in again to edit products or store settings.'
+                : 'Anda perlu login kembali untuk mengubah produk atau pengaturan toko.';
+            if (cBtn) cBtn.textContent = isEn ? 'Cancel' : 'Batal';
+            if (okBtn) okBtn.textContent = isEn ? 'Sign Out' : 'Keluar';
+            showModal('adminLogoutConfirmModal');
+        };
+
+        window.closeAdminLogoutConfirmModal = function() {
+            hideModal('adminLogoutConfirmModal');
+        };
+
+        window.confirmAdminLogout = function() {
+            window.closeAdminLogoutConfirmModal();
+            if (typeof window.logoutAdmin === 'function') window.logoutAdmin();
+        };
 
         window.openBusyConfirmModal = function() {
             const isEn = currentLang === 'en';
