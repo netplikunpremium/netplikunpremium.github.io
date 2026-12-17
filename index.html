@@ -1223,6 +1223,18 @@
             transform: translateY(-8px);
             pointer-events: none;
         }
+        .usd-price-sub {
+            color: rgba(248, 113, 113, 0.82);
+        }
+        .usd-price-sub-oos {
+            color: rgba(248, 113, 113, 0.45);
+        }
+        html.light-mode .usd-price-sub {
+            color: rgba(229, 9, 20, 0.52);
+        }
+        html.light-mode .usd-price-sub-oos {
+            color: rgba(229, 9, 20, 0.35);
+        }
         html.light-mode #btnNavMenu:hover,
         html.light-mode #btnThemeToggle:hover {
             background-color: #F2F2F7 !important;
@@ -6055,7 +6067,7 @@
                         <div class="text-right leading-tight">
                             <p class="text-[9px] sm:text-[10px] text-neutral-400 leading-none mb-0.5">${t('starting_from')}</p>
                             <p class="text-xs sm:text-sm font-bold text-brand-red leading-tight">${rpStr}</p>
-                            <p class="text-[10px] sm:text-[11px] font-medium text-[#E50914]/50 leading-tight">${orUsdLabel}</p>
+                            <p class="text-[10px] sm:text-[11px] font-medium usd-price-sub leading-tight">${orUsdLabel}</p>
                         </div>
 
                         ${isAdminEditAllowed() ? `
@@ -6104,7 +6116,7 @@
                             <span class="text-[10px] sm:text-xs text-neutral-400 shrink-0">${t('starting_from')}</span>
                             <div class="text-right leading-tight">
                                 <p class="text-xs sm:text-sm font-bold text-brand-red">${rpStr}</p>
-                                <p class="text-[10px] sm:text-[11px] font-medium text-[#E50914]/50">${orUsdLabel}</p>
+                                <p class="text-[10px] sm:text-[11px] font-medium usd-price-sub">${orUsdLabel}</p>
                             </div>
                         </div>
                     </div>
@@ -6555,7 +6567,7 @@
                     const stockLine = !isOos
                         ? `<span class="block text-[10px] sm:text-[11px] font-semibold text-emerald-400 leading-tight mt-0.5">${t('stock_label')} : ${vStock}</span>`
                         : `<span class="block text-[10px] sm:text-[11px] font-semibold text-red-400/55 leading-tight mt-0.5">${t('out_of_stock')}</span>`;
-                    const priceLine = `<span class="block text-[11px] sm:text-xs font-bold leading-tight whitespace-nowrap ${isOos ? 'text-[#E50914]/45' : 'text-brand-red'}">${vRp} <span class="text-[10px] font-medium ${isOos ? 'text-[#E50914]/35' : 'text-[#E50914]/55'}">/ ${vUsd}</span></span>`;
+                    const priceLine = `<span class="block text-[11px] sm:text-xs font-bold leading-tight whitespace-nowrap ${isOos ? 'text-[#E50914]/45' : 'text-brand-red'}">${vRp} <span class="text-[10px] font-medium ${isOos ? 'usd-price-sub-oos' : 'usd-price-sub'}">/ ${vUsd}</span></span>`;
                     const catNameDimCls = isOos ? 'opacity-50' : '';
                     return `
                         <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="changeDetailCategory(${idx})"
