@@ -2328,7 +2328,7 @@
                             <svg class="dd-chevron h-4 w-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div id="detailCategoryMenu" role="listbox" style="-webkit-overflow-scrolling: touch;"
-                            class="custom-dd-menu dd-down hidden fixed z-[90] overflow-y-auto overscroll-contain rounded-xl p-1.5 pb-3 space-y-0.5 shadow-2xl">
+                            class="custom-dd-menu dd-down hidden absolute left-0 right-0 top-full mt-1.5 z-30 overflow-y-auto overscroll-contain rounded-xl p-1.5 pb-2 space-y-0.5 shadow-xl">
                         </div>
                     </div>
                 </div>
@@ -4789,16 +4789,20 @@
             const willOpen = menu.classList.contains('hidden');
             closeDetailCategoryDropdown();
             if (willOpen) {
+                const scrollArea = wrap.closest('.overflow-y-auto');
+                if (scrollArea) scrollArea.scrollTop = 0;
+                menu.style.top = '';
+                menu.style.left = '';
+                menu.style.width = '';
                 menu.classList.remove('hidden');
                 wrap.classList.add('dd-open');
                 if (trigger) {
                     trigger.setAttribute('aria-expanded', 'true');
                     const trigRect = trigger.getBoundingClientRect();
-                    const availH = Math.max(140, Math.floor(window.innerHeight - trigRect.bottom - 24));
-                    menu.style.top = `${Math.round(trigRect.bottom + 6)}px`;
-                    menu.style.left = `${Math.round(trigRect.left)}px`;
-                    menu.style.width = `${Math.round(trigRect.width)}px`;
-                    menu.style.maxHeight = `${Math.min(280, availH)}px`;
+                    const areaBottom = scrollArea ? scrollArea.getBoundingClientRect().bottom : (window.innerHeight - 80);
+                    const exactFit = Math.max(120, Math.floor(areaBottom - trigRect.bottom - 20));
+                    menu.style.maxHeight = `${exactFit}px`;
+                    menu.scrollTop = 0;
                 }
             } else {
                 closePageSizeDropdown();
