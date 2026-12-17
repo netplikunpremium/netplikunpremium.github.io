@@ -4814,7 +4814,7 @@
                     trigger.setAttribute('aria-expanded', 'true');
                     const trigRect = trigger.getBoundingClientRect();
                     const areaBottom = scrollArea ? scrollArea.getBoundingClientRect().bottom : (window.innerHeight - 80);
-                    const exactFit = Math.max(120, Math.floor(areaBottom - trigRect.bottom - 18));
+                    const exactFit = Math.min(200, Math.max(120, Math.floor(areaBottom - trigRect.bottom - 18)));
                     menu.style.maxHeight = `${exactFit}px`;
                     menu.scrollTop = 0;
                 }
