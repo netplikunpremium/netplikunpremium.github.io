@@ -995,17 +995,16 @@
             position: relative;
         }
         #storeWarningBannerText {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
             white-space: nowrap;
             will-change: transform;
         }
         @keyframes storeWarningMarquee {
-            0% { transform: translateX(0); }
-            12% { transform: translateX(0); }
-            100% { transform: translateX(calc(-100% - 3rem)); }
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
         #storeWarningBannerText.is-marquee {
-            padding-right: 3rem;
             animation: storeWarningMarquee var(--marquee-dur, 14s) linear infinite;
         }
         #storeWarningMarqueeViewport:hover #storeWarningBannerText.is-marquee {
@@ -5593,7 +5592,9 @@
 
             const oneLineRaw = rawText.replace(/\s*\n+\s*/g, ' • ');
             if (enabled && oneLineRaw) {
-                textEl.textContent = currentLang === 'en' ? translateDynamicTextSync(oneLineRaw) : oneLineRaw;
+                const displayMsg = currentLang === 'en' ? translateDynamicTextSync(oneLineRaw) : oneLineRaw;
+                textEl.dataset.rawMsg = displayMsg;
+                textEl.textContent = displayMsg;
                 banner.classList.remove('hidden');
                 requestAnimationFrame(updateWarningBannerMarquee);
                 if (currentLang === 'en') {
@@ -5601,7 +5602,9 @@
                         if (currentLang === 'en' && storeSettings && storeSettings.warningEnabled) {
                             const updated = String(storeSettings.warningText || '').trim().replace(/\s*\n+\s*/g, ' • ');
                             if (updated) {
-                                textEl.textContent = translateDynamicTextSync(updated);
+                                const enMsg = translateDynamicTextSync(updated);
+                                textEl.dataset.rawMsg = enMsg;
+                                textEl.textContent = enMsg;
                                 requestAnimationFrame(updateWarningBannerMarquee);
                             }
                         }
@@ -5609,6 +5612,7 @@
                 }
             } else {
                 banner.classList.add('hidden');
+                textEl.dataset.rawMsg = '';
                 textEl.textContent = '';
                 textEl.classList.remove('is-marquee');
             }
@@ -5621,11 +5625,16 @@
             const viewport = document.getElementById('storeWarningMarqueeViewport');
             const textEl = document.getElementById('storeWarningBannerText');
             if (!viewport || !textEl) return;
+            const plain = textEl.dataset.rawMsg || textEl.textContent || '';
             textEl.classList.remove('is-marquee');
             textEl.style.removeProperty('--marquee-dur');
-            const overflow = textEl.scrollWidth - viewport.clientWidth;
-            if (overflow > 4) {
-                const dur = Math.max(8, Math.min(28, Math.round(textEl.scrollWidth / 38)));
+            textEl.textContent = plain;
+            const singleWidth = textEl.scrollWidth;
+            if (singleWidth > viewport.clientWidth + 4 && plain) {
+                const safeMsg = escapeHtml(plain);
+                const chunk = `<span class="inline-block pr-6">${safeMsg} <span class="opacity-65 px-2">- -</span></span>`;
+                textEl.innerHTML = chunk + chunk;
+                const dur = Math.max(8, Math.min(34, Math.round((singleWidth + 64) / 42)));
                 textEl.style.setProperty('--marquee-dur', `${dur}s`);
                 textEl.classList.add('is-marquee');
             }
