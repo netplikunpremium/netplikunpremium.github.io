@@ -2328,7 +2328,7 @@
                             <svg class="dd-chevron h-4 w-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div id="detailCategoryMenu" role="listbox" style="-webkit-overflow-scrolling: touch;"
-                            class="custom-dd-menu dd-down hidden relative w-full mt-1.5 z-30 max-h-[45vh] overflow-y-auto overscroll-contain rounded-xl p-1.5 space-y-0.5">
+                            class="custom-dd-menu dd-down hidden absolute left-0 right-0 top-full mt-1.5 z-30 max-h-56 overflow-y-auto overscroll-contain rounded-xl p-1.5 pb-2.5 space-y-0.5">
                         </div>
                     </div>
                 </div>
@@ -4782,7 +4782,14 @@
             if (willOpen) {
                 menu.classList.remove('hidden');
                 wrap.classList.add('dd-open');
-                if (trigger) trigger.setAttribute('aria-expanded', 'true');
+                if (trigger) {
+                    trigger.setAttribute('aria-expanded', 'true');
+                    const scrollArea = wrap.closest('.overflow-y-auto');
+                    const trigRect = trigger.getBoundingClientRect();
+                    const containerBottom = scrollArea ? scrollArea.getBoundingClientRect().bottom : (window.innerHeight - 24);
+                    const availH = Math.max(110, Math.floor(containerBottom - trigRect.bottom - 10));
+                    menu.style.maxHeight = `${Math.min(240, availH)}px`;
+                }
             } else {
                 closePageSizeDropdown();
             }
