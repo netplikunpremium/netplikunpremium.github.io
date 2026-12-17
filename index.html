@@ -41,9 +41,9 @@
     </script>
 
     <!-- Ikon Tab Browser & Google Search (Favicon ICO + Fallback High-Res) -->
-    <link rel="icon" type="image/x-icon" sizes="any" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.ico">
-    <link rel="icon" type="image/x-icon" sizes="48x48" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.ico">
-    <link rel="shortcut icon" type="image/x-icon" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.ico">
+    <link rel="icon" type="image/x-icon" sizes="any" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8%20(2).ico">
+    <link rel="icon" type="image/x-icon" sizes="48x48" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8%20(2).ico">
+    <link rel="shortcut icon" type="image/x-icon" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8%20(2).ico">
     <link rel="icon" type="image/jpeg" sizes="192x192" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
     <link rel="preload" as="image" href="https://netplikunpremium.github.io/7a9c0aa3-b845-4a8e-8401-d3841d19d7c8.jpg">
 
@@ -1174,7 +1174,6 @@
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
         }
         #btnNavMenu,
-        #headerCurrencyGroup,
         #btnThemeToggle {
             background-color: #1C1C1E !important;
             border: 1px solid #2C2C2E !important;
@@ -1187,12 +1186,42 @@
             border-color: #3A3A3C !important;
         }
         html.light-mode #btnNavMenu,
-        html.light-mode #headerCurrencyGroup,
         html.light-mode #btnThemeToggle {
             background-color: #FFFFFF !important;
             border: 1px solid #E5E5EA !important;
             color: #1D1D1F !important;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+        }
+        #menuCurrencyGroup,
+        #detailCurrencyGroup {
+            background-color: #1C1C1E;
+            border: 1px solid #2C2C2E;
+        }
+        html.light-mode #menuCurrencyGroup,
+        html.light-mode #detailCurrencyGroup {
+            background-color: #F2F2F7;
+            border-color: #E5E5EA;
+        }
+        .variant-row.is-dragging {
+            opacity: 0.45;
+            border-color: #E50914 !important;
+            transform: scale(0.99);
+        }
+        .variant-row.drag-over-top {
+            box-shadow: 0 -2px 0 0 #E50914;
+        }
+        .variant-row.drag-over-bottom {
+            box-shadow: 0 2px 0 0 #E50914;
+        }
+        #outOfStockSection {
+            transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #outOfStockSection.is-hiding {
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
         }
         html.light-mode #btnNavMenu:hover,
         html.light-mode #btnThemeToggle:hover {
@@ -1444,20 +1473,9 @@
                 </div>
             </div>
 
-            <!-- Kontrol Kanan: Dot Status (Sub-halaman) + Mata Uang Rp/$ Bersebelahan + Mode Gelap/Terang -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <span id="headerStatusDot" title="Online" aria-label="Status Layanan" class="hidden w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0 mr-0.5"></span>
-                <div id="headerCurrencyGroup" role="group" aria-label="Pilihan Mata Uang"
-                    class="inline-flex items-center h-8 sm:h-10 rounded-lg sm:rounded-xl border border-neutral-700 bg-[#1C1C1E] overflow-hidden shrink-0 shadow-sm">
-                    <button type="button" id="btnCurrencyIDR" onclick="setCurrency('IDR')" title="Rupiah (Rp)" aria-label="Mata Uang Rupiah" aria-pressed="true"
-                        class="h-full flex items-center justify-center px-2.5 sm:px-3.5 border-r border-neutral-700 text-[11px] sm:text-xs font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer brand-red text-white shadow-inner">
-                        Rp
-                    </button>
-                    <button type="button" id="btnCurrencyUSD" onclick="setCurrency('USD')" title="US Dollar ($)" aria-label="Mata Uang Dollar" aria-pressed="false"
-                        class="h-full flex items-center justify-center px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer bg-transparent text-neutral-400 hover:text-white hover:bg-neutral-800/80">
-                        $
-                    </button>
-                </div>
+            <!-- Kontrol Kanan: Dot Status + Mode Gelap/Terang -->
+            <div class="flex items-center gap-2 shrink-0">
+                <span id="headerStatusDot" title="Online" aria-label="Status Layanan" class="hidden w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
 
                 <button id="btnThemeToggle" type="button" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" aria-label="Ganti Tema"
                     class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 transition-all duration-200 active:scale-90 flex items-center justify-center shadow-sm cursor-pointer">
@@ -1634,27 +1652,25 @@
             </div>
         </div>
 
-        <!-- Bar Filter Kategori Produk Atas + Toggle Bulat Tampilan (List/Grid) -->
+        <!-- Bar Filter Kategori Produk Atas + Baris Kurs & Toggle List/Grid -->
         <div id="catalogToolbarAnchor" class="mb-4 sm:mb-5">
-            <div class="relative flex items-center">
-                <div id="categoryFilterBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1 w-full min-w-0 pr-[62px] sm:pr-[70px]"></div>
-                <div class="catalog-controls-blur absolute right-0 top-1/2 -translate-y-1/2 z-10 flex items-center pl-7 py-1 shrink-0">
-                    <button type="button" id="btnViewModeToggle" onclick="toggleViewMode()" title="Ganti Tampilan (List / Grid)" aria-label="Ganti Tampilan Produk"
-                        class="catalog-circle-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full inline-flex items-center justify-center transition active:scale-90 cursor-pointer shrink-0">
-                        <svg id="iconViewList" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                        <svg id="iconViewGrid" class="hidden w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-                            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-                            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-                            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-                        </svg>
-                    </button>
-                </div>
+            <div id="categoryFilterBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1 w-full min-w-0"></div>
+            <div class="mt-2 flex items-center justify-between gap-2">
+                <div id="realtimeRateBadge" class="hidden text-[11px] sm:text-xs font-medium text-neutral-400 leading-snug"></div>
+                <button type="button" id="btnViewModeToggle" onclick="toggleViewMode()" title="Ganti Tampilan (List / Grid)" aria-label="Ganti Tampilan Produk"
+                    class="ml-auto catalog-circle-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full inline-flex items-center justify-center transition active:scale-90 cursor-pointer shrink-0">
+                    <svg id="iconViewList" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="iconViewGrid" class="hidden w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+                        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+                        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+                        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+                    </svg>
+                </button>
             </div>
-            <div id="realtimeRateBadge" class="hidden mt-2 text-[11px] sm:text-xs font-medium text-neutral-400 leading-snug"></div>
-            <div class="toolbar-divider-shadow mt-3 rounded-full"></div>
+            <div class="toolbar-divider-shadow mt-2.5 rounded-full"></div>
         </div>
 
         <!-- Indikator Loading -->
@@ -1685,6 +1701,44 @@
 
                 <!-- Tombol Perpindahan Angka Halaman -->
                 <div id="paginationButtons" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            </div>
+        </div>
+
+        <!-- Sakelar Tampilkan Stok Habis (Di Bawah Daftar Produk) -->
+        <div class="mt-4 pt-3 border-t border-neutral-800/80 flex items-center justify-end">
+            <button type="button" id="btnToggleOutOfStock" onclick="toggleShowOutOfStock()" aria-pressed="false"
+                class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium text-neutral-400 hover:text-neutral-200 transition cursor-pointer select-none py-0.5">
+                <span id="outOfStockToggleLabel">Tampilkan Stok Habis</span>
+                <span id="outOfStockSwitchTrack" class="relative inline-flex items-center w-8 h-[18px] rounded-full bg-neutral-700 transition-colors duration-200 shrink-0">
+                    <span id="outOfStockSwitchKnob" class="inline-block w-3.5 h-3.5 rounded-full bg-white shadow transform translate-x-[2px] transition-transform duration-200"></span>
+                </span>
+            </button>
+        </div>
+
+        <!-- Bagian Terpisah: Produk Stok Habis (Tampil di Bawah, Abu-abu / Buram + Pagination Sendiri) -->
+        <div id="outOfStockSection" class="hidden mt-2 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+                <span id="outOfStockSectionTitle" class="text-xs font-semibold tracking-tight text-neutral-500">Stok Habis</span>
+                <span id="outOfStockSectionCount" class="text-[11px] text-neutral-500"></span>
+            </div>
+            <div id="outOfStockGrid" class="flex flex-col gap-2.5"></div>
+            <div id="oosPaginationBar" class="hidden mt-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-3 border-t border-neutral-800/70">
+                <p id="oosPaginationInfo" class="text-xs text-neutral-400"></p>
+                <div class="flex items-center gap-2.5 flex-wrap justify-center">
+                    <div id="oosPageSizeDropdownWrap" class="relative inline-flex items-center">
+                        <button type="button" id="oosPageSizeTrigger" onclick="toggleOosPageSizeDropdown(event)" aria-haspopup="listbox" aria-expanded="false" aria-label="Jumlah produk stok habis per halaman" title="Jumlah produk per halaman"
+                            class="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-neutral-800 bg-[#1E1E1E] hover:border-neutral-600 text-xs font-semibold text-white transition active:scale-95 cursor-pointer shadow-sm">
+                            <span id="oosPageSizeValueLabel" class="min-w-[16px] text-center">5</span>
+                            <svg class="dd-chevron w-3 h-3 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="oosPageSizeMenu" role="listbox"
+                            class="custom-dd-menu hidden absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-30 min-w-[68px] rounded-2xl p-1.5 flex flex-col gap-0.5">
+                        </div>
+                    </div>
+                    <div id="oosPaginationButtons" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+                </div>
             </div>
         </div>
 
@@ -2056,7 +2110,7 @@
     </footer>
 
     <!-- Modal Laporkan Masalah (Kirim Laporan via WhatsApp Admin) -->
-    <div id="reportIssueModal" onclick="if(event.target === this) closeReportIssueModal()" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
+    <div id="reportIssueModal" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
         <div class="ios-modal-card card-dark modal-box w-full max-w-md rounded-[26px] p-5 sm:p-6 flex flex-col overflow-hidden">
             <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-neutral-800/80 shrink-0">
                 <div class="min-w-0">
@@ -2112,7 +2166,7 @@
     </div>
 
     <!-- Modal Pop-Up Besar: Tutorial Menambahkan Aplikasi Netplikun (Android & iPhone) -->
-    <div id="installTutorialModal" onclick="if(event.target === this) closeInstallTutorialModal()" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
+    <div id="installTutorialModal" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
         <div class="ios-modal-card card-dark modal-box w-full max-w-lg rounded-[26px] p-5 sm:p-7 flex flex-col overflow-hidden">
             <!-- Header Modal -->
             <div class="flex items-start justify-between gap-3 border-b border-neutral-800 pb-4 mb-5 shrink-0">
@@ -2145,7 +2199,7 @@
     </div>
 
     <!-- Modal Login Admin (Minimalis Gaya Contoh + Tema iPhone) -->
-    <div id="loginModal" onclick="if(event.target === this) closeLoginModal()" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="loginModal" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
         <div class="ios-modal-card card-dark modal-box relative w-full max-w-[380px] rounded-[24px] px-6 pt-10 pb-7 flex flex-col overflow-hidden">
             <button type="button" onclick="closeLoginModal()" aria-label="Tutup"
                 class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-lg leading-none transition active:scale-90">
@@ -2232,7 +2286,7 @@
     </div>
 
     <!-- Modal Detail Produk (Muncul dengan animasi buka aplikasi iPhone) -->
-    <div id="productDetailModal" onclick="if(event.target === this) closeProductDetail()" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="productDetailModal" class="ios-modal fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-md rounded-[22px] p-4 sm:p-5 flex flex-col overflow-hidden">
             <!-- Header Detail -->
             <div class="flex items-start justify-between gap-3 border-b border-neutral-800 pb-3.5 mb-3.5 shrink-0">
@@ -2294,9 +2348,24 @@
                             </div>
                             <p id="detailQtyLimitNote" data-i18n="detail_qty_limit_note" class="hidden text-[11px] text-amber-400/90 text-left">Pembelian lebih dari 10 hubungi admin</p>
                         </div>
-                        <div class="flex items-center justify-between pt-2 border-t border-neutral-800/80">
-                            <span data-i18n="price_label" class="text-xs text-neutral-400 font-medium">Harga</span>
-                            <span id="detailVariantPrice" class="text-xl font-bold text-brand-red"></span>
+                        <div class="pt-2 border-t border-neutral-800/80 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span data-i18n="price_label" class="text-xs text-neutral-400 font-medium">Harga</span>
+                                <span id="detailVariantPrice" class="text-xl font-bold text-brand-red"></span>
+                            </div>
+                            <div id="detailCurrencyWrap" class="hidden flex justify-end">
+                                <div id="detailCurrencyGroup" role="group" aria-label="Pilihan Mata Uang Detail"
+                                    class="inline-flex items-center h-7 rounded-lg overflow-hidden p-0.5 gap-0.5 shrink-0">
+                                    <button type="button" id="btnDetailCurrencyIDR" onclick="setCurrency('IDR')" title="Rupiah (Rp)" aria-label="Mata Uang Rupiah" aria-pressed="true"
+                                        class="h-full px-2.5 rounded-md text-[11px] font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer brand-red text-white">
+                                        Rp
+                                    </button>
+                                    <button type="button" id="btnDetailCurrencyUSD" onclick="setCurrency('USD')" title="US Dollar ($)" aria-label="Mata Uang Dollar" aria-pressed="false"
+                                        class="h-full px-2.5 rounded-md text-[11px] font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer bg-transparent text-neutral-400 hover:text-white">
+                                        $
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -2713,7 +2782,7 @@
     </div>
 
     <!-- Drawer Menu Navigasi Kiri (Dashboard, Ketentuan Umum, Rumus Refund) -->
-    <div id="sideNavOverlay" onclick="if(event.target === this) closeSideNav()" class="fixed inset-0 z-[65] hidden flex">
+    <div id="sideNavOverlay" class="fixed inset-0 z-[65] hidden flex">
         <aside id="sideNavPanel" class="w-64 max-w-[78vw] h-full bg-[#161616] border-r border-neutral-800 p-3.5 sm:p-4 flex flex-col justify-between shadow-2xl">
             <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
@@ -2783,7 +2852,7 @@
             <div class="pt-2.5 border-t border-neutral-800 flex items-center justify-between gap-2">
                 <div class="flex flex-col leading-tight min-w-0">
                     <span class="text-[11px] font-medium text-neutral-400 truncate">Netplikun Premium</span>
-                    <span class="text-[10px] text-neutral-500 mt-0.5">v4.1.2</span>
+                    <span class="text-[10px] text-neutral-500 mt-0.5">v4.2.0</span>
                 </div>
                 <button id="btnAdminToggle" type="button" onclick="closeSideNav(); handleAdminAuth();" title="Masuk ke Administrasi" aria-label="Admin"
                     class="relative w-8 h-8 rounded-lg border border-neutral-800 bg-[#1C1C1E] hover:bg-neutral-800/80 text-neutral-300 flex items-center justify-center transition active:scale-90 cursor-pointer shrink-0">
@@ -2800,17 +2869,19 @@
     </div>
 
     <!-- Modal Edit Ketentuan Umum (Admin) -->
-    <div id="termsEditorModal" onclick="if(event.target === this) closeTermsEditorModal()" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="termsEditorModal" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-3 sm:p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-lg rounded-2xl p-4 sm:p-6 flex flex-col overflow-hidden">
             <div class="flex justify-between items-center border-b border-neutral-800 pb-3.5 mb-4 shrink-0">
                 <h3 data-i18n="terms_edit_title" class="text-base sm:text-lg font-bold text-white">Edit Ketentuan Umum</h3>
                 <button type="button" onclick="closeTermsEditorModal()" class="w-8 h-8 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xl leading-none transition active:scale-90 cursor-pointer">&times;</button>
             </div>
             <form onsubmit="saveGeneralTerms(event)" class="flex flex-col flex-1 min-h-0 space-y-3">
-                <div class="overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-2">
-                    <label data-i18n="terms_edit_hint" class="block text-xs text-neutral-400">Tulis 1 poin per baris (nomor urut dibuat otomatis):</label>
-                    <textarea id="termsEditorTextarea" rows="12" required
-                        class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white leading-relaxed focus:outline-none focus:border-[#E50914]"></textarea>
+                <div class="overflow-y-auto overscroll-contain flex-1 min-h-0 pr-0.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs text-neutral-400">Edit per poin (tekan Enter untuk menambah poin baru):</label>
+                        <button type="button" onclick="addTermsEditorPoint()" class="text-xs font-semibold text-brand-red hover:underline shrink-0 cursor-pointer">+ Tambah Poin</button>
+                    </div>
+                    <div id="termsEditorList" class="space-y-2"></div>
                 </div>
                 <div class="flex justify-end gap-2.5 pt-3 border-t border-neutral-800 shrink-0">
                     <button type="button" onclick="closeTermsEditorModal()" data-i18n="btn_cancel" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs sm:text-sm font-medium transition active:scale-95 cursor-pointer">Batal</button>
@@ -2821,7 +2892,7 @@
     </div>
 
     <!-- Modal Pilihan Kontak & Grup WhatsApp (Nomor & Link Disembunyikan) -->
-    <div id="waContactModal" onclick="if(event.target === this) closeWaContactModal()" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+    <div id="waContactModal" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden space-y-4">
             <div class="flex items-start justify-between gap-2 border-b border-neutral-800 pb-3">
                 <div>
@@ -2884,7 +2955,7 @@
     </div>
 
     <!-- Modal Edit Kontak Admin -->
-    <div id="contactEditorModal" onclick="if(event.target === this) closeContactEditorModal()" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="contactEditorModal" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-3 sm:p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-lg rounded-2xl p-4 sm:p-6 flex flex-col overflow-hidden">
             <div class="flex justify-between items-center border-b border-neutral-800 pb-3.5 mb-4 shrink-0">
                 <h3 class="text-base sm:text-lg font-bold text-white">Edit Kontak Admin</h3>
@@ -2981,7 +3052,7 @@
     </div>
 
     <!-- Modal Konfirmasi Saat Layanan Sibuk -->
-    <div id="busyConfirmModal" onclick="if(event.target === this) closeBusyConfirmModal()" class="ios-modal fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
+    <div id="busyConfirmModal" class="ios-modal fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden space-y-4">
             <div class="flex items-start gap-3">
                 <span class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center shrink-0">
@@ -3008,7 +3079,7 @@
     </div>
 
     <!-- Modal Pilih Metode Pembayaran USD (USDT Address BEP-20 / UID Binance -> USDT / USDC) -->
-    <div id="usdMethodModal" onclick="if(event.target === this) closeUsdMethodModal()" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+    <div id="usdMethodModal" class="ios-modal fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
         <div class="ios-modal-card card-dark modal-box w-full max-w-sm rounded-[24px] p-5 flex flex-col overflow-hidden">
             <!-- Step 1: Pilih USDT Address (BEP-20) atau UID Binance -->
             <div id="usdMethodStep1" class="space-y-4">
@@ -4178,7 +4249,7 @@
             const timeStr = formatMinuteSlotTimestamp(realtimeUsdState.updatedAt || Date.now());
 
             if (badge) {
-                if (isRealtimeRateMode() && currentCurrency === 'USD') {
+                if (isRealtimeRateMode()) {
                     badge.textContent = currentLang === 'en'
                         ? `Today's rate : $1 = ${rateStr}`
                         : `Kurs hari ini : $1 = ${rateStr}`;
@@ -4319,16 +4390,18 @@
         let currencySwitchTimer = null;
 
         function updateCurrencyButtons() {
-            const btnIdr = document.getElementById('btnCurrencyIDR');
-            const btnUsd = document.getElementById('btnCurrencyUSD');
-            if (!btnIdr || !btnUsd) return;
-            const activeClass = 'brand-red text-white shadow-inner';
-            const inactiveClass = 'bg-transparent text-neutral-400 hover:text-white hover:bg-neutral-800/80';
+            const isIdr = currentCurrency === 'IDR';
+            const activeMenu = 'brand-red text-white shadow-sm';
+            const inactiveMenu = 'bg-transparent text-neutral-400 hover:text-white';
 
-            btnIdr.className = `h-full flex items-center justify-center px-2.5 sm:px-3.5 border-r border-neutral-700 text-[11px] sm:text-xs font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer ${currentCurrency === 'IDR' ? activeClass : inactiveClass}`;
-            btnUsd.className = `h-full flex items-center justify-center px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer ${currentCurrency === 'USD' ? activeClass : inactiveClass}`;
-            btnIdr.setAttribute('aria-pressed', currentCurrency === 'IDR' ? 'true' : 'false');
-            btnUsd.setAttribute('aria-pressed', currentCurrency === 'USD' ? 'true' : 'false');
+            const btnDetIdr = document.getElementById('btnDetailCurrencyIDR');
+            const btnDetUsd = document.getElementById('btnDetailCurrencyUSD');
+            if (btnDetIdr && btnDetUsd) {
+                btnDetIdr.className = `h-full px-2.5 rounded-md text-[11px] font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer ${isIdr ? activeMenu : inactiveMenu}`;
+                btnDetUsd.className = `h-full px-2.5 rounded-md text-[11px] font-bold leading-none transition-all duration-200 active:scale-95 cursor-pointer ${!isIdr ? activeMenu : inactiveMenu}`;
+                btnDetIdr.setAttribute('aria-pressed', isIdr ? 'true' : 'false');
+                btnDetUsd.setAttribute('aria-pressed', !isIdr ? 'true' : 'false');
+            }
         }
 
         window.toggleCurrency = function() {
@@ -4337,73 +4410,35 @@
 
         window.setCurrency = function(curr) {
             const next = curr === 'USD' ? 'USD' : 'IDR';
-            if (currentCurrency === next || isSwitchingCurrency) return;
+            if (currentCurrency === next) return;
 
-            const overlay = document.getElementById('langSwitchOverlay');
-            const badge = document.getElementById('langSwitchBadge');
-            const title = document.getElementById('langSwitchTitle');
-            const sub = document.getElementById('langSwitchSub');
-
-            const applyCurrNow = () => {
-                currentCurrency = next;
-                try {
-                    localStorage.setItem(CURRENCY_STORAGE_KEY, currentCurrency);
-                } catch (_) {}
-                updateCurrencyButtons();
-                updateRealtimeRateUI();
-                if (typeof window.renderProducts === 'function') {
-                    window.renderProducts(true);
-                }
-                if (typeof window.setRefundDestCurrency === 'function') {
-                    window.setRefundDestCurrency(currentCurrency, true);
-                }
-                if (typeof window.calculateRefundResult === 'function') {
-                    window.calculateRefundResult();
-                }
-                if (activeDetailProductId && typeof renderProductDetailContent === 'function') {
-                    renderProductDetailContent(activeDetailProductId, false);
-                }
-                if (currentOrder) {
-                    const orderModalEl = document.getElementById('orderModal');
-                    if (orderModalEl && !orderModalEl.classList.contains('hidden')) {
-                        window.openOrderModal(currentOrder.productId, currentOrder.quantity || 1);
-                    }
-                }
-            };
-
-            if (!overlay) {
-                applyCurrNow();
-                return;
+            currentCurrency = next;
+            try {
+                localStorage.setItem(CURRENCY_STORAGE_KEY, currentCurrency);
+            } catch (_) {}
+            updateCurrencyButtons();
+            updateRealtimeRateUI();
+            if (typeof window.setRefundDestCurrency === 'function') {
+                window.setRefundDestCurrency(currentCurrency, true);
             }
-
-            isSwitchingCurrency = true;
-            const isEn = currentLang === 'en';
-            if (badge) badge.textContent = next === 'USD' ? '$' : 'Rp';
-            if (title) {
-                title.textContent = next === 'USD'
-                    ? (isEn ? 'Converting to US Dollar ($)...' : 'Sedang mengkonversi ke mata uang Dollar ($)...')
-                    : (isEn ? 'Converting to Rupiah (Rp)...' : 'Sedang mengkonversi ke mata uang Rupiah (Rp)...');
+            if (typeof window.calculateRefundResult === 'function') {
+                window.calculateRefundResult();
             }
-            if (sub) {
-                sub.textContent = '';
-                sub.classList.add('hidden');
+            if (activeDetailProductId && typeof renderProductDetailContent === 'function') {
+                renderProductDetailContent(activeDetailProductId, false);
+                const priceEl = document.getElementById('detailVariantPrice');
+                if (priceEl) {
+                    priceEl.classList.remove('ios-soft-swap');
+                    void priceEl.offsetWidth;
+                    priceEl.classList.add('ios-soft-swap');
+                }
             }
-
-            overlay.classList.remove('hidden', 'is-closing');
-            void overlay.offsetWidth;
-            overlay.classList.add('is-open');
-
-            if (currencySwitchTimer) clearTimeout(currencySwitchTimer);
-            currencySwitchTimer = setTimeout(() => {
-                applyCurrNow();
-                overlay.classList.remove('is-open');
-                overlay.classList.add('is-closing');
-                setTimeout(() => {
-                    overlay.classList.add('hidden');
-                    overlay.classList.remove('is-closing');
-                    isSwitchingCurrency = false;
-                }, 220);
-            }, 1500);
+            if (currentOrder) {
+                const orderModalEl = document.getElementById('orderModal');
+                if (orderModalEl && !orderModalEl.classList.contains('hidden')) {
+                    window.openOrderModal(currentOrder.productId, currentOrder.quantity || 1);
+                }
+            }
         };
 
         window.copyPaymentField = async function(value, btnEl) {
@@ -5196,12 +5231,12 @@
             const brand = (storeSettings && storeSettings.storeName) ? storeSettings.storeName : 'Netplikun Premium';
             const lines = isEn
                 ? [
-                    `*ISSUE REPORT - ${brand} (v4.1.2)*`,
+                    `*ISSUE REPORT - ${brand} (v4.2.0)*`,
                     `Category: ${selectedReportCategory}`,
                     `Details: ${detail}`
                   ]
                 : [
-                    `*LAPORAN MASALAH - ${brand} (v4.1.2)*`,
+                    `*LAPORAN MASALAH - ${brand} (v4.2.0)*`,
                     `Jenis: ${selectedReportCategory}`,
                     `Detail: ${detail}`
                   ];
@@ -5954,6 +5989,302 @@
         // ========================
         // TAMPILAN PRODUK (DEFAULT LIST 10 & OPSI KOTAK 8 + PAGINATION)
         // ========================
+        let showOutOfStockProducts = false;
+        let lastMatchedOutOfStock = [];
+        let lastMatchedInStockCount = 0;
+        let oosCurrentPage = 1;
+        let oosPageSizeByMode = { list: 5, grid: 4 };
+        let oosHideTimer = null;
+
+        function updateOutOfStockToggleUI(oosCount = 0) {
+            const btn = document.getElementById('btnToggleOutOfStock');
+            const lbl = document.getElementById('outOfStockToggleLabel');
+            const track = document.getElementById('outOfStockSwitchTrack');
+            const knob = document.getElementById('outOfStockSwitchKnob');
+            if (!btn || !lbl || !track || !knob) return;
+            const isEn = currentLang === 'en';
+            const baseText = isEn ? 'Show Out of Stock' : 'Tampilkan Stok Habis';
+            lbl.textContent = (!showOutOfStockProducts && oosCount > 0) ? `${baseText} (${oosCount})` : baseText;
+            btn.setAttribute('aria-pressed', showOutOfStockProducts ? 'true' : 'false');
+            track.className = `relative inline-flex items-center w-8 h-[18px] rounded-full transition-colors duration-200 shrink-0 ${showOutOfStockProducts ? 'brand-red' : 'bg-neutral-700'}`;
+            knob.className = `inline-block w-3.5 h-3.5 rounded-full bg-white shadow transform transition-transform duration-200 ${showOutOfStockProducts ? 'translate-x-[16px]' : 'translate-x-[2px]'}`;
+        }
+
+        function buildProductCard(product, idx, animateItems, isOosDimmed = false) {
+            const totalStock = getTotalStock(product);
+            const lowestPrice = getLowestPrice(product);
+            const isReady = totalStock > 0;
+            const logoPos = storeSettings.logoPosition || 'left';
+            const rpStr = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Number(lowestPrice || 0));
+            const usdStr = formatUsdFromCents(getUsdCents(lowestPrice));
+            const orUsdLabel = `/ ${usdStr}`;
+
+            const card = document.createElement('div');
+            card.onclick = () => window.openProductDetail(product.id);
+
+            if (animateItems) {
+                card.style.animationDelay = `${Math.min(idx * 22, 220)}ms`;
+            }
+
+            const enterAnimClass = animateItems ? ' ios-item-enter' : '';
+            const dimmedClass = isOosDimmed ? ' opacity-55 grayscale-[85%] hover:opacity-80 hover:grayscale-0' : '';
+
+            if (viewMode === 'list') {
+                card.className = `card-dark product-card-interactive rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4 cursor-pointer min-w-0 group transition${enterAnimClass}${dimmedClass}`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 aspect-square rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                            <img src="${product.logo}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/80/1E1E1E/E50914?text=${encodeURIComponent(product.name.charAt(0))}'">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <h3 class="text-xs sm:text-[15px] font-semibold text-white truncate">${escapeHtml(product.name)}</h3>
+                                <span class="hidden sm:inline-block text-[11px] text-neutral-500 shrink-0">&bull; ${t('product_count')(product.variants.length)}</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold ${isReady ? 'text-emerald-400' : 'text-red-400'}">
+                                    <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isReady ? 'bg-emerald-400' : 'bg-red-400'}"></span>
+                                    <span>${isReady ? `${t('stock_label')} : ${totalStock}` : t('out_of_stock')}</span>
+                                </span>
+                                <span class="sm:hidden text-[10px] text-neutral-500">&bull; ${t('product_count')(product.variants.length)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                        <div class="text-right leading-tight">
+                            <p class="text-[9px] sm:text-[10px] text-neutral-400 leading-none mb-0.5">${t('starting_from')}</p>
+                            <p class="text-xs sm:text-sm font-bold text-brand-red leading-tight">${rpStr}</p>
+                            <p class="text-[10px] sm:text-[11px] font-medium text-[#E50914]/50 leading-tight">${orUsdLabel}</p>
+                        </div>
+
+                        ${isAdminEditAllowed() ? `
+                        <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                            <button type="button" onclick="openProductModal('${product.id}')" class="px-2 py-1 sm:px-2.5 sm:py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] sm:text-xs font-semibold rounded-lg transition active:scale-95">
+                                ${t('btn_edit')}
+                            </button>
+                            <button type="button" onclick="deleteProduct('${product.id}')" class="px-2 py-1 sm:px-2.5 sm:py-1.5 bg-red-950/50 hover:bg-red-900/70 text-red-400 border border-red-900/50 text-[10px] sm:text-xs font-semibold rounded-lg transition active:scale-95">
+                                ${t('btn_delete')}
+                            </button>
+                        </div>
+                        ` : `
+                        <svg class="w-4 h-4 text-neutral-500 group-hover:text-brand-red group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                        `}
+                    </div>
+                `;
+            } else {
+                const logoBoxSize = logoPos === 'center' ? 'w-14 h-14 sm:w-16 sm:h-16' : 'w-11 h-11 sm:w-12 sm:h-12';
+                const headerLayoutClass = logoPos === 'center'
+                    ? 'flex flex-col items-center text-center gap-2.5'
+                    : (logoPos === 'right'
+                        ? 'flex flex-row-reverse items-start justify-between gap-2.5 sm:gap-3'
+                        : 'flex items-start gap-2.5 sm:gap-3');
+                const titleAlignClass = logoPos === 'center' ? 'w-full' : 'min-w-0 flex-1';
+
+                card.className = `card-dark product-card-interactive rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between cursor-pointer min-w-0 group transition${enterAnimClass}${dimmedClass}`;
+                card.innerHTML = `
+                    <div>
+                        <div class="${headerLayoutClass}">
+                            <div class="${logoBoxSize} aspect-square rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                                <img src="${product.logo}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/80/1E1E1E/E50914?text=${encodeURIComponent(product.name.charAt(0))}'">
+                            </div>
+                            <div class="${titleAlignClass}">
+                                <h3 class="text-xs sm:text-base font-bold text-white leading-snug break-words">${escapeHtml(product.name)}</h3>
+                                <span class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full mt-1.5 ${isReady ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/15 text-red-400 border border-red-500/30'}">
+                                    <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isReady ? 'bg-emerald-400' : 'bg-red-400'}"></span>
+                                    <span>${isReady ? `${t('stock_label')} : ${totalStock}` : t('out_of_stock')}</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Label Harga Termurah (Rp & $ di bawahnya) -->
+                        <div class="mt-3 bg-[#141414] border border-neutral-800/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+                            <span class="text-[10px] sm:text-xs text-neutral-400 shrink-0">${t('starting_from')}</span>
+                            <div class="text-right leading-tight">
+                                <p class="text-xs sm:text-sm font-bold text-brand-red">${rpStr}</p>
+                                <p class="text-[10px] sm:text-[11px] font-medium text-[#E50914]/50">${orUsdLabel}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2.5 border-t border-neutral-800/90 space-y-2">
+                        <div class="flex items-center justify-between text-[11px] sm:text-xs text-neutral-400 group-hover:text-white transition">
+                            <span>${t('product_count')(product.variants.length)}</span>
+                            <span class="font-semibold text-brand-red flex items-center gap-0.5">
+                                ${t('view_details')}
+                                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+
+                        ${isAdminEditAllowed() ? `
+                        <div class="flex gap-1.5 pt-1" onclick="event.stopPropagation()">
+                            <button type="button" onclick="openProductModal('${product.id}')" class="flex-1 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] sm:text-xs font-semibold py-1.5 rounded-lg transition active:scale-95">
+                                ${t('btn_edit')}
+                            </button>
+                            <button type="button" onclick="deleteProduct('${product.id}')" class="px-2.5 bg-red-950/50 hover:bg-red-900/70 text-red-400 border border-red-900/50 text-[11px] sm:text-xs font-semibold py-1.5 rounded-lg transition active:scale-95">
+                                ${t('btn_delete')}
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            return card;
+        }
+
+        function closeOosPageSizeDropdown() {
+            const menu = document.getElementById('oosPageSizeMenu');
+            const trigger = document.getElementById('oosPageSizeTrigger');
+            if (menu) menu.classList.add('hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        window.toggleOosPageSizeDropdown = function(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('oosPageSizeMenu');
+            const trigger = document.getElementById('oosPageSizeTrigger');
+            if (!menu || !trigger) return;
+            const willOpen = menu.classList.contains('hidden');
+            if (willOpen) {
+                menu.classList.remove('hidden');
+                trigger.setAttribute('aria-expanded', 'true');
+            } else {
+                closeOosPageSizeDropdown();
+            }
+        };
+
+        window.setOosPageSize = function(size) {
+            closeOosPageSizeDropdown();
+            const parsed = parseInt(size, 10);
+            if (!parsed || parsed <= 0) return;
+            oosPageSizeByMode[viewMode] = parsed;
+            oosCurrentPage = 1;
+            renderOutOfStockSection(true);
+        };
+
+        window.goToOosPage = function(page) {
+            oosCurrentPage = Math.max(1, parseInt(page, 10) || 1);
+            renderOutOfStockSection(true);
+        };
+
+        function renderOosPageSizeSelector() {
+            const valLabel = document.getElementById('oosPageSizeValueLabel');
+            const menu = document.getElementById('oosPageSizeMenu');
+            const opts = (typeof PAGE_SIZE_OPTIONS !== 'undefined' && PAGE_SIZE_OPTIONS[viewMode]) ? PAGE_SIZE_OPTIONS[viewMode] : [5, 10, 15, 20];
+            const cur = oosPageSizeByMode[viewMode] || opts[0];
+            if (valLabel) valLabel.textContent = String(cur);
+            if (menu) {
+                menu.innerHTML = opts.map(n => `
+                    <button type="button" role="option" aria-selected="${n === cur ? 'true' : 'false'}" onclick="setOosPageSize(${n})"
+                        class="custom-dd-item ${n === cur ? 'is-selected' : ''} w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold text-center cursor-pointer">
+                        ${n}
+                    </button>
+                `).join('');
+            }
+        }
+
+        function renderOutOfStockSection(animateSection = false) {
+            const section = document.getElementById('outOfStockSection');
+            const oosGrid = document.getElementById('outOfStockGrid');
+            const titleEl = document.getElementById('outOfStockSectionTitle');
+            const countEl = document.getElementById('outOfStockSectionCount');
+            const oosBar = document.getElementById('oosPaginationBar');
+            const oosInfo = document.getElementById('oosPaginationInfo');
+            const oosBtns = document.getElementById('oosPaginationButtons');
+            const emptyState = document.getElementById('emptyState');
+            if (!section || !oosGrid) return;
+
+            const isEn = currentLang === 'en';
+            if (titleEl) titleEl.textContent = isEn ? 'Out of Stock' : 'Stok Habis';
+
+            if (oosHideTimer) {
+                clearTimeout(oosHideTimer);
+                oosHideTimer = null;
+            }
+
+            if (!showOutOfStockProducts || lastMatchedOutOfStock.length === 0) {
+                if (animateSection && !section.classList.contains('hidden')) {
+                    section.classList.remove('ios-soft-swap');
+                    section.classList.add('is-hiding');
+                    oosHideTimer = setTimeout(() => {
+                        oosHideTimer = null;
+                        section.classList.add('hidden');
+                        section.classList.remove('is-hiding');
+                        oosGrid.innerHTML = '';
+                        if (oosBar) oosBar.classList.add('hidden');
+                        if (lastMatchedInStockCount === 0 && emptyState && document.getElementById('loadingState').classList.contains('hidden')) {
+                            emptyState.classList.remove('hidden');
+                        }
+                    }, 220);
+                    return;
+                }
+                section.classList.add('hidden');
+                section.classList.remove('is-hiding');
+                oosGrid.innerHTML = '';
+                if (oosBar) oosBar.classList.add('hidden');
+                if (lastMatchedInStockCount === 0 && emptyState && document.getElementById('loadingState').classList.contains('hidden')) {
+                    emptyState.classList.remove('hidden');
+                }
+                return;
+            }
+
+            section.classList.remove('is-hiding');
+            if (emptyState) emptyState.classList.add('hidden');
+            const totalOos = lastMatchedOutOfStock.length;
+            if (countEl) countEl.textContent = `${totalOos} ${isEn ? 'apps' : 'aplikasi'}`;
+
+            const oosPageSize = oosPageSizeByMode[viewMode] || (viewMode === 'list' ? 5 : 4);
+            const totalOosPages = Math.max(1, Math.ceil(totalOos / oosPageSize));
+            if (oosCurrentPage > totalOosPages) oosCurrentPage = totalOosPages;
+            if (oosCurrentPage < 1) oosCurrentPage = 1;
+
+            const oosStart = (oosCurrentPage - 1) * oosPageSize;
+            const oosEnd = Math.min(oosStart + oosPageSize, totalOos);
+            const visibleOos = lastMatchedOutOfStock.slice(oosStart, oosEnd);
+
+            oosGrid.className = viewMode === 'list'
+                ? 'flex flex-col gap-2.5'
+                : 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4';
+            oosGrid.innerHTML = '';
+            visibleOos.forEach((product, idx) => {
+                oosGrid.appendChild(buildProductCard(product, idx, animateSection, true));
+            });
+
+            if (oosBar && oosInfo && oosBtns) {
+                oosBar.classList.remove('hidden');
+                renderOosPageSizeSelector();
+                oosInfo.textContent = t('pagination_info')(oosStart + 1, oosEnd, totalOos);
+                const prevDis = oosCurrentPage <= 1;
+                const nextDis = oosCurrentPage >= totalOosPages;
+                oosBtns.innerHTML = `
+                    <button type="button" ${prevDis ? 'disabled' : `onclick="goToOosPage(${oosCurrentPage - 1})"`} aria-label="${t('prev_page_label')}"
+                        class="w-8 h-8 rounded-xl border border-neutral-800 flex items-center justify-center text-xs font-semibold transition ${prevDis ? 'bg-[#141414] text-neutral-500 opacity-45 cursor-not-allowed' : 'bg-[#1E1E1E] hover:bg-neutral-800 text-neutral-200 active:scale-95 cursor-pointer'}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    <button type="button" ${nextDis ? 'disabled' : `onclick="goToOosPage(${oosCurrentPage + 1})"`} aria-label="${t('next_page_label')}"
+                        class="w-8 h-8 rounded-xl border border-neutral-800 flex items-center justify-center text-xs font-semibold transition ${nextDis ? 'bg-[#141414] text-neutral-500 opacity-45 cursor-not-allowed' : 'bg-[#1E1E1E] hover:bg-neutral-800 text-neutral-200 active:scale-95 cursor-pointer'}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                `;
+            }
+
+            section.classList.remove('hidden');
+            if (animateSection) {
+                section.classList.remove('ios-soft-swap');
+                void section.offsetWidth;
+                section.classList.add('ios-soft-swap');
+            }
+        }
+
+        window.toggleShowOutOfStock = function() {
+            showOutOfStockProducts = !showOutOfStockProducts;
+            updateOutOfStockToggleUI(lastMatchedOutOfStock.length);
+            renderOutOfStockSection(true);
+        };
+
         window.renderProducts = function(animateItems = false) {
             const grid = document.getElementById('productGrid');
             const emptyState = document.getElementById('emptyState');
@@ -5965,7 +6296,7 @@
                 ? 'flex flex-col gap-2.5'
                 : 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4';
 
-            const filtered = products.filter(p => {
+            const baseMatched = products.filter(p => {
                 if (!p.variants || p.variants.length === 0) return false;
                 const matchName = (p.name || '').toLowerCase().includes(keyword);
                 const matchCode = keyword !== '' && Array.isArray(p.variants) && p.variants.some(v =>
@@ -5977,11 +6308,17 @@
                 return prodCats.includes(activeFilterCategory);
             });
 
+            const filtered = baseMatched.filter(p => getTotalStock(p) > 0);
+            lastMatchedOutOfStock = baseMatched.filter(p => getTotalStock(p) <= 0);
+            lastMatchedInStockCount = filtered.length;
+            updateOutOfStockToggleUI(lastMatchedOutOfStock.length);
+
             if (filtered.length === 0) {
-                if (document.getElementById('loadingState').classList.contains('hidden')) {
+                if (paginationBar) paginationBar.classList.add('hidden');
+                renderOutOfStockSection(false);
+                if ((!showOutOfStockProducts || lastMatchedOutOfStock.length === 0) && document.getElementById('loadingState').classList.contains('hidden')) {
                     emptyState.classList.remove('hidden');
                 }
-                if (paginationBar) paginationBar.classList.add('hidden');
                 return;
             } else {
                 emptyState.classList.add('hidden');
@@ -5996,125 +6333,11 @@
             const endIdx = Math.min(startIdx + pageSize, filtered.length);
             const visibleItems = filtered.slice(startIdx, endIdx);
 
-            const logoPos = storeSettings.logoPosition || 'left';
-
             visibleItems.forEach((product, idx) => {
-                const totalStock = getTotalStock(product);
-                const lowestPrice = getLowestPrice(product);
-                const isReady = totalStock > 0;
-
-                const card = document.createElement('div');
-                card.onclick = () => window.openProductDetail(product.id);
-
-                if (animateItems) {
-                    card.style.animationDelay = `${Math.min(idx * 22, 220)}ms`;
-                }
-
-                const enterAnimClass = animateItems ? ' ios-item-enter' : '';
-
-                if (viewMode === 'list') {
-                    // TAMPILAN LIST SEDERHANA KE BAWAH
-                    card.className = `card-dark product-card-interactive rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4 cursor-pointer min-w-0 group${enterAnimClass}`;
-                    card.innerHTML = `
-                        <div class="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                            <div class="w-10 h-10 sm:w-11 sm:h-11 aspect-square rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-                                <img src="${product.logo}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/80/1E1E1E/E50914?text=${encodeURIComponent(product.name.charAt(0))}'">
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-2 min-w-0">
-                                    <h3 class="text-xs sm:text-[15px] font-semibold text-white truncate">${escapeHtml(product.name)}</h3>
-                                    <span class="hidden sm:inline-block text-[11px] text-neutral-500 shrink-0">&bull; ${t('product_count')(product.variants.length)}</span>
-                                </div>
-                                <div class="flex items-center gap-2 mt-0.5">
-                                    <span class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold ${isReady ? 'text-emerald-400' : 'text-red-400'}">
-                                        <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isReady ? 'bg-emerald-400' : 'bg-red-400'}"></span>
-                                        <span>${isReady ? `${t('stock_label')} : ${totalStock}` : t('out_of_stock')}</span>
-                                    </span>
-                                    <span class="sm:hidden text-[10px] text-neutral-500">&bull; ${t('product_count')(product.variants.length)}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                            <div class="text-right">
-                                <p class="text-[9px] sm:text-[10px] text-neutral-400 leading-none mb-0.5">${t('starting_from')}</p>
-                                <p class="text-xs sm:text-sm font-bold text-brand-red leading-tight">${formatRupiahWA(lowestPrice)}</p>
-                            </div>
-
-                            ${isAdminEditAllowed() ? `
-                            <div class="flex items-center gap-1" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openProductModal('${product.id}')" class="px-2 py-1 sm:px-2.5 sm:py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] sm:text-xs font-semibold rounded-lg transition active:scale-95">
-                                    ${t('btn_edit')}
-                                </button>
-                                <button type="button" onclick="deleteProduct('${product.id}')" class="px-2 py-1 sm:px-2.5 sm:py-1.5 bg-red-950/50 hover:bg-red-900/70 text-red-400 border border-red-900/50 text-[10px] sm:text-xs font-semibold rounded-lg transition active:scale-95">
-                                    ${t('btn_delete')}
-                                </button>
-                            </div>
-                            ` : `
-                            <svg class="w-4 h-4 text-neutral-500 group-hover:text-brand-red group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                            `}
-                        </div>
-                    `;
-                } else {
-                    // TAMPILAN KOTAK (GRID)
-                    const logoBoxSize = logoPos === 'center' ? 'w-14 h-14 sm:w-16 sm:h-16' : 'w-11 h-11 sm:w-12 sm:h-12';
-                    const headerLayoutClass = logoPos === 'center'
-                        ? 'flex flex-col items-center text-center gap-2.5'
-                        : (logoPos === 'right'
-                            ? 'flex flex-row-reverse items-start justify-between gap-2.5 sm:gap-3'
-                            : 'flex items-start gap-2.5 sm:gap-3');
-                    const titleAlignClass = logoPos === 'center' ? 'w-full' : 'min-w-0 flex-1';
-
-                    card.className = `card-dark product-card-interactive rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between cursor-pointer min-w-0 group${enterAnimClass}`;
-                    card.innerHTML = `
-                        <div>
-                            <div class="${headerLayoutClass}">
-                                <div class="${logoBoxSize} aspect-square rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-                                    <img src="${product.logo}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/80/1E1E1E/E50914?text=${encodeURIComponent(product.name.charAt(0))}'">
-                                </div>
-                                <div class="${titleAlignClass}">
-                                    <h3 class="text-xs sm:text-base font-bold text-white leading-snug break-words">${escapeHtml(product.name)}</h3>
-                                    <span class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full mt-1.5 ${isReady ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/15 text-red-400 border border-red-500/30'}">
-                                        <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isReady ? 'bg-emerald-400' : 'bg-red-400'}"></span>
-                                        <span>${isReady ? `${t('stock_label')} : ${totalStock}` : t('out_of_stock')}</span>
-                                    </span>
-                                </div>
-                            </div>
-
-                            <!-- Label Harga Termurah -->
-                            <div class="mt-3 bg-[#141414] border border-neutral-800/80 rounded-xl px-2.5 py-1.5 flex flex-wrap items-baseline justify-between gap-x-1.5 gap-y-0.5">
-                                <span class="text-[10px] sm:text-xs text-neutral-400">${t('starting_from')}</span>
-                                <span class="text-xs sm:text-sm font-bold text-brand-red">${formatRupiahWA(lowestPrice)}</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-3 pt-2.5 border-t border-neutral-800/90 space-y-2">
-                            <div class="flex items-center justify-between text-[11px] sm:text-xs text-neutral-400 group-hover:text-white transition">
-                                <span>${t('product_count')(product.variants.length)}</span>
-                                <span class="font-semibold text-brand-red flex items-center gap-0.5">
-                                    ${t('view_details')}
-                                    <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                                </span>
-                            </div>
-
-                            ${isAdminEditAllowed() ? `
-                            <div class="flex gap-1.5 pt-1" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openProductModal('${product.id}')" class="flex-1 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] sm:text-xs font-semibold py-1.5 rounded-lg transition active:scale-95">
-                                    ${t('btn_edit')}
-                                </button>
-                                <button type="button" onclick="deleteProduct('${product.id}')" class="px-2.5 bg-red-950/50 hover:bg-red-900/70 text-red-400 border border-red-900/50 text-[11px] sm:text-xs font-semibold py-1.5 rounded-lg transition active:scale-95">
-                                    ${t('btn_delete')}
-                                </button>
-                            </div>
-                            ` : ''}
-                        </div>
-                    `;
-                }
-
-                grid.appendChild(card);
+                grid.appendChild(buildProductCard(product, idx, animateItems, false));
             });
+
+            renderOutOfStockSection(false);
 
             renderPagination(filtered.length, totalPages, startIdx, endIdx);
         };
@@ -6296,13 +6519,14 @@
             if (!product || !product.variants || product.variants.length === 0) return;
 
             if (selectedVariantIndex[product.id] === undefined || selectedVariantIndex[product.id] >= product.variants.length) {
-                selectedVariantIndex[product.id] = 0;
+                selectedVariantIndex[product.id] = -1;
             }
             const activeIdx = selectedVariantIndex[product.id];
-            const activeVariant = product.variants[activeIdx] || product.variants[0];
+            const hasSelection = activeIdx >= 0 && activeIdx < product.variants.length;
+            const activeVariant = hasSelection ? product.variants[activeIdx] : null;
             const totalStock = getTotalStock(product);
             const isReady = activeVariant && (parseInt(activeVariant.stock) || 0) > 0;
-            const variantCode = getVariantCode(product, activeVariant);
+            const variantCode = activeVariant ? getVariantCode(product, activeVariant) : '';
 
             const logoEl = document.getElementById('detailProdLogo');
             logoEl.src = product.logo;
@@ -6316,79 +6540,120 @@
             const triggerLabel = document.getElementById('detailCategoryTriggerLabel');
             const menuEl = document.getElementById('detailCategoryMenu');
             if (triggerLabel) {
-                triggerLabel.textContent = activeVariant ? translateDynamicTextSync(activeVariant.category) : t('select_category_placeholder');
+                triggerLabel.textContent = activeVariant
+                    ? translateDynamicTextSync(activeVariant.category)
+                    : (currentLang === 'en' ? 'Select account category...' : 'Pilih kategori akun...');
+                triggerLabel.classList.toggle('text-neutral-400', !hasSelection);
             }
             if (menuEl) {
                 menuEl.innerHTML = product.variants.map((v, idx) => {
-                    const isSelected = idx === activeIdx;
+                    const isSelected = hasSelection && idx === activeIdx;
+                    const vStock = parseInt(v.stock) || 0;
+                    const isOos = vStock <= 0;
+                    const vRp = 'Rp' + Math.round(Number(v.price) || 0).toLocaleString('id-ID');
+                    const vUsd = formatUsdFromCents(getUsdCents(v.price));
+                    const stockLine = !isOos
+                        ? `<span class="block text-[10px] sm:text-[11px] font-semibold text-emerald-400 leading-tight mt-0.5">${t('stock_label')} : ${vStock}</span>`
+                        : `<span class="block text-[10px] sm:text-[11px] font-semibold text-red-400/55 leading-tight mt-0.5">${t('out_of_stock')}</span>`;
+                    const priceLine = `<span class="block text-[11px] sm:text-xs font-bold leading-tight whitespace-nowrap ${isOos ? 'text-[#E50914]/45' : 'text-brand-red'}">${vRp} <span class="text-[10px] font-medium ${isOos ? 'text-[#E50914]/35' : 'text-[#E50914]/55'}">/ ${vUsd}</span></span>`;
+                    const catNameDimCls = isOos ? 'opacity-50' : '';
                     return `
                         <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="changeDetailCategory(${idx})"
-                            class="custom-dd-item ${isSelected ? 'is-selected' : ''} w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm text-left cursor-pointer">
-                            <span class="truncate">${escapeHtml(translateDynamicTextSync(v.category))}</span>
-                            ${isSelected ? `<svg class="w-4 h-4 shrink-0 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ''}
+                            class="custom-dd-item ${isSelected ? 'is-selected' : ''} w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-xs sm:text-sm text-left cursor-pointer">
+                            <span class="min-w-0 flex-1 truncate ${catNameDimCls}">${escapeHtml(translateDynamicTextSync(v.category))}</span>
+                            <span class="flex items-center gap-1.5 shrink-0">
+                                <span class="text-right leading-tight">
+                                    ${priceLine}
+                                    ${stockLine}
+                                </span>
+                                ${isSelected ? `<svg class="w-4 h-4 shrink-0 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ''}
+                            </span>
                         </button>
                     `;
                 }).join('');
             }
 
             const codeBox = document.getElementById('detailVariantCodeBox');
-            if (variantCode) {
+            if (hasSelection && variantCode) {
                 document.getElementById('detailVariantCode').textContent = variantCode;
                 codeBox.classList.remove('hidden');
             } else {
                 codeBox.classList.add('hidden');
             }
 
-            document.getElementById('detailSelectedCatName').textContent = translateDynamicTextSync(activeVariant.category);
-
+            const catNameEl = document.getElementById('detailSelectedCatName');
             const stockBadge = document.getElementById('detailVariantStockBadge');
-            stockBadge.className = `shrink-0 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isReady ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/15 text-red-400 border border-red-500/30'}`;
-            stockBadge.innerHTML = `
-                <span class="w-1.5 h-1.5 rounded-full ${isReady ? 'bg-emerald-400' : 'bg-red-400'}"></span>
-                <span>${isReady ? `${t('stock_label')} : ${activeVariant.stock}` : t('out_of_stock')}</span>
-            `;
-
-            const maxStock = Math.max(0, parseInt(activeVariant.stock) || 0);
-            const maxAllowedQty = Math.min(maxStock, MAX_ORDER_QUANTITY);
-            if (!isReady) {
-                activeDetailQuantity = 1;
-            } else {
-                activeDetailQuantity = Math.min(Math.max(1, parseInt(activeDetailQuantity, 10) || 1), maxAllowedQty);
-            }
+            const qtyRow = document.getElementById('detailQuantityRow');
             const qtyValEl = document.getElementById('detailQtyValue');
             const btnQtyMinus = document.getElementById('btnDetailQtyMinus');
             const btnQtyPlus = document.getElementById('btnDetailQtyPlus');
             const qtyLimitNote = document.getElementById('detailQtyLimitNote');
-            if (qtyValEl) qtyValEl.textContent = String(activeDetailQuantity);
-            if (btnQtyMinus) btnQtyMinus.disabled = !isReady || activeDetailQuantity <= 1;
-            if (btnQtyPlus) btnQtyPlus.disabled = !isReady || activeDetailQuantity >= maxAllowedQty;
-            if (qtyLimitNote) qtyLimitNote.classList.toggle('hidden', !(isReady && activeDetailQuantity >= MAX_ORDER_QUANTITY));
 
-            const detailPriceText = currentCurrency === 'USD'
-                ? formatUsdFromCents(getUsdCents(activeVariant.price) * activeDetailQuantity)
-                : formatRupiah(Number(activeVariant.price || 0) * activeDetailQuantity);
-            document.getElementById('detailVariantPrice').textContent = detailPriceText;
+            const detailCurrWrap = document.getElementById('detailCurrencyWrap');
+            const detailPriceEl = document.getElementById('detailVariantPrice');
+            if (detailCurrWrap) detailCurrWrap.classList.toggle('hidden', !hasSelection);
 
-            const rawDesc = (activeVariant.description && activeVariant.description.trim() !== '')
-                ? activeVariant.description
-                : (product.description || '');
-            document.getElementById('detailVariantDesc').innerHTML = formatDescriptionPoints(rawDesc);
+            if (!hasSelection) {
+                catNameEl.textContent = currentLang === 'en' ? 'Select an account category above' : 'Pilih kategori akun di atas';
+                stockBadge.className = 'hidden';
+                if (qtyRow) qtyRow.classList.add('hidden');
+                if (detailPriceEl) {
+                    detailPriceEl.className = 'text-xs sm:text-sm font-semibold text-neutral-400';
+                    detailPriceEl.textContent = currentLang === 'en' ? 'Select account category' : 'Pilih kategori akun';
+                }
+                document.getElementById('detailVariantDesc').innerHTML = `<p class="text-xs text-neutral-400 leading-relaxed">${currentLang === 'en' ? 'Please choose an account category above to view exact price, stock, and product details.' : 'Silakan klik "Pilih Kategori Akun" di atas untuk melihat harga, stok, dan keterangan produk.'}</p>`;
+            } else {
+                catNameEl.textContent = translateDynamicTextSync(activeVariant.category);
+                stockBadge.className = `shrink-0 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isReady ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/15 text-red-400 border border-red-500/30'}`;
+                stockBadge.innerHTML = `
+                    <span class="w-1.5 h-1.5 rounded-full ${isReady ? 'bg-emerald-400' : 'bg-red-400'}"></span>
+                    <span>${isReady ? `${t('stock_label')} : ${activeVariant.stock}` : t('out_of_stock')}</span>
+                `;
+                if (qtyRow) qtyRow.classList.remove('hidden');
 
-            if (currentLang === 'en') {
-                const descLines = (rawDesc || '')
-                    .split('\n')
-                    .map(line => line.trim().replace(/^[-•*>–—]+\s*/, ''))
-                    .filter(Boolean);
-                const toTranslate = [
-                    ...product.variants.map(v => v.category),
-                    ...descLines
-                ];
-                requestLiveEnTranslations(toTranslate, () => {
-                    if (activeDetailProductId === productId && currentLang === 'en') {
-                        renderProductDetailContent(productId, false);
-                    }
-                });
+                const maxStock = Math.max(0, parseInt(activeVariant.stock) || 0);
+                const maxAllowedQty = Math.min(maxStock, MAX_ORDER_QUANTITY);
+                if (!isReady) {
+                    activeDetailQuantity = 1;
+                } else {
+                    activeDetailQuantity = Math.min(Math.max(1, parseInt(activeDetailQuantity, 10) || 1), maxAllowedQty);
+                }
+                if (qtyValEl) qtyValEl.textContent = String(activeDetailQuantity);
+                if (btnQtyMinus) btnQtyMinus.disabled = !isReady || activeDetailQuantity <= 1;
+                if (btnQtyPlus) btnQtyPlus.disabled = !isReady || activeDetailQuantity >= maxAllowedQty;
+                if (qtyLimitNote) qtyLimitNote.classList.toggle('hidden', !(isReady && activeDetailQuantity >= MAX_ORDER_QUANTITY));
+
+                const detailPriceText = currentCurrency === 'USD'
+                    ? formatUsdFromCents(getUsdCents(activeVariant.price) * activeDetailQuantity)
+                    : formatRupiah(Number(activeVariant.price || 0) * activeDetailQuantity);
+                if (detailPriceEl) {
+                    detailPriceEl.className = 'text-xl font-bold text-brand-red';
+                    detailPriceEl.textContent = detailPriceText;
+                }
+
+                const rawDesc = (activeVariant.description && activeVariant.description.trim() !== '')
+                    ? activeVariant.description
+                    : (product.description || '');
+                document.getElementById('detailVariantDesc').innerHTML = formatDescriptionPoints(rawDesc);
+
+                if (currentLang === 'en') {
+                    const descLines = (rawDesc || '')
+                        .split('\n')
+                        .map(line => line.trim().replace(/^[-•*>–—]+\s*/, ''))
+                        .filter(Boolean);
+                    const toTranslate = [
+                        ...product.variants.map(v => v.category),
+                        ...descLines
+                    ];
+                    requestLiveEnTranslations(toTranslate, () => {
+                        if (activeDetailProductId === productId && currentLang === 'en') {
+                            renderProductDetailContent(productId, false);
+                        }
+                    });
+                }
             }
+
+            updateCurrencyButtons();
 
             if (animateSwap) {
                 const wrap = document.getElementById('detailVariantAnimatedWrap');
@@ -6405,6 +6670,10 @@
                 btnOrder.disabled = true;
                 btnOrder.textContent = currentLang === 'en' ? 'Currently Offline' : 'Sedang Offline';
                 btnOrder.className = 'flex-1 bg-neutral-800 text-neutral-500 text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl cursor-not-allowed';
+            } else if (!hasSelection) {
+                btnOrder.disabled = true;
+                btnOrder.textContent = currentLang === 'en' ? 'Select Account Category' : 'Pilih Kategori Akun';
+                btnOrder.className = 'flex-1 bg-neutral-800 text-neutral-400 text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl cursor-not-allowed';
             } else if (isReady) {
                 btnOrder.disabled = false;
                 btnOrder.textContent = t('order_now');
@@ -6419,6 +6688,7 @@
         window.openProductDetail = function(productId) {
             if (isThankYouLocked) return;
             activeDetailProductId = productId;
+            selectedVariantIndex[productId] = -1;
             activeDetailQuantity = 1;
             renderProductDetailContent(productId, false);
             showModal('productDetailModal');
@@ -6488,6 +6758,7 @@
 
         window.orderFromDetail = async function() {
             if (!activeDetailProductId) return;
+            if (selectedVariantIndex[activeDetailProductId] === undefined || selectedVariantIndex[activeDetailProductId] < 0) return;
             if (isStoreServiceOffline()) return;
             if (isStoreServiceBusy()) {
                 window.openBusyConfirmModal();
@@ -7227,37 +7498,221 @@
             refreshVariantNumbers();
         };
 
+        let draggedVariantRow = null;
+
+        function createDescPointRow(text = '') {
+            const item = document.createElement('div');
+            item.className = 'flex items-center gap-1.5 var-desc-point-row';
+            item.innerHTML = `
+                <span class="text-brand-red font-bold text-sm leading-none select-none shrink-0">&bull;</span>
+                <input type="text" placeholder="${currentLang === 'en' ? 'Write a point, press Enter for next...' : 'Tulis poin keterangan, tekan Enter untuk poin baru...'}"
+                    class="flex-1 min-w-0 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc-point-input">
+                <button type="button" onclick="removeDescPointRow(this)" title="Hapus poin"
+                    class="w-6 h-6 rounded-md text-neutral-500 hover:text-red-400 hover:bg-red-950/40 flex items-center justify-center text-sm leading-none transition shrink-0 cursor-pointer">&times;</button>
+            `;
+            const inp = item.querySelector('.var-desc-point-input');
+            inp.value = text;
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const nextPoint = createDescPointRow('');
+                    item.insertAdjacentElement('afterend', nextPoint);
+                    const nextInp = nextPoint.querySelector('.var-desc-point-input');
+                    if (nextInp) nextInp.focus();
+                } else if (e.key === 'Backspace' && inp.value === '') {
+                    const list = item.parentElement;
+                    if (list && list.querySelectorAll('.var-desc-point-row').length > 1) {
+                        e.preventDefault();
+                        const prev = item.previousElementSibling;
+                        item.remove();
+                        if (prev) {
+                            const prevInp = prev.querySelector('.var-desc-point-input');
+                            if (prevInp) prevInp.focus();
+                        }
+                    }
+                }
+            });
+            return item;
+        }
+
+        window.addDescPointToRow = function(btn) {
+            const list = btn.closest('.variant-row')?.querySelector('.var-desc-points');
+            if (!list) return;
+            const pt = createDescPointRow('');
+            list.appendChild(pt);
+            const inp = pt.querySelector('.var-desc-point-input');
+            if (inp) inp.focus();
+        };
+
+        window.removeDescPointRow = function(btn) {
+            const item = btn.closest('.var-desc-point-row');
+            const list = item?.parentElement;
+            if (!item || !list) return;
+            if (list.querySelectorAll('.var-desc-point-row').length <= 1) {
+                const inp = item.querySelector('.var-desc-point-input');
+                if (inp) { inp.value = ''; inp.focus(); }
+                return;
+            }
+            item.remove();
+        };
+
+        function attachVariantDragEvents(row) {
+            const container = document.getElementById('variantsContainer');
+            const handle = row.querySelector('.var-drag-handle');
+            if (!container || !handle) return;
+
+            handle.addEventListener('mousedown', () => { row.draggable = true; });
+            handle.addEventListener('mouseup', () => { row.draggable = false; });
+
+            row.addEventListener('dragstart', (e) => {
+                draggedVariantRow = row;
+                row.classList.add('is-dragging');
+                if (e.dataTransfer) {
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', 'variant');
+                }
+            });
+
+            row.addEventListener('dragend', () => {
+                row.draggable = false;
+                row.classList.remove('is-dragging');
+                container.querySelectorAll('.variant-row').forEach(r => r.classList.remove('drag-over-top', 'drag-over-bottom'));
+                draggedVariantRow = null;
+                refreshVariantNumbers();
+            });
+
+            row.addEventListener('dragover', (e) => {
+                if (!draggedVariantRow || draggedVariantRow === row) return;
+                e.preventDefault();
+                const rect = row.getBoundingClientRect();
+                const isTop = e.clientY < rect.top + rect.height / 2;
+                row.classList.toggle('drag-over-top', isTop);
+                row.classList.toggle('drag-over-bottom', !isTop);
+            });
+
+            row.addEventListener('dragleave', () => {
+                row.classList.remove('drag-over-top', 'drag-over-bottom');
+            });
+
+            row.addEventListener('drop', (e) => {
+                if (!draggedVariantRow || draggedVariantRow === row) return;
+                e.preventDefault();
+                const rect = row.getBoundingClientRect();
+                const isTop = e.clientY < rect.top + rect.height / 2;
+                if (isTop) container.insertBefore(draggedVariantRow, row);
+                else container.insertBefore(draggedVariantRow, row.nextElementSibling);
+                row.classList.remove('drag-over-top', 'drag-over-bottom');
+                refreshVariantNumbers();
+            });
+
+            // Mobile touch drag via handle
+            handle.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                draggedVariantRow = row;
+                row.classList.add('is-dragging');
+            }, { passive: true });
+
+            handle.addEventListener('touchmove', (e) => {
+                if (!draggedVariantRow || draggedVariantRow !== row || e.touches.length !== 1) return;
+                e.preventDefault();
+                const touchY = e.touches[0].clientY;
+                const siblings = [...container.querySelectorAll('.variant-row')].filter(r => r !== row);
+                for (const sib of siblings) {
+                    const rect = sib.getBoundingClientRect();
+                    if (touchY >= rect.top && touchY <= rect.bottom) {
+                        const insertBefore = touchY < rect.top + rect.height / 2;
+                        if (insertBefore) container.insertBefore(row, sib);
+                        else container.insertBefore(row, sib.nextElementSibling);
+                        refreshVariantNumbers();
+                        break;
+                    }
+                }
+            }, { passive: false });
+
+            handle.addEventListener('touchend', () => {
+                if (draggedVariantRow === row) {
+                    row.classList.remove('is-dragging');
+                    draggedVariantRow = null;
+                    refreshVariantNumbers();
+                }
+            });
+        }
+
         window.addVariantRow = function(category = '', price = '', stock = '', description = '', code = '', warrantyDays = '') {
             const container = document.getElementById('variantsContainer');
             const row = document.createElement('div');
-            row.className = "bg-[#141414] border border-neutral-800 rounded-xl p-3 space-y-2.5 variant-row";
+            row.className = "bg-[#141414] border border-neutral-800 rounded-xl p-3.5 space-y-2.5 variant-row transition";
             row.innerHTML = `
-                <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-neutral-800/80">
-                    <span class="var-order-label text-[11px] font-bold text-neutral-300">${t('var_label')}</span>
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="moveVariantRow(this, -1)" title="${t('cat_move_up')}" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9650;</button>
-                        <button type="button" onclick="moveVariantRow(this, 1)" title="${t('cat_move_down')}" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition">&#9660;</button>
-                        <button type="button" onclick="removeVariantRow(this)" title="${t('var_remove')}" class="w-7 h-7 rounded-lg bg-red-950/50 hover:bg-red-900/70 text-red-400 flex items-center justify-center font-bold text-base leading-none transition">&times;</button>
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-neutral-800/80">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <button type="button" title="Geser urutan varian" aria-label="Geser urutan"
+                            class="var-drag-handle w-7 h-7 rounded-lg bg-neutral-800/90 hover:bg-neutral-700 text-neutral-400 hover:text-white flex items-center justify-center cursor-grab active:cursor-grabbing touch-none shrink-0">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>
+                        </button>
+                        <span class="var-order-label text-xs font-bold text-neutral-200">${t('var_label')}</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="moveVariantRow(this, -1)" title="${t('cat_move_up')}" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">&#9650;</button>
+                        <button type="button" onclick="moveVariantRow(this, 1)" title="${t('cat_move_down')}" class="w-7 h-7 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">&#9660;</button>
+                        <button type="button" onclick="removeVariantRow(this)" title="${t('var_remove')}" class="w-7 h-7 rounded-lg bg-red-950/50 hover:bg-red-900/70 text-red-400 flex items-center justify-center font-bold text-base leading-none transition cursor-pointer">&times;</button>
                     </div>
                 </div>
-                <div class="grid grid-cols-12 gap-2 items-center">
-                    <input type="text" placeholder="${t('var_cat_placeholder')}" required class="col-span-5 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-cat">
-                    <input type="number" placeholder="${t('var_price_placeholder')}" required class="col-span-4 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-price">
-                    <input type="number" placeholder="${t('var_stock_placeholder')}" required class="col-span-3 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-stock">
+
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <label class="w-20 sm:w-24 text-[11px] font-semibold text-neutral-400 shrink-0">Kategori</label>
+                        <input type="text" placeholder="Contoh: Sharing 1 Bulan" required class="flex-1 min-w-0 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-cat">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="w-20 sm:w-24 text-[11px] font-semibold text-neutral-400 shrink-0">Harga</label>
+                        <div class="flex-1 min-w-0 relative flex items-center">
+                            <span class="absolute left-2.5 text-xs font-semibold text-neutral-400 select-none pointer-events-none">Rp</span>
+                            <input type="number" placeholder="15000" required class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg pl-8 pr-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-price">
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="w-20 sm:w-24 text-[11px] font-semibold text-neutral-400 shrink-0">Stok</label>
+                        <input type="number" placeholder="10" required class="flex-1 min-w-0 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-stock">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="w-20 sm:w-24 text-[11px] font-semibold text-neutral-400 shrink-0">ID Produk</label>
+                        <input type="text" placeholder="Opsional (kode produk)" class="flex-1 min-w-0 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#E50914] var-code">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="w-20 sm:w-24 text-[11px] font-semibold text-neutral-400 shrink-0">Garansi</label>
+                        <div class="flex-1 min-w-0 relative flex items-center">
+                            <input type="number" min="0" step="1" placeholder="30" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg pl-2.5 pr-11 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-warranty">
+                            <span class="absolute right-2.5 text-[11px] font-medium text-neutral-400 select-none pointer-events-none">hari</span>
+                        </div>
+                    </div>
+                    <div class="pt-1 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="text-[11px] font-semibold text-neutral-400">Keterangan</label>
+                            <button type="button" onclick="addDescPointToRow(this)" class="text-[11px] font-semibold text-brand-red hover:underline cursor-pointer">+ Tambah Poin</button>
+                        </div>
+                        <div class="var-desc-points space-y-1.5"></div>
+                    </div>
                 </div>
-                <div class="grid grid-cols-12 gap-2 items-center">
-                    <input type="text" placeholder="${t('var_code_placeholder')}" class="col-span-7 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-[#E50914] var-code">
-                    <input type="number" min="0" step="1" placeholder="${t('var_warranty_placeholder')}" class="col-span-5 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-warranty">
-                </div>
-                <textarea rows="3" placeholder="${t('var_desc_placeholder')}" class="w-full bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc"></textarea>
             `;
             row.querySelector('.var-cat').value = category;
             row.querySelector('.var-price').value = price;
             row.querySelector('.var-stock').value = stock;
             row.querySelector('.var-code').value = code;
             row.querySelector('.var-warranty').value = (warrantyDays !== '' && warrantyDays !== undefined && warrantyDays !== null) ? warrantyDays : '';
-            row.querySelector('.var-desc').value = description;
+
+            const pointsWrap = row.querySelector('.var-desc-points');
+            const parsedLines = String(description || '')
+                .split('\n')
+                .map(l => l.trim().replace(/^[-•*>–—]+\s*/, ''))
+                .filter(Boolean);
+            if (parsedLines.length > 0) {
+                parsedLines.forEach(line => pointsWrap.appendChild(createDescPointRow(line)));
+            } else {
+                pointsWrap.appendChild(createDescPointRow(''));
+            }
+
             container.appendChild(row);
+            attachVariantDragEvents(row);
             refreshVariantNumbers();
         };
 
@@ -7335,11 +7790,14 @@
                 const code = row.querySelector('.var-code').value.trim();
                 const rawWarranty = row.querySelector('.var-warranty') ? row.querySelector('.var-warranty').value.trim() : '';
                 const parsedWarranty = rawWarranty === '' ? null : Math.max(0, parseInt(rawWarranty, 10) || 0);
+                const descPoints = [...row.querySelectorAll('.var-desc-point-input')]
+                    .map(inp => inp.value.trim())
+                    .filter(Boolean);
                 const variantObj = {
                     category,
                     price: parseInt(row.querySelector('.var-price').value) || 0,
                     stock: parseInt(row.querySelector('.var-stock').value) || 0,
-                    description: row.querySelector('.var-desc').value.trim()
+                    description: descPoints.join('\n')
                 };
                 if (parsedWarranty !== null) {
                     variantObj.warrantyDays = parsedWarranty;
@@ -7882,11 +8340,88 @@
             }
         }
 
+        function refreshTermsEditorNumbers() {
+            const rows = document.querySelectorAll('#termsEditorList .terms-point-row');
+            rows.forEach((row, idx) => {
+                const numEl = row.querySelector('.terms-point-num');
+                if (numEl) numEl.textContent = `${idx + 1}.`;
+            });
+        }
+
+        function createTermsEditorPointRow(text = '') {
+            const row = document.createElement('div');
+            row.className = 'terms-point-row flex items-start gap-2 bg-[#141414] border border-neutral-800 rounded-xl p-2.5';
+            row.innerHTML = `
+                <span class="terms-point-num w-6 text-right text-xs font-bold text-brand-red pt-1.5 shrink-0 select-none">1.</span>
+                <textarea rows="2" placeholder="Tulis isi poin ketentuan..."
+                    class="terms-point-input flex-1 min-w-0 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-white leading-snug focus:outline-none focus:border-[#E50914] resize-y"></textarea>
+                <div class="flex flex-col gap-1 shrink-0">
+                    <div class="flex gap-1">
+                        <button type="button" onclick="moveTermsEditorPoint(this, -1)" title="Naik" class="w-6 h-6 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-[10px] transition cursor-pointer">&#9650;</button>
+                        <button type="button" onclick="moveTermsEditorPoint(this, 1)" title="Turun" class="w-6 h-6 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center text-[10px] transition cursor-pointer">&#9660;</button>
+                    </div>
+                    <button type="button" onclick="removeTermsEditorPoint(this)" title="Hapus poin" class="w-full h-6 rounded-md bg-red-950/50 hover:bg-red-900/70 text-red-400 flex items-center justify-center text-sm font-bold leading-none transition cursor-pointer">&times;</button>
+                </div>
+            `;
+            const ta = row.querySelector('.terms-point-input');
+            ta.value = text;
+            ta.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    const nextRow = createTermsEditorPointRow('');
+                    row.insertAdjacentElement('afterend', nextRow);
+                    refreshTermsEditorNumbers();
+                    const nextTa = nextRow.querySelector('.terms-point-input');
+                    if (nextTa) nextTa.focus();
+                }
+            });
+            return row;
+        }
+
+        window.addTermsEditorPoint = function() {
+            const list = document.getElementById('termsEditorList');
+            if (!list) return;
+            const row = createTermsEditorPointRow('');
+            list.appendChild(row);
+            refreshTermsEditorNumbers();
+            const ta = row.querySelector('.terms-point-input');
+            if (ta) ta.focus();
+        };
+
+        window.moveTermsEditorPoint = function(btn, dir) {
+            const row = btn.closest('.terms-point-row');
+            const list = document.getElementById('termsEditorList');
+            if (!row || !list) return;
+            if (dir < 0 && row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+            else if (dir > 0 && row.nextElementSibling) list.insertBefore(row.nextElementSibling, row);
+            refreshTermsEditorNumbers();
+        };
+
+        window.removeTermsEditorPoint = function(btn) {
+            const row = btn.closest('.terms-point-row');
+            const list = document.getElementById('termsEditorList');
+            if (!row || !list) return;
+            if (list.querySelectorAll('.terms-point-row').length <= 1) {
+                const ta = row.querySelector('.terms-point-input');
+                if (ta) { ta.value = ''; ta.focus(); }
+                return;
+            }
+            row.remove();
+            refreshTermsEditorNumbers();
+        };
+
         window.openTermsEditorModal = function() {
             if (!isAdminEditAllowed()) return;
-            const ta = document.getElementById('termsEditorTextarea');
-            if (ta) {
-                ta.value = getActiveGeneralTerms().join('\n');
+            const list = document.getElementById('termsEditorList');
+            if (list) {
+                list.innerHTML = '';
+                const existing = getActiveGeneralTerms();
+                if (existing.length > 0) {
+                    existing.forEach(item => list.appendChild(createTermsEditorPointRow(item)));
+                } else {
+                    list.appendChild(createTermsEditorPointRow(''));
+                }
+                refreshTermsEditorNumbers();
             }
             showModal('termsEditorModal');
         };
@@ -7898,13 +8433,12 @@
         window.saveGeneralTerms = async function(event) {
             event.preventDefault();
             if (!isAdminEditAllowed()) return;
-            const ta = document.getElementById('termsEditorTextarea');
+            const list = document.getElementById('termsEditorList');
             const btn = document.getElementById('btnSaveTerms');
-            if (!ta) return;
+            if (!list) return;
 
-            const lines = ta.value
-                .split('\n')
-                .map(s => s.trim().replace(/^\d+\.\s*/, ''))
+            const lines = [...list.querySelectorAll('.terms-point-input')]
+                .map(el => el.value.trim().replace(/^\d+\.\s*/, ''))
                 .filter(Boolean);
 
             if (lines.length === 0) return;
