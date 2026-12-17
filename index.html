@@ -944,12 +944,72 @@
         html.light-mode #btnDetailQtyPlus:hover:not(:disabled) {
             background-color: #E8E8ED !important;
         }
-        html.light-mode #storeWarningBanner {
+        #storeWarningBanner.warning-mode-online {
+            background-color: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+        #storeWarningBanner.warning-mode-online #storeWarningBannerIcon { color: #34D399; }
+        #storeWarningBanner.warning-mode-online #storeWarningBannerText { color: #A7F3D0; }
+
+        #storeWarningBanner.warning-mode-busy {
+            background-color: rgba(245, 158, 11, 0.15);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+        #storeWarningBanner.warning-mode-busy #storeWarningBannerIcon { color: #FBBF24; }
+        #storeWarningBanner.warning-mode-busy #storeWarningBannerText { color: #FDE68A; }
+
+        #storeWarningBanner.warning-mode-offline {
+            background-color: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+        #storeWarningBanner.warning-mode-offline #storeWarningBannerIcon { color: #F87171; }
+        #storeWarningBanner.warning-mode-offline #storeWarningBannerText { color: #FECACA; }
+
+        html.light-mode #storeWarningBanner.warning-mode-online {
+            background-color: #ECFDF5 !important;
+            border-color: #A7F3D0 !important;
+        }
+        html.light-mode #storeWarningBanner.warning-mode-online #storeWarningBannerIcon,
+        html.light-mode #storeWarningBanner.warning-mode-online #storeWarningBannerText {
+            color: #047857 !important;
+        }
+        html.light-mode #storeWarningBanner.warning-mode-busy {
+            background-color: #FFFBEB !important;
+            border-color: #FDE68A !important;
+        }
+        html.light-mode #storeWarningBanner.warning-mode-busy #storeWarningBannerIcon,
+        html.light-mode #storeWarningBanner.warning-mode-busy #storeWarningBannerText {
+            color: #92400E !important;
+        }
+        html.light-mode #storeWarningBanner.warning-mode-offline {
             background-color: #FEF2F2 !important;
             border-color: #FECACA !important;
         }
-        html.light-mode #storeWarningBannerText {
+        html.light-mode #storeWarningBanner.warning-mode-offline #storeWarningBannerIcon,
+        html.light-mode #storeWarningBanner.warning-mode-offline #storeWarningBannerText {
             color: #B91C1C !important;
+        }
+        #storeWarningMarqueeViewport {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        #storeWarningBannerText {
+            display: inline-block;
+            white-space: nowrap;
+            will-change: transform;
+        }
+        @keyframes storeWarningMarquee {
+            0% { transform: translateX(0); }
+            12% { transform: translateX(0); }
+            100% { transform: translateX(calc(-100% - 3rem)); }
+        }
+        #storeWarningBannerText.is-marquee {
+            padding-right: 3rem;
+            animation: storeWarningMarquee var(--marquee-dur, 14s) linear infinite;
+        }
+        #storeWarningMarqueeViewport:hover #storeWarningBannerText.is-marquee {
+            animation-play-state: paused;
         }
         html.light-mode .status-pill-online {
             background-color: rgba(236, 253, 245, 0.92) !important;
@@ -1507,12 +1567,21 @@
             </div>
         </div>
         <!-- Banner Peringatan / Gangguan Terkunci di Atas (Tidak Ikut Ter-scroll) -->
-        <div id="storeWarningBanner" class="hidden border-t border-red-500/35 bg-red-500/15">
-            <div class="w-full max-w-6xl lg:max-w-none mx-auto px-3 sm:px-4 lg:px-8 xl:px-10 py-2.5 flex items-start gap-2.5">
-                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
-                </svg>
-                <p id="storeWarningBannerText" class="text-xs sm:text-sm font-medium text-red-200 leading-snug whitespace-pre-line break-words flex-1 min-w-0"></p>
+        <div id="storeWarningBanner" class="hidden border-t warning-mode-online">
+            <div class="w-full max-w-6xl lg:max-w-none mx-auto px-3 sm:px-4 lg:px-8 xl:px-10 py-2 flex items-center gap-2.5">
+                <span id="storeWarningBannerIcon" class="shrink-0 flex items-center justify-center">
+                    <!-- Ikon Promo / Pengumuman Ceria (Mode Online) -->
+                    <svg id="storeWarningIconPromo" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46"/>
+                    </svg>
+                    <!-- Ikon Segitiga Peringatan (Mode Slow Respon & Perbaikan) -->
+                    <svg id="storeWarningIconAlert" class="hidden w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+                    </svg>
+                </span>
+                <div id="storeWarningMarqueeViewport" class="flex-1 min-w-0">
+                    <span id="storeWarningBannerText" class="text-xs sm:text-sm font-medium leading-snug"></span>
+                </div>
             </div>
         </div>
     </header>
@@ -5512,23 +5581,53 @@
             if (!banner || !textEl) return;
             const enabled = Boolean(storeSettings && storeSettings.warningEnabled);
             const rawText = String((storeSettings && storeSettings.warningText) || '').trim();
-            if (enabled && rawText) {
-                textEl.textContent = currentLang === 'en' ? translateDynamicTextSync(rawText) : rawText;
+            const statusMode = ['online', 'busy', 'offline'].includes(storeSettings && storeSettings.storeStatus)
+                ? storeSettings.storeStatus
+                : 'online';
+            banner.classList.remove('warning-mode-online', 'warning-mode-busy', 'warning-mode-offline');
+            banner.classList.add(`warning-mode-${statusMode}`);
+            const promoIcon = document.getElementById('storeWarningIconPromo');
+            const alertIcon = document.getElementById('storeWarningIconAlert');
+            if (promoIcon) promoIcon.classList.toggle('hidden', statusMode !== 'online');
+            if (alertIcon) alertIcon.classList.toggle('hidden', statusMode === 'online');
+
+            const oneLineRaw = rawText.replace(/\s*\n+\s*/g, ' • ');
+            if (enabled && oneLineRaw) {
+                textEl.textContent = currentLang === 'en' ? translateDynamicTextSync(oneLineRaw) : oneLineRaw;
                 banner.classList.remove('hidden');
+                requestAnimationFrame(updateWarningBannerMarquee);
                 if (currentLang === 'en') {
-                    requestLiveEnTranslations([rawText], () => {
+                    requestLiveEnTranslations([oneLineRaw], () => {
                         if (currentLang === 'en' && storeSettings && storeSettings.warningEnabled) {
-                            const updated = String(storeSettings.warningText || '').trim();
-                            if (updated) textEl.textContent = translateDynamicTextSync(updated);
+                            const updated = String(storeSettings.warningText || '').trim().replace(/\s*\n+\s*/g, ' • ');
+                            if (updated) {
+                                textEl.textContent = translateDynamicTextSync(updated);
+                                requestAnimationFrame(updateWarningBannerMarquee);
+                            }
                         }
                     });
                 }
             } else {
                 banner.classList.add('hidden');
                 textEl.textContent = '';
+                textEl.classList.remove('is-marquee');
             }
             if (typeof positionFloatingStatusBadge === 'function') {
                 requestAnimationFrame(positionFloatingStatusBadge);
+            }
+        }
+
+        function updateWarningBannerMarquee() {
+            const viewport = document.getElementById('storeWarningMarqueeViewport');
+            const textEl = document.getElementById('storeWarningBannerText');
+            if (!viewport || !textEl) return;
+            textEl.classList.remove('is-marquee');
+            textEl.style.removeProperty('--marquee-dur');
+            const overflow = textEl.scrollWidth - viewport.clientWidth;
+            if (overflow > 4) {
+                const dur = Math.max(8, Math.min(28, Math.round(textEl.scrollWidth / 38)));
+                textEl.style.setProperty('--marquee-dur', `${dur}s`);
+                textEl.classList.add('is-marquee');
             }
         }
 
@@ -5593,6 +5692,7 @@
             closeDetailCategoryDropdown();
             syncAppViewportHeight();
             positionFloatingStatusBadge();
+            updateWarningBannerMarquee();
         });
         window.addEventListener('orientationchange', () => {
             setTimeout(() => {
