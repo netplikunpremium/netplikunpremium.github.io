@@ -1272,6 +1272,17 @@
         .variant-row.drag-over-bottom {
             box-shadow: 0 2px 0 0 #E50914;
         }
+        .var-desc-point-row.is-dragging {
+            opacity: 0.45;
+        }
+        .var-desc-point-row.drag-over-top {
+            box-shadow: 0 -2px 0 0 #E50914;
+            border-radius: 8px;
+        }
+        .var-desc-point-row.drag-over-bottom {
+            box-shadow: 0 2px 0 0 #E50914;
+            border-radius: 8px;
+        }
         #outOfStockSection {
             transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
             opacity: 1;
@@ -7871,11 +7882,105 @@
         };
 
         let draggedVariantRow = null;
+        let draggedDescPointRow = null;
+
+        function attachDescPointDragEvents(item) {
+            const handle = item.querySelector('.desc-point-drag-handle');
+            if (!handle) return;
+
+            handle.addEventListener('mousedown', () => { item.draggable = true; });
+            handle.addEventListener('mouseup', () => { item.draggable = false; });
+
+            item.addEventListener('dragstart', (e) => {
+                e.stopPropagation();
+                draggedDescPointRow = item;
+                item.classList.add('is-dragging');
+                if (e.dataTransfer) {
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', 'desc-point');
+                }
+            });
+
+            item.addEventListener('dragend', (e) => {
+                e.stopPropagation();
+                item.draggable = false;
+                item.classList.remove('is-dragging');
+                const list = item.parentElement;
+                if (list) list.querySelectorAll('.var-desc-point-row').forEach(r => r.classList.remove('drag-over-top', 'drag-over-bottom'));
+                draggedDescPointRow = null;
+            });
+
+            item.addEventListener('dragover', (e) => {
+                if (!draggedDescPointRow || draggedDescPointRow === item || draggedDescPointRow.parentElement !== item.parentElement) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const rect = item.getBoundingClientRect();
+                const isTop = e.clientY < rect.top + rect.height / 2;
+                item.classList.toggle('drag-over-top', isTop);
+                item.classList.toggle('drag-over-bottom', !isTop);
+            });
+
+            item.addEventListener('dragleave', (e) => {
+                e.stopPropagation();
+                item.classList.remove('drag-over-top', 'drag-over-bottom');
+            });
+
+            item.addEventListener('drop', (e) => {
+                if (!draggedDescPointRow || draggedDescPointRow === item || draggedDescPointRow.parentElement !== item.parentElement) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const list = item.parentElement;
+                const rect = item.getBoundingClientRect();
+                const isTop = e.clientY < rect.top + rect.height / 2;
+                if (isTop) list.insertBefore(draggedDescPointRow, item);
+                else list.insertBefore(draggedDescPointRow, item.nextElementSibling);
+                item.classList.remove('drag-over-top', 'drag-over-bottom');
+            });
+
+            // Mobile touch drag via handle
+            handle.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                e.stopPropagation();
+                draggedDescPointRow = item;
+                item.classList.add('is-dragging');
+            }, { passive: true });
+
+            handle.addEventListener('touchmove', (e) => {
+                if (!draggedDescPointRow || draggedDescPointRow !== item || e.touches.length !== 1) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const list = item.parentElement;
+                if (!list) return;
+                const touchY = e.touches[0].clientY;
+                const siblings = [...list.querySelectorAll('.var-desc-point-row')].filter(r => r !== item);
+                for (const sib of siblings) {
+                    const rect = sib.getBoundingClientRect();
+                    if (touchY >= rect.top && touchY <= rect.bottom) {
+                        const insertBefore = touchY < rect.top + rect.height / 2;
+                        if (insertBefore) list.insertBefore(item, sib);
+                        else list.insertBefore(item, sib.nextElementSibling);
+                        break;
+                    }
+                }
+            }, { passive: false });
+
+            handle.addEventListener('touchend', (e) => {
+                if (draggedDescPointRow === item) {
+                    e.stopPropagation();
+                    item.classList.remove('is-dragging');
+                    draggedDescPointRow = null;
+                }
+            });
+        }
 
         function createDescPointRow(text = '') {
             const item = document.createElement('div');
-            item.className = 'flex items-center gap-1.5 var-desc-point-row';
+            item.className = 'flex items-center gap-1.5 var-desc-point-row transition';
             item.innerHTML = `
+                <button type="button" title="Geser urutan poin" aria-label="Geser urutan poin"
+                    class="desc-point-drag-handle w-5 h-6 rounded text-neutral-500 hover:text-white flex items-center justify-center cursor-grab active:cursor-grabbing touch-none shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>
+                </button>
                 <span class="text-brand-red font-bold text-sm leading-none select-none shrink-0">&bull;</span>
                 <input type="text" placeholder="${currentLang === 'en' ? 'Write a point, press Enter for next...' : 'Tulis poin keterangan, tekan Enter untuk poin baru...'}"
                     class="flex-1 min-w-0 bg-[#1E1E1E] border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E50914] var-desc-point-input">
@@ -7904,6 +8009,7 @@
                     }
                 }
             });
+            attachDescPointDragEvents(item);
             return item;
         }
 
