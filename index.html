@@ -2819,7 +2819,7 @@
                 <div id="orderQrisInstructions" class="hidden text-[11px] sm:text-xs text-neutral-400 bg-neutral-900/70 rounded-xl p-3">
                     <ol id="orderQrisInstructionsList" class="list-decimal pl-4 space-y-1.5 leading-relaxed">
                         <li class="pl-0.5">Scan atau download QRIS di atas, lalu bayar sesuai nominal.</li>
-                        <li class="pl-0.5">Pastikan nama QRIS yang tertera "fahri_dean - Airpay Shopee".</li>
+                        <li class="pl-0.5">Pastikan nama QRIS yang tertera "Netplikun, Sukarame" (yang terbaca sistem Gopay), atau "Fatihul Azhar, Sukarame" (yang terbaca sistem selain Gopay).</li>
                         <li class="pl-0.5">Simpan / screenshot bukti pembayaran Anda.</li>
                         <li class="pl-0.5">Klik tombol hijau di bawah untuk langsung menuju WhatsApp dan lampirkan bukti transaksi.</li>
                     </ol>
@@ -2939,7 +2939,7 @@
                 <div class="pt-2.5 border-t border-neutral-800 flex items-center justify-between gap-2">
                     <div class="flex flex-col leading-tight min-w-0">
                         <span class="text-[11px] font-medium text-neutral-400 truncate">Netplikun Premium</span>
-                        <span class="text-[10px] text-neutral-500 mt-0.5">v4.2.0</span>
+                        <span class="text-[10px] text-neutral-500 mt-0.5">v4.2.1</span>
                     </div>
                     <button id="btnAdminToggle" type="button" onclick="closeSideNav(); handleAdminAuth();" title="Masuk ke Administrasi" aria-label="Admin"
                         class="relative w-8 h-8 rounded-lg border border-neutral-800 bg-[#1C1C1E] hover:bg-neutral-800/80 text-neutral-300 flex items-center justify-center transition active:scale-90 cursor-pointer shrink-0">
@@ -3341,7 +3341,7 @@
             { id: "cat_lainnya", name: "Lainnya" }
         ];
 
-        const FIXED_QRIS_URL = 'https://netplikunpremium.github.io/f44ae86d-bb65-4464-ac80-cb16ab5993cd.jpg';
+        const FIXED_QRIS_URL = 'https://netplikunpremium.github.io/WhatsApp%20Image%202026-12-18%20at%2015.04.49.jpeg';
         const FIXED_USDT_QR_URL = 'https://netplikunpremium.github.io/407e0009-60f0-443d-b2a9-db8ad411d380.jpg';
         const USDT_BSC_ADDRESS = '0xc5d8c1c246f809a4ebc078bc9c978dad3ef41f3d';
         const BINANCE_UID = '842649509';
@@ -3488,7 +3488,7 @@
                 order_step_preparing: 'Menyiapkan kode pembayaran...',
                 order_instructions: [
                     'Scan atau download QRIS di atas, lalu bayar sesuai nominal.',
-                    'Pastikan nama QRIS yang tertera "fahri_dean - Airpay Shopee".',
+                    'Pastikan nama QRIS yang tertera "Netplikun, Sukarame" (yang terbaca sistem Gopay), atau "Fatihul Azhar, Sukarame" (yang terbaca sistem selain Gopay).',
                     'Simpan / screenshot bukti pembayaran Anda.',
                     'Klik tombol hijau di bawah untuk langsung menuju WhatsApp dan lampirkan bukti transaksi.'
                 ],
@@ -3786,7 +3786,7 @@
                 order_step_preparing: 'Preparing payment code...',
                 order_instructions: [
                     'Scan or download the QRIS above, then pay the exact amount.',
-                    'Make sure the displayed QRIS name is "fahri_dean - Airpay Shopee".',
+                    'Make sure the displayed QRIS name is "Netplikun, Sukarame" (on GoPay), or "Fatihul Azhar, Sukarame" (on systems other than GoPay).',
                     'Save / screenshot your payment receipt.',
                     'Click the green button below to go directly to WhatsApp and attach your transaction proof.'
                 ],
@@ -5360,12 +5360,12 @@
             const brand = (storeSettings && storeSettings.storeName) ? storeSettings.storeName : 'Netplikun Premium';
             const lines = isEn
                 ? [
-                    `*ISSUE REPORT - ${brand} (v4.2.0)*`,
+                    `*ISSUE REPORT - ${brand} (v4.2.1)*`,
                     `Category: ${selectedReportCategory}`,
                     `Details: ${detail}`
                   ]
                 : [
-                    `*LAPORAN MASALAH - ${brand} (v4.2.0)*`,
+                    `*LAPORAN MASALAH - ${brand} (v4.2.1)*`,
                     `Jenis: ${selectedReportCategory}`,
                     `Detail: ${detail}`
                   ];
